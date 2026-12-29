@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {cases,reconcile,parseAmount,bridge,format} from '../docs/assets/flows.mjs';
+test('assets rise even when investor money leaves',()=>{const r=reconcile(cases[0]);assert.equal(r.change,500);assert.equal(r.direction,'outflow');assert.equal(r.residual,0)});
+test('valuation loss offsets inflow',()=>{const r=reconcile(cases[1]);assert.equal(r.change,-400);assert.equal(r.direction,'inflow')});
+test('residual not treated as flow',()=>{const r=reconcile(cases[2]);assert.equal(r.residual,100);assert.equal(r.v.flow,-300);assert.equal(bridge(r).find(b=>b.key==='residual').value,100)});
+test('missing remains unknown, suppress misleading bridge',()=>{const r=reconcile(cases[3]);assert.equal(r.expected,null);assert.equal(r.residual,null);assert.equal(bridge(r),null)});
+test('explicit other changes',()=>assert.equal(reconcile(cases[4]).expected,10700));
+test('cents exact and signed output',()=>{assert.equal(parseAmount('0.10')+parseAmount('.20'.replace(/^\./,'0.')),30);assert.equal(format(30,true),'+0.3');assert.equal(format(null),'—')});
+test('reject malformed, negative assets, excessive magnitude',()=>{for(const n of ['NaN','Infinity','1e2','0.001','1000000001','-1000000001','1,000'])assert.throws(()=>parseAmount(n));assert.throws(()=>reconcile({...cases[0],start:'-1'}))});
+test('negative cumulative values render faithfully',()=>{const r=reconcile({...cases[0],start:'1',valuation:'-5',flow:'6',end:'2'});assert.equal(bridge(r)[1].to,-400);assert.equal(r.residual,0)});

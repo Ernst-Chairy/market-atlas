@@ -1,0 +1,3 @@
+# Security and privacy · 安全与隐私
+
+Static public resources contain no personal holdings, brokerage access, contact details, or credentials. The calculator works in the browser; it sends no entered values, has no analytics, and does not store them. Do not enter confidential portfolio data. Use environment variables or approved repository secrets only for future authorised integrations; never print or commit keys. Do not publish paid or restricted datasets. Report suspected sensitive content to the repository owner before releasing it. No trading integration, orders, or investment promises are authorised.
