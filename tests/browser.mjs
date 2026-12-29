@@ -43,6 +43,10 @@ try {
       assert.equal(await page.locator('html').getAttribute('lang'),'en');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`width ${width} ${route}`);
       assert.ok(await page.locator('h1').isVisible());
+      if(width<=390) {
+        const nav=await page.locator('nav').boundingBox();
+        assert.ok(nav.height<135,'Mobile navigation should fit in two compact rows');
+      }
       if([390,1440].includes(width))await page.screenshot({path:'test-results/'+(route.replace('/','')||'home')+'-en-'+width+'.png',fullPage:true});
     }
     assert.deepEqual(errors,[]);
