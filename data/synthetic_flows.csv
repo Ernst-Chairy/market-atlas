@@ -1,0 +1,6 @@
+name,period,release,currency,unit,status,scope,source,license,start,end,flow,valuation,other
+Rising assets despite redemptions,Example month,,USD,million,synthetic,Fictitious single fund,Original teaching scenario,CC0 sample,100,105,-3,8,0
+Net inflow despite valuation loss,Example month,,USD,million,synthetic,Fictitious single fund,Original teaching scenario,CC0 sample,100,96,5,-9,0
+Unexplained difference,Example month,,USD,million,synthetic,Fictitious single fund,Original teaching scenario,CC0 sample,100,106,-3,8,0
+Missing valuation,Example month,,USD,million,synthetic,Fictitious single fund,Original teaching scenario,CC0 sample,100,105,-3,,0
+Other change,Example month,,USD,million,synthetic,Fictitious single fund,Original teaching scenario,CC0 sample,100,107,-3,8,2
