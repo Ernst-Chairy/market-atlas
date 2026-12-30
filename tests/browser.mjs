@@ -8,7 +8,7 @@ try {
   await mkdir('test-results',{recursive:true});
   for(const [locale,expected] of [['zh-CN','zh-Hans'],['en-US','en'],['ja-JP','en']]){
     const page=await browser.newPage({locale});
-    for(const route of ['', 'flows/', 'bonds/', 'curves/', 'futures/', 'equities/', 'cross-border/', 'methodology/']){
+    for(const route of ['', 'flows/', 'bonds/', 'curves/', 'futures/', 'equities/', 'cross-border/', 'portfolio/', 'methodology/']){
       await page.goto(new URL(route,base).href);
       assert.equal(await page.locator('html').getAttribute('lang'),expected);
       assert.equal(await page.evaluate(()=>localStorage.getItem('market-atlas-language')),null);
@@ -69,7 +69,7 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.match(await value('status'),/investor money left/);
     assert.equal(await page.locator('h1').innerText(),'Assets rose. Did money flow in?');
-    for(const route of ['flows/','methodology/','bonds/','curves/','futures/','equities/','cross-border/','']){
+    for(const route of ['flows/','methodology/','bonds/','curves/','futures/','equities/','cross-border/','portfolio/','']){
       await page.goto(new URL(route,base).href);
       assert.equal(await page.locator('html').getAttribute('lang'),'en');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`width ${width} ${route}`);
@@ -215,8 +215,28 @@ try {
     if([390,1440].includes(width))await page.screenshot({path:'test-results/tic-zh-'+width+'.png',fullPage:true});
     const ticCsv=await page.request.get(new URL('assets/tic-monthly.csv',base).href);
     assert.equal(ticCsv.status(),200);assert.equal((await ticCsv.text()).trim().split('\n').length,36);
+    await page.goto(new URL('',base).href);
+    await page.locator('a.card[href="portfolio/"]').click();await page.waitForURL(/\/portfolio\/$/);
+    assert.equal(await value('risk-sigma'),'10.58%');
+    assert.equal(await value('risk-benchmark'),'16.00%');
+    assert.equal(await value('risk-stress'),'−16.00%');
+    assert.equal(await value('risk-var'),'112.00 %²');
+    assert.equal(await page.locator('#risk-chart path').count(),2);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`Portfolio Chinese width ${width}`);
+    if([390,1440].includes(width))await page.screenshot({path:'test-results/portfolio-zh-'+width+'.png',fullPage:true});
+    await page.click('[data-risk="offset"]');
+    assert.equal(await value('risk-sigma'),'0.00%');assert.equal(await value('risk-stress'),'−30.00%');
+    await page.click('#language');assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    assert.equal(await page.locator('#risk-rho').inputValue(),'-100');assert.equal(await value('risk-sigma'),'0.00%');
+    await page.click('[data-risk="together"]');assert.equal(await value('risk-sigma'),'16.00%');
+    await page.fill('#risk-rho','0');assert.equal(await value('risk-sigma'),'12.65%');
+    await page.fill('#risk-rho','');assert.equal(await value('risk-sigma'),'—');assert.equal(await page.locator('#risk-chart path').count(),0);
+    await page.click('[data-risk="concentrated"]');assert.equal(await value('risk-sigma'),'20.00%');
+    await page.click('[data-risk="balanced"]');assert.equal(await value('risk-sigma'),'10.58%');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`Portfolio English width ${width}`);
+    if([390,1440].includes(width))await page.screenshot({path:'test-results/portfolio-en-'+width+'.png',fullPage:true});
     assert.deepEqual(errors,[]);
     await page.close();
   }
 } finally {await browser.close()}
-console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, historical Treasury curves, futures margin, language persistence, 8 pages passed.');
+console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, historical Treasury curves, futures margin, language persistence, 9 pages, including the portfolio risk lab, passed.');

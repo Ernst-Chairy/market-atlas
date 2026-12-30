@@ -8,7 +8,8 @@
 - [x] Fixed income: independent pricing, Macaulay/modified duration, convexity, DV01 and full-vs-approximate shock lab. 36 historic Treasury par curves and period-to-period spread comparison using official observations. Further: settlement/day-count conventions, more public market datasets.
 - [x] Futures daily settlement: synthetic long/short positions, initial and maintenance margin, cash calls and a funded/unfunded stopping rule.
 - [ ] Further derivatives: contract roll, payoff and exposures; research documented historical series.
-- [ ] Portfolio analysis: covariance, diversification, drawdown and stress. Avoid claiming correlation as causal.
+- [x] Two-asset portfolio analysis: covariance, diversification and a separate joint-loss stress; exact variance terms.
+- [ ] Multi-asset analysis, drawdown and point-in-time realised risks. Avoid claiming correlation as causal.
 - [ ] Reproducible backtesting: point-in-time data, walk-forward checks, costs/slippage, survivorship and leakage tests.
 - [x] Independently hosted GitHub Pages and verified HTTPS custom domain finance.light-year.space.
 

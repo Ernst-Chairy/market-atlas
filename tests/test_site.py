@@ -20,7 +20,7 @@ class SiteTests(unittest.TestCase):
     def test_all_local_links_and_bilingual_strings(self):
         root=Path('docs')
         pages=list(root.rglob('index.html'))
-        self.assertEqual(len(pages),8)
+        self.assertEqual(len(pages),9)
         for page in pages:
             p=PageParser();p.feed(page.read_text(encoding='utf-8'))
             self.assertEqual(len(p.ids),len(set(p.ids)))
