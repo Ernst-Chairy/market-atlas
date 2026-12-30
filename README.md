@@ -26,3 +26,9 @@ python -m http.server 8000 --directory docs
 ```
 
 The local teaching website is `http://localhost:8000/`. The verified public site is https://finance.light-year.space/. See [research roadmap](ROADMAP.md), [data notes](DATA.md) and [security policy](SECURITY.md). The methodology is educational and not a recommendation or performance forecast.
+
+### Language preference / 语言偏好
+
+First visits follow the primary browser language: Chinese for Chinese locales, English otherwise. An explicit switch remembers the language with the same first-party preference as the Light-Year portal and uses local storage if cookies are unavailable. No identifier or reading history is shared.
+
+首次访问按浏览器首选语言显示中文或英文；手动切换在 Light-Year 官方 HTTPS 子域间共享语言偏好，不共享身份或阅读记录。

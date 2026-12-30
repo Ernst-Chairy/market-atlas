@@ -1,12 +1,43 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,stat} from 'node:fs/promises';
+import path from 'node:path';
 const base = process.env.SITE_URL || 'http://127.0.0.1:8000/';
 const browser = await chromium.launch({headless:true});
 try {
   await mkdir('test-results',{recursive:true});
+  for(const [locale,expected] of [['zh-CN','zh-Hans'],['en-US','en'],['ja-JP','en']]){
+    const page=await browser.newPage({locale});
+    for(const route of ['', 'flows/', 'bonds/', 'curves/', 'methodology/']){
+      await page.goto(new URL(route,base).href);
+      assert.equal(await page.locator('html').getAttribute('lang'),expected);
+      assert.equal(await page.evaluate(()=>localStorage.getItem('market-atlas-language')),null);
+    }
+    await page.close();
+  }
+  const context=await browser.newContext({locale:'en-US'});
+  const root=path.resolve('docs');
+  await context.route('https://finance.light-year.space/**',async route=>{
+    const parsed=new URL(route.request().url());
+    let file=path.resolve(root,'.'+decodeURIComponent(parsed.pathname));
+    if(!file.startsWith(root+path.sep)&&file!==root)return route.fulfill({status:404,body:'not found'});
+    try{if((await stat(file)).isDirectory())file=path.join(file,'index.html');await route.fulfill({path:file})}
+    catch{return route.fulfill({status:404,body:'not found'})}
+  });
+  // A preference created by the portal is scoped to the parent domain.
+  await context.addCookies([{name:'ly_language',value:'zh-CN',domain:'.light-year.space',path:'/',secure:true,sameSite:'Lax'}]);
+  const publicPage=await context.newPage();
+  await publicPage.goto('https://finance.light-year.space/');
+  assert.equal(await publicPage.locator('html').getAttribute('lang'),'zh-Hans');
+  await publicPage.locator('#language').click();
+  assert.equal(await publicPage.locator('html').getAttribute('lang'),'en');
+  assert.equal((await context.cookies()).find(c=>c.name==='ly_language').value,'en');
+  await publicPage.goto('https://finance.light-year.space/curves/');
+  assert.equal(await publicPage.locator('html').getAttribute('lang'),'en');
+  await context.close();
+
   for(const width of [320,390,820,1440]){
-    const page=await browser.newPage({viewport:{width,height:844}});
+    const page=await browser.newPage({locale:'zh-CN',viewport:{width,height:844}});
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     const response=await page.goto(base);
