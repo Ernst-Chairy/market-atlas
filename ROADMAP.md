@@ -4,7 +4,8 @@
 - [ ] Fund and cross-border datasets: confirm licensing and metadata, distinguish estimates/revisions and sector coverage before ingestion.
 - [ ] Equity: adjusted-close vs total return, benchmark-relative results and trading calendar.
 - [x] Fixed income: independent pricing, Macaulay/modified duration, convexity, DV01 and full-vs-approximate shock lab. 36 historic Treasury par curves and period-to-period spread comparison using official observations. Further: settlement/day-count conventions, more public market datasets.
-- [ ] Futures and derivatives: historical contract chain or explicitly synthetic margins, roll, payoff and exposures.
+- [x] Futures daily settlement: synthetic long/short positions, initial and maintenance margin, cash calls and a funded/unfunded stopping rule.
+- [ ] Further derivatives: contract roll, payoff and exposures; research documented historical series.
 - [ ] Portfolio analysis: covariance, diversification, drawdown and stress. Avoid claiming correlation as causal.
 - [ ] Reproducible backtesting: point-in-time data, walk-forward checks, costs/slippage, survivorship and leakage tests.
 - [x] Independently hosted GitHub Pages and verified HTTPS custom domain finance.light-year.space.
