@@ -8,7 +8,7 @@ try {
   await mkdir('test-results',{recursive:true});
   for(const [locale,expected] of [['zh-CN','zh-Hans'],['en-US','en'],['ja-JP','en']]){
     const page=await browser.newPage({locale});
-    for(const route of ['', 'flows/', 'bonds/', 'curves/', 'methodology/']){
+    for(const route of ['', 'flows/', 'bonds/', 'curves/', 'futures/', 'methodology/']){
       await page.goto(new URL(route,base).href);
       assert.equal(await page.locator('html').getAttribute('lang'),expected);
       assert.equal(await page.evaluate(()=>localStorage.getItem('market-atlas-language')),null);
@@ -69,7 +69,7 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.match(await value('status'),/investor money left/);
     assert.equal(await page.locator('h1').innerText(),'Assets rose. Did money flow in?');
-    for(const route of ['flows/','methodology/','bonds/','curves/','']){
+    for(const route of ['flows/','methodology/','bonds/','curves/','futures/','']){
       await page.goto(new URL(route,base).href);
       assert.equal(await page.locator('html').getAttribute('lang'),'en');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`width ${width} ${route}`);
@@ -135,9 +135,40 @@ try {
     await page.locator('.breadcrumbs a').click();
     await page.locator('a.card[href="curves/"]').click();await page.waitForURL(/\/curves\/$/);
     assert.equal(await value('spread-a'),'+33 bp');
-    await page.click('#language');
+    await page.locator('.breadcrumbs a').click();
+    await page.locator('a.card[href="futures/"]').click();await page.waitForURL(/\/futures\/$/);
+    assert.equal(await value('total-pnl'),'0.00');
+    assert.equal(await value('added-cash'),'700.00');
+    assert.equal(await value('final-equity'),'2,700.00');
+    assert.equal(await value('total-contributed'),'2,700.00');
+    assert.equal(await value('maintenance-total'),'1,500.00');
+    assert.equal(await page.locator('#margin-rows tr').count(),3);
+    assert.equal(await page.locator('#margin-chart path').count(),2);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`futures English width ${width}`);
+    if([390,1440].includes(width))await page.screenshot({path:'test-results/futures-en-'+width+'.png',fullPage:true});
+    await page.selectOption('#scenario','quiet');
+    assert.equal(await value('added-cash'),'0.00');
+    assert.equal(await value('final-equity'),'2,000.00');
+    await page.selectOption('#scenario','whipsaw');assert.equal(await value('added-cash'),'1,000.00');
+    await page.selectOption('#scenario','unfunded');assert.equal(await value('owed-cash'),'700.00');
+    assert.equal(await value('total-pnl'),'-700.00');
+    assert.equal(await page.locator('#margin-rows tr').count(),2);
+    assert.match(await value('futures-status'),/stopped/);
+    await page.click('#language');assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
+    assert.equal(await page.locator('#scenario').inputValue(),'unfunded');
+    assert.match(await value('futures-status'),/停止/);
+    await page.click('#futures-reset');assert.equal(await value('added-cash'),'700.00');
+    await page.selectOption('#side','short');assert.equal(await page.locator('#scenario').inputValue(),'custom');
+    assert.equal(await value('added-cash'),'0.00');
+    await page.fill('#prices','100, 95');await page.selectOption('#side','long');
+    assert.equal(await value('added-cash'),'0.00');assert.equal(await value('final-equity'),'1,500.00');
+    await page.fill('#prices','100, ???');assert.equal(await value('total-pnl'),'—');
+    assert.equal(await page.locator('#margin-rows tr').count(),0);assert.equal(await page.locator('#margin-chart path').count(),0);
+    await page.click('#futures-reset');assert.equal(await value('total-pnl'),'0.00');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`futures Chinese width ${width}`);
+    if([390,1440].includes(width))await page.screenshot({path:'test-results/futures-zh-'+width+'.png',fullPage:true});
     assert.deepEqual(errors,[]);
     await page.close();
   }
 } finally {await browser.close()}
-console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, historical Treasury curves, language persistence, 5 pages passed.');
+console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, historical Treasury curves, futures margin, language persistence, 6 pages passed.');
