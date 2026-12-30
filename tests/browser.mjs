@@ -38,7 +38,7 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.match(await value('status'),/investor money left/);
     assert.equal(await page.locator('h1').innerText(),'Assets rose. Did money flow in?');
-    for(const route of ['flows/','methodology/','']){
+    for(const route of ['flows/','methodology/','bonds/','']){
       await page.goto(new URL(route,base).href);
       assert.equal(await page.locator('html').getAttribute('lang'),'en');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`width ${width} ${route}`);
@@ -49,8 +49,32 @@ try {
       }
       if([390,1440].includes(width))await page.screenshot({path:'test-results/'+(route.replace('/','')||'home')+'-en-'+width+'.png',fullPage:true});
     }
+    await page.locator('a.card[href="bonds/"]').click();
+    await page.waitForURL(/\/bonds\/$/);
+    assert.equal(await value('price'),'1,000.00');
+    assert.equal(await value('shock-price'),'956.24');
+    assert.equal(await value('modified'),'4.49');
+    assert.equal(await value('exact'),'-4.38%');
+    assert.equal(await page.locator('#bond-curve path').count(),3);
+    await page.locator('.cashflow-details summary').click();
+    assert.equal(await page.locator('#bond-cashflows tr').count(),10);
+    await page.click('#long-bond');assert.equal(await value('shock-price'),'922.05');
+    await page.click('#zero-bond');assert.equal(await value('macaulay'),'10.00');
+    await page.fill('#yield','0');assert.equal(await value('price'),'1,000.00');
+    await page.fill('#face','');assert.equal(await value('price'),'—');
+    assert.equal(await page.locator('#bond-message').getAttribute('data-state'),'error');
+    await page.click('#reset-bond');assert.equal(await value('exact'),'-4.38%');
+    await page.locator('#shock').fill('-100');
+    assert.match(await value('exact'),/^\+/);
+    await page.click('#reset-bond');
+    await page.click('#language');
+    assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
+    assert.equal(await page.locator('h1').innerText(),'利率改变，债券值多少钱？');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`bonds Chinese width ${width}`);
+    if([390,1440].includes(width))await page.screenshot({path:'test-results/bonds-zh-'+width+'.png',fullPage:true});
+    if(width<=390) assert.ok((await page.locator('nav').boundingBox()).height<135);
     assert.deepEqual(errors,[]);
     await page.close();
   }
 } finally {await browser.close()}
-console.log('Browser: 4 viewport sizes, 5 scenarios, custom/invalid inputs, language persistence, 3 pages passed.');
+console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, language persistence, 4 pages passed.');

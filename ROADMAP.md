@@ -3,10 +3,10 @@
 - [x] AUM reconciliation: exact arithmetic, missing values, explicit residual, synthetic scenarios, static browser experiment.
 - [ ] Fund and cross-border datasets: confirm licensing and metadata, distinguish estimates/revisions and sector coverage before ingestion.
 - [ ] Equity: adjusted-close vs total return, benchmark-relative results and trading calendar.
-- [ ] Fixed income: cash flows, yield, duration and convexity; transparent conventions and edge cases.
+- [x] Fixed income: independent pricing, Macaulay/modified duration, convexity, DV01 and full-vs-approximate shock lab. Further: yield curves, settlement/day-count conventions and actual licensed market data.
 - [ ] Futures and derivatives: historical contract chain or explicitly synthetic margins, roll, payoff and exposures.
 - [ ] Portfolio analysis: covariance, diversification, drawdown and stress. Avoid claiming correlation as causal.
 - [ ] Reproducible backtesting: point-in-time data, walk-forward checks, costs/slippage, survivorship and leakage tests.
-- [ ] Actual public site + custom domain after independently verified hosting and permissions.
+- [x] Independently hosted GitHub Pages and verified HTTPS custom domain finance.light-year.space.
 
 One useful, tested addition at a time. No automatic trading or personalised recommendations.
