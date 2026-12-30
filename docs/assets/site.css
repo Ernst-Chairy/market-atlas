@@ -61,7 +61,7 @@ body{min-height:100vh}
 .risk-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:.8rem 0}
 .risk-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
 .risk-chart-panel{margin:1.3rem 0}.risk-chart-panel .chart{max-height:410px}
-.risk-formula{border:1px solid var(--line);border-radius:10px;background:#111e30;font:1.2rem/1.75 Georgia,serif;padding:14px;overflow:auto;margin:.9rem 0;white-space:nowrap}
+.risk-formula{display:flex;flex-wrap:wrap;align-items:baseline;gap:.12em .35em;border:1px solid var(--line);border-radius:10px;background:#111e30;font:1.2rem/1.75 Georgia,serif;padding:14px;margin:.9rem 0}.risk-formula>span{white-space:nowrap}
 .risk-terms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .risk-terms>div{display:grid;gap:5px;background:#111e30;border:1px solid var(--line);padding:10px;border-radius:8px;min-width:0}
 .risk-terms small{color:var(--muted)}.risk-terms output{font-variant-numeric:tabular-nums;font-weight:650;overflow-wrap:anywhere}

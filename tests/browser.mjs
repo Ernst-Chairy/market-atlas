@@ -223,6 +223,7 @@ try {
     assert.equal(await value('risk-var'),'112.00 %²');
     assert.equal(await page.locator('#risk-chart path').count(),2);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`Portfolio Chinese width ${width}`);
+    assert.equal(await page.locator(".risk-formula").evaluate(el=>el.scrollWidth<=el.clientWidth+1&&[...el.children].every(x=>x.getBoundingClientRect().right<=el.getBoundingClientRect().right)),true,`Entire equation visible: Chinese ${width}`);
     if([390,1440].includes(width))await page.screenshot({path:'test-results/portfolio-zh-'+width+'.png',fullPage:true});
     await page.click('[data-risk="offset"]');
     assert.equal(await value('risk-sigma'),'0.00%');assert.equal(await value('risk-stress'),'−30.00%');
@@ -234,6 +235,7 @@ try {
     await page.click('[data-risk="concentrated"]');assert.equal(await value('risk-sigma'),'20.00%');
     await page.click('[data-risk="balanced"]');assert.equal(await value('risk-sigma'),'10.58%');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`Portfolio English width ${width}`);
+    assert.equal(await page.locator(".risk-formula").evaluate(el=>el.scrollWidth<=el.clientWidth+1&&[...el.children].every(x=>x.getBoundingClientRect().right<=el.getBoundingClientRect().right)),true,`Entire equation visible: English ${width}`);
     if([390,1440].includes(width))await page.screenshot({path:'test-results/portfolio-en-'+width+'.png',fullPage:true});
     assert.deepEqual(errors,[]);
     await page.close();
