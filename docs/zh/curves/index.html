@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Historical official U.S. Treasury constant-maturity par yields, 2022–2024."><title data-zh="收益率曲线 · 市场图谱" data-en="Yield Curve · Market Atlas">收益率曲线 · 市场图谱</title><link rel="stylesheet" href="/assets/site.css"><link rel="canonical" href="https://finance.light-year.space/zh/curves/"><link rel="alternate" hreflang="en" href="https://finance.light-year.space/curves/"><link rel="alternate" hreflang="zh-Hans" href="https://finance.light-year.space/zh/curves/"></head>
+<body><header><nav aria-label="Main navigation"><a class="brand" href="../" data-zh="市场图谱" data-en="Market Atlas">市场图谱</a><a href="../flows/" data-zh="资金流" data-en="Flows">资金流</a><a href="../bonds/" data-zh="债券" data-en="Bonds">债券</a><a href="../methodology/" data-zh="方法" data-en="Method">方法</a><a href="https://light-year.space/zh/">Light-Year ↗</a><button id="language" type="button">English</button></nav></header>
+
+<main><div class="breadcrumbs">
+<a href="../" data-zh="市场图谱" data-en="Market Atlas">市场图谱</a>
+ /
+<span data-zh="收益率曲线" data-en="Yield Curves">收益率曲线</span>
+</div>
+<div class="title">
+<span class="badge" data-zh="历史数据 · 非实时" data-en="HISTORICAL DATA · NOT LIVE">历史数据 · 非实时</span>
+<h1 data-zh="利率的形状" data-en="The shape of interest rates">利率的形状</h1>
+<p class="muted" data-zh="从美国财政部官方历史数据选取2022至2024年每月最后一个公布日，观察不同期限的面值收益率如何变化。36个日期 × 10个期限，非当前报价。" data-en="Explore the changing shape of the U.S. Treasury par yield curve, using the final published observation of each month from 2022 through 2024: 36 dates × 10 maturities. Not current quotes.">从美国财政部官方历史数据选取2022至2024年每月最后一个公布日，观察不同期限的面值收益率如何变化。36个日期 × 10个期限，非当前报价。</p>
+</div>
+<section class="panel curve-controls">
+<h2 data-zh="对比两个观察日" data-en="Compare two observation dates">对比两个观察日</h2>
+<div class="curve-selects"><label class="select">
+<span data-zh="曲线 A（观察日）" data-en="Curve A (observation date)">曲线 A（观察日）</span>
+<select id="curve-a"></select></label><label class="select">
+<span data-zh="曲线 B（参照日）" data-en="Curve B (reference date)">曲线 B（参照日）</span>
+<select id="curve-b"></select></label>
+<button id="curve-reset" type="button" data-zh="恢复示例" data-en="Reset example">恢复示例</button>
+</div>
+<div class="numbers curve-metrics"><div class="metric">
+<small data-zh="A · 10年−2年" data-en="A · 10Y−2Y">A · 10年−2年</small>
+<output id="spread-a">—</output><small id="date-a"></small></div>
+<div class="metric">
+<small data-zh="B · 10年−2年" data-en="B · 10Y−2Y">B · 10年−2年</small>
+<output id="spread-b">—</output><small id="date-b"></small></div>
+<div class="metric">
+<small data-zh="利差变动 A−B" data-en="Spread change A−B">利差变动 A−B</small>
+<output id="spread-change">—</output></div></div>
+<p class="muted curve-extra">
+<span data-zh="10年−3个月利差（A / B）：" data-en="10Y−3M spread (A / B): ">10年−3个月利差（A / B）：</span>
+<output id="short-spread">—</output></p><p id="curve-status" class="status" aria-live="polite"></p></section>
+<section class="curve-plots"><div class="panel">
+<h2 data-zh="同一尺度下的期限曲线" data-en="Compare maturities on the same scale">同一尺度下的期限曲线</h2>
+<div class="curve-legend"><span><i class="swatch"></i><span id="curve-label-a"></span></span><span><i class="swatch curve-b"></i><span id="curve-label-b"></span></span></div><svg id="yield-plot" class="chart curve-chart" viewBox="0 0 500 272" role="img" aria-label="Treasury yields"></svg>
+<p class="muted curve-note" data-zh="横轴是对数期限，方便看清短端；纵轴为固定百分比尺度，线段仅连接公布点，不代表财政部完整拟合曲线。" data-en="Maturity is on a log scale so the short end remains visible. The vertical percentage scale is fixed; segments connect published points, not the Treasury’s fitted curve.">横轴是对数期限，方便看清短端；纵轴为固定百分比尺度，线段仅连接公布点，不代表财政部完整拟合曲线。</p>
+</div><div class="panel">
+<h2 data-zh="三年期限利差变化" data-en="Three years of term spreads">三年期限利差变化</h2>
+<svg id="spread-plot" class="chart curve-chart" viewBox="0 0 500 205" role="img" aria-label="Term spread history"></svg>
+<p class="muted curve-note" data-zh="10年减2年（基点）；零线以下为倒挂。A / B 标记与左图同色。月末采样不能代表全月或每日变化。" data-en="10Y minus 2Y, in basis points. Values below zero indicate inversion. A/B markers match the curve colours. Month-end observations do not represent every trading day.">10年减2年（基点）；零线以下为倒挂。A / B 标记与左图同色。月末采样不能代表全月或每日变化。</p>
+</div></section>
+<section class="panel curve-table-wrap">
+<h2 data-zh="完整期限数值" data-en="Exact published maturities">完整期限数值</h2>
+<table class="bond-table curve-table"><thead><tr>
+<th scope="col" data-zh="期限" data-en="Maturity">期限</th>
+<th id="curve-table-a" scope="col">A</th><th id="curve-table-b" scope="col">B</th>
+<th scope="col" data-zh="A−B" data-en="A−B">A−B</th>
+</tr></thead><tbody id="curve-rows"></tbody></table>
+<p>
+<a href="/assets/treasury-monthly.csv" data-zh="下载36期CSV（原始单位：基点） ↗" data-en="Download all 36 observations (integer basis points) ↗">下载36期CSV（原始单位：基点） ↗</a>
+</p>
+<p class="muted" data-zh="1基点 = 0.01个百分点。例如4.25%存储为425。A−B 为两期差值，不是投资回报。" data-en="One basis point equals 0.01 percentage points. For example, 4.25% is stored as 425. A−B is a yield difference, not an investment return.">1基点 = 0.01个百分点。例如4.25%存储为425。A−B 为两期差值，不是投资回报。</p>
+</section>
+<article class="article"><section>
+<h2 data-zh="如何读懂这组数据" data-en="How to read the dataset">如何读懂这组数据</h2>
+<p data-zh="财政部的常期限面值收益率（CMT）是在固定到期时间上由现行国债的指示性买方报价估计所得，并非对应某只证券的实时成交收益率。2021年12月起采用单调凸样条方法，本实验只取之后的2022—2024年月末观测。" data-en="Treasury constant-maturity par yields (CMTs) are fitted at fixed maturities from indicative bid quotations on Treasury securities, rather than being live trade yields for individual bonds. The monotone convex spline methodology began in December 2021; this lab uses month-end observations from the later 2022–2024 period.">财政部的常期限面值收益率（CMT）是在固定到期时间上由现行国债的指示性买方报价估计所得，并非对应某只证券的实时成交收益率。2021年12月起采用单调凸样条方法，本实验只取之后的2022—2024年月末观测。</p>
+<p data-zh="倒挂只是某个期限利差为负的描述，不保证经济衰退、降息或投资收益。面值曲线不是零息曲线，不能直接作为逐期贴现因子，债券实验室的平行收益率冲击也只是另一种教学假设。" data-en="An inversion simply describes a negative term spread. It does not guarantee recession, rate cuts or returns. A par yield curve is not a zero-coupon curve or a sequence of discount factors. The parallel yield shock in the Bond Lab is a separate teaching assumption.">倒挂只是某个期限利差为负的描述，不保证经济衰退、降息或投资收益。面值曲线不是零息曲线，不能直接作为逐期贴现因子，债券实验室的平行收益率冲击也只是另一种教学假设。</p>
+<ul><li>
+<a href="https://home.treasury.gov/interest-rates-data-csv-archive/" data-zh="美国财政部：原始历史CSV归档" data-en="U.S. Treasury: official historical CSV archive">美国财政部：原始历史CSV归档</a>
+</li><li>
+<a href="https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/" data-zh="美国财政部：利率统计口径" data-en="U.S. Treasury: interest-rate statistics methodology">美国财政部：利率统计口径</a>
+</li><li>
+<a href="https://github.com/Ernst-Chairy/market-atlas/blob/main/DATA.md" data-zh="复现代码与数据说明" data-en="Reproduction code and data notes">复现代码与数据说明</a>
+</li></ul>
+<p class="note" data-zh="历史截止2024年12月31日；归档于2026年12月30日取得。每月取来源最后一行真实公布日期，不补周末或节假日，不插值出缺失数据。" data-en="Historical cutoff: 31 December 2024. Archive retrieved 30 December 2026. Each month uses its last actual published date; no weekend/holiday fill or imputation.">历史截止2024年12月31日；归档于2026年12月30日取得。每月取来源最后一行真实公布日期，不补周末或节假日，不插值出缺失数据。</p>
+<p>
+<a href="../bonds/" data-zh="→ 回到合成债券实验室" data-en="→ Return to the synthetic Bond Lab">→ 回到合成债券实验室</a>
+</p></section></article>
+<noscript>
+<p data-zh="需要启用JavaScript才能比较曲线。完整数据仍可下载。" data-en="JavaScript is required for interactive comparisons. The full dataset remains available for download.">需要启用JavaScript才能比较曲线。完整数据仍可下载。</p>
+</noscript></main><footer>
+<p data-zh="Market Atlas / Light-Year · 历史数据研究与合成示例，不构成投资建议。" data-en="Market Atlas / Light-Year · Historical data and synthetic examples; not investment advice.">Market Atlas / Light-Year · 历史数据研究与合成示例，不构成投资建议。</p>
+</footer><script type="module" src="/assets/lang.mjs"></script><script type="module" src="/assets/curves-ui.mjs"></script></body></html>

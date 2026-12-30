@@ -66,3 +66,36 @@ body{min-height:100vh}
 .risk-terms>div{display:grid;gap:5px;background:#111e30;border:1px solid var(--line);padding:10px;border-radius:8px;min-width:0}
 .risk-terms small{color:var(--muted)}.risk-terms output{font-variant-numeric:tabular-nums;font-weight:650;overflow-wrap:anywhere}
 @media(max-width:680px){.risk-controls,.risk-terms{grid-template-columns:repeat(2,minmax(0,1fr))}.risk-metrics{grid-template-columns:1fr}.risk-chart-panel .chart{width:100%}}
+
+/* Research station — editorial index, archived market observations and restrained lab surfaces. */
+:root{--bg:#0d1521;--surface:#121e2d;--surface2:#182637;--line:#2a3a4b;--accent:#b9d5df;--focus:#b9d5df}
+body{background:radial-gradient(ellipse at 75% 0,#192c3c 0,transparent 37rem),var(--bg)}
+header{border-bottom:1px solid var(--line)}
+nav .brand{letter-spacing:.015em}
+main{max-width:1180px}
+.title h1,.market-home h1{font-family:Georgia,"Noto Serif SC",serif;font-weight:400;letter-spacing:-.027em}
+.market-home .hero{grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4.5rem);padding:clamp(1.8rem,5vw,4rem) 0 2.6rem}
+.market-home h1{font-size:clamp(2.65rem,5.5vw,4.6rem);line-height:1.04;margin:0 0 1rem}
+.snapshot{min-width:0;margin:0;padding:1.3rem 1.2rem 1rem;border-top:1px solid #7897ac;border-bottom:1px solid var(--line);background:#0d1825aa}
+.snapshot-date{font-size:.72rem;color:var(--muted);letter-spacing:.12em}
+.snapshot h2{font-size:1.15rem;margin:.25rem 0 0}
+.snapshot-chart{display:block;width:100%;height:auto;margin:.55rem 0 .1rem;overflow:visible}
+.snapshot-grid{font:11.5px system-ui;fill:var(--muted)}
+.snapshot-grid path{stroke:var(--line);stroke-width:1;fill:none}
+.snapshot-line{stroke:#8bc6d8;stroke-width:2;fill:none;stroke-linejoin:round}
+.snapshot-points{fill:#bfe4ec;stroke:#102334;stroke-width:1}
+.snapshot-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:.3rem 0 1rem;gap:.5rem}
+.snapshot-metrics div+div{border-left:1px solid var(--line);padding-left:.65rem}
+.snapshot-metrics dt{font-size:.77rem;color:var(--muted)}
+.snapshot-metrics dd{margin:0;font-size:clamp(1.1rem,2.6vw,1.55rem);font-variant-numeric:tabular-nums}
+.snapshot>a{font-size:.83rem}
+.research-list{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}
+.research-list .card{background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:1.2rem .15rem;transition:background-color .18s}
+.research-list .card:hover,.research-list .card:focus-visible{background:#182637}
+.research-list h3{margin:0;font-size:1.14rem;font-weight:550}
+.research-list p{margin:.45rem 0 .6rem;font-size:.9rem;line-height:1.55}
+.research-list .arrow{font-size:.8rem;letter-spacing:.015em}
+.panel,.note{border-radius:.5rem}
+.panel{background:var(--surface)}
+@media(max-width:760px){.market-home .hero,.research-list{grid-template-columns:1fr}.market-home .hero{padding:1.25rem 0 1.8rem;gap:1.6rem}.snapshot{padding:1rem .6rem}.research-list .card{padding:1rem .15rem}}
+@media(prefers-reduced-motion:reduce){.research-list .card{transition:none}}

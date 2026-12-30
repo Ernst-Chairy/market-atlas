@@ -36,3 +36,8 @@ The local teaching website is `http://localhost:8000/`. The verified public site
 First visits follow the primary browser language: Chinese for Chinese locales, English otherwise. An explicit switch remembers the language with the same first-party preference as the Light-Year portal and uses local storage if cookies are unavailable. No identifier or reading history is shared.
 
 首次访问按浏览器首选语言显示中文或英文；手动切换在 Light-Year 官方 HTTPS 子域间共享语言偏好，不共享身份或阅读记录。
+
+
+## Editions / 语言版本
+
+The default routes are native English HTML; Simplified Chinese routes are under `/zh/`. The language switch preserves laboratory calculations and form inputs while updating the URL. Edit the English route’s paired `data-en` / `data-zh` attributes and run `python scripts/editions.py` to regenerate the two editions. The homepage curve is generated from the final observation in the repository’s archived Treasury CSV, never a live quote.
