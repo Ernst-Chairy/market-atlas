@@ -8,7 +8,7 @@ try {
   await mkdir('test-results',{recursive:true});
   for(const [locale,expected] of [['zh-CN','zh-Hans'],['en-US','en'],['ja-JP','en']]){
     const page=await browser.newPage({locale});
-    for(const route of ['', 'flows/', 'bonds/', 'curves/', 'futures/', 'methodology/']){
+    for(const route of ['', 'flows/', 'bonds/', 'curves/', 'futures/', 'equities/', 'methodology/']){
       await page.goto(new URL(route,base).href);
       assert.equal(await page.locator('html').getAttribute('lang'),expected);
       assert.equal(await page.evaluate(()=>localStorage.getItem('market-atlas-language')),null);
@@ -69,7 +69,7 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.match(await value('status'),/investor money left/);
     assert.equal(await page.locator('h1').innerText(),'Assets rose. Did money flow in?');
-    for(const route of ['flows/','methodology/','bonds/','curves/','futures/','']){
+    for(const route of ['flows/','methodology/','bonds/','curves/','futures/','equities/','']){
       await page.goto(new URL(route,base).href);
       assert.equal(await page.locator('html').getAttribute('lang'),'en');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`width ${width} ${route}`);
@@ -167,8 +167,29 @@ try {
     await page.click('#futures-reset');assert.equal(await value('total-pnl'),'0.00');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`futures Chinese width ${width}`);
     if([390,1440].includes(width))await page.screenshot({path:'test-results/futures-zh-'+width+'.png',fullPage:true});
+    await page.locator('.breadcrumbs a').click();
+    await page.locator('a.card[href="equities/"]').click();await page.waitForURL(/\/equities\/$/);
+    assert.equal(await value('price-return'),'+4.00%');
+    assert.equal(await value('cash-return'),'+7.00%');
+    assert.equal(await value('reinvest-return'),'+7.14%');
+    assert.equal(await page.locator('#equity-chart path').count(),3);
+    assert.equal(await page.locator('#equity-rows tr').count(),4);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`equities Chinese width ${width}`);
+    if([390,1440].includes(width))await page.screenshot({path:'test-results/equities-zh-'+width+'.png',fullPage:true});
+    await page.selectOption('#scenario','falling');assert.equal(await value('cash-return'),'-45.00%');assert.equal(await value('reinvest-return'),'-50.00%');
+    await page.selectOption('#scenario','reverse');assert.equal(await value('reinvest-return'),'+10.00%');
+    await page.selectOption('#scenario','same-day');assert.equal(await value('cash-return'),'-0.25%');
+    await page.click('#language');assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    assert.equal(await page.locator('#scenario').inputValue(),'same-day');assert.equal(await value('cash-return'),'-0.25%');
+    await page.click('#add-session');assert.equal(await page.locator('#scenario').inputValue(),'custom');assert.equal(await page.locator('#equity-rows tr').count(),3);
+    await page.click('#remove-session');assert.equal(await page.locator('#equity-rows tr').count(),2);
+    await page.locator('#equity-inputs tr:last-child input[data-field="price"]').fill('');
+    assert.equal(await value('price-return'),'—');assert.equal(await page.locator('#equity-chart path').count(),0);
+    await page.click('#equity-reset');assert.equal(await value('reinvest-return'),'+7.14%');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`equities English width ${width}`);
+    if([390,1440].includes(width))await page.screenshot({path:'test-results/equities-en-'+width+'.png',fullPage:true});
     assert.deepEqual(errors,[]);
     await page.close();
   }
 } finally {await browser.close()}
-console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, historical Treasury curves, futures margin, language persistence, 6 pages passed.');
+console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, historical Treasury curves, futures margin, language persistence, 7 pages passed.');
