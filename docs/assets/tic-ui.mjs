@@ -38,7 +38,8 @@ function charts(r){
   if(pts.length>1)svg(history,'path',{d:pts.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' '),fill:'none',stroke:colors[k],'stroke-width':2.1,'stroke-dasharray':['none','6 4','2 4'][i]});
   pts.forEach(([x,y],j)=>{const c=svg(history,'circle',{cx:x,cy:y,r:pts.length>20?2.2:3.6,fill:colors[k]});svg(c,'title',{},context[j].date+' '+translate(...names[k])+': '+text(context[j][k])+' USD bn')});
  }
- context.forEach((row,i)=>{if(i===0||i===context.length-1||i%Math.ceil(context.length/5)===0)svg(history,'text',{x:x(i),y:b.bottom+24,fill:'#a7b2c3','text-anchor':'middle','font-size':11},row.date)});
+ const ticks=new Set(Array.from({length:Math.min(4,context.length)},(_,i)=>context.length===1?0:Math.round(i*(context.length-1)/(Math.min(4,context.length)-1))));
+ context.forEach((row,i)=>{if(ticks.has(i))svg(history,'text',{x:x(i),y:b.bottom+24,fill:'#a7b2c3','text-anchor':context.length===1?'middle':i===context.length-1?'end':i===0?'start':'middle','font-size':11},row.date)});
  history.setAttribute('aria-label',translate('逐月净交易、估值变化和残差，精确数值在账本。','Monthly transactions, valuation and residual; exact values in the ledger.'));
 }
 function render(){

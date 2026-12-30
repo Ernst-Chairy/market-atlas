@@ -197,6 +197,7 @@ try {
     assert.equal(await page.locator('#tic-bars rect').count(),4);
     assert.equal(await page.locator('#tic-history path').count(),3);
     assert.equal(await page.locator('#tic-history circle').count(),36);
+    assert.equal(await page.locator('#tic-history text').filter({hasText:/^2026-09$/}).getAttribute('text-anchor'),'end');
     assert.match(await value('tic-history-period'),/12 months of context/);
     assert.equal(await page.locator('#tic-rows tr').count(),1);
     assert.equal(await page.locator('#tic-start option').count(),34);
