@@ -19,14 +19,15 @@ function chart(params,selected){
    const shock=-300+i*25;return {shock,...priceBond({...params,shockBps:shock})};
  });
  const ext=samples.flatMap(v=>[v.exact,v.linear,v.quadratic]);
- const lo=Math.min(0,...ext),hi=Math.max(0,...ext),span=Math.max(hi-lo,.001);
- const x=v=>47+(v+300)/600*347,y=v=>168-(v-lo)/span*140;
- for(let i=0;i<5;i++){const v=lo+span*i/4;svg.append(node('line',{x1:47,x2:394,y1:y(v),y2:y(v),stroke:'#29394e'}),node('text',{x:42,y:y(v)+4,'text-anchor':'end',fill:'#a7b2c3','font-size':11},v.toFixed(1)+'%'))}
- svg.append(node('line',{x1:47,x2:394,y1:y(0),y2:y(0),stroke:'#64758c','stroke-dasharray':'3 3'}));
+ const maxAbs=Math.max(.1,...ext.map(Math.abs)),step=maxAbs>=1?5:.1,bound=Math.ceil(maxAbs/step)*step;
+ const lo=-bound,span=2*bound;
+ const x=v=>68+(v+300)/600*326,y=v=>168-(v-lo)/span*140;
+ for(let i=0;i<5;i++){const v=lo+span*i/4;svg.append(node('line',{x1:68,x2:394,y1:y(v),y2:y(v),stroke:'#29394e'}),node('text',{x:61,y:y(v)+4,'text-anchor':'end',fill:'#a7b2c3','font-size':11},v.toFixed(1)+'%'))}
+ svg.append(node('line',{x1:68,x2:394,y1:y(0),y2:y(0),stroke:'#64758c','stroke-dasharray':'3 3'}));
  for(const shock of [-300,-150,0,150,300]){
    svg.append(node('text',{x:x(shock),y:188,'text-anchor':'middle',fill:'#a7b2c3','font-size':12},String(shock)));
  }
- svg.append(node('text',{x:220,y:209,'text-anchor':'middle',fill:'#a7b2c3','font-size':12},translate('收益率变动（基点）','Yield shock (bp)')));
+ svg.append(node('text',{x:231,y:209,'text-anchor':'middle',fill:'#a7b2c3','font-size':12},translate('收益率变动（基点）','Yield shock (bp)')));
  for(const [k,color,dash] of [['linear','#9daaca','5 5'],['quadratic','#e5bf88','3 3'],['exact','#82c7ac','']]){
   const path=samples.map((v,i)=>(i?'L':'M')+x(v.shock).toFixed(2)+' '+y(v[k]).toFixed(2)).join(' ');
   svg.append(node('path',{d:path,fill:'none',stroke:color,'stroke-width':k==='exact'?3:2,'stroke-dasharray':dash,'stroke-linejoin':'round'}));

@@ -56,6 +56,8 @@ try {
     assert.equal(await value('modified'),'4.49');
     assert.equal(await value('exact'),'-4.38%');
     assert.equal(await page.locator('#bond-curve path').count(),3);
+    assert.equal(await page.locator('.bond-formula math').count(),5);
+    assert.equal(await page.locator('#bond-curve text').filter({hasText:/^0\.0%$/}).count(),1);
     await page.locator('.cashflow-details summary').click();
     assert.equal(await page.locator('#bond-cashflows tr').count(),10);
     await page.click('#long-bond');assert.equal(await value('shock-price'),'922.05');
