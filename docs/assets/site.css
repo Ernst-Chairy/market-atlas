@@ -30,3 +30,15 @@ body{min-height:100vh}
 .futures-work{margin-bottom:1rem;grid-template-columns:minmax(255px,.8fr) minmax(0,1.2fr)}.futures-work>.panel{min-width:0}.futures-fields input,.futures-fields select{min-width:0;width:100%}.futures-metrics .metric{display:block}.futures-metrics .metric output{font-size:clamp(1.04rem,2.2vw,1.52rem)}.futures-chart{height:auto;min-height:0}.futures-ledger{margin-bottom:1.4rem}.futures-table-scroll{overflow:auto;max-width:100%}.futures-table{border-collapse:collapse;width:100%;min-width:690px;font-size:.85rem;font-variant-numeric:tabular-nums}.futures-table td,.futures-table th{text-align:right;padding:.65rem .5rem;border-bottom:1px solid var(--line)}.futures-table td:first-child,.futures-table th:first-child{text-align:left}.futures-table th{font-weight:550;color:var(--muted)}.futures-table .failed-row{color:var(--negative)}.futures-ledger .muted{font-size:.87rem;margin-top:.8rem}
 @media(max-width:760px){.futures-work{grid-template-columns:minmax(0,1fr)}.futures-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){.futures-metrics{grid-template-columns:1fr}.futures-metrics .metric{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.5rem}.futures-chart text{font-size:16px}.futures-table{font-size:.8rem}}
+
+/* Keep corporate-action inputs compact, with an independent scroll region. */
+.equity-input-scroll{overflow:auto;max-width:100%;margin:.65rem 0 1rem}
+.equity-input-table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:260px;font-size:.83rem}
+.equity-input-table th{font-weight:550;color:var(--muted);text-align:left}
+.equity-input-table th:first-child{width:2.2rem}
+.equity-input-table td,.equity-input-table th{padding:.25rem}
+.equity-input-table input{padding:.4rem .25rem;width:100%;min-width:0;font-size:.86rem;font-variant-numeric:tabular-nums}
+.equity-input-table td:nth-child(2),.equity-input-table td:nth-child(3){width:28%}
+.equity-work .metric small:last-child{margin-top:.4rem;overflow-wrap:anywhere}
+.equity-work .metric output{line-height:1.3}
+@media(max-width:420px){.equity-work .metric small:last-child{grid-column:1/-1;justify-self:end;margin-top:0}}

@@ -2,7 +2,8 @@
 
 - [x] AUM reconciliation: exact arithmetic, missing values, explicit residual, synthetic scenarios, static browser experiment.
 - [ ] Fund and cross-border datasets: confirm licensing and metadata, distinguish estimates/revisions and sector coverage before ingestion.
-- [ ] Equity: adjusted-close vs total return, benchmark-relative results and trading calendar.
+- [x] Synthetic equity: split-adjusted price paths, retained dividends and reinvested total returns.
+- [ ] Equity research: benchmark-relative results, trading calendar and licensed data.
 - [x] Fixed income: independent pricing, Macaulay/modified duration, convexity, DV01 and full-vs-approximate shock lab. 36 historic Treasury par curves and period-to-period spread comparison using official observations. Further: settlement/day-count conventions, more public market datasets.
 - [x] Futures daily settlement: synthetic long/short positions, initial and maintenance margin, cash calls and a funded/unfunded stopping rule.
 - [ ] Further derivatives: contract roll, payoff and exposures; research documented historical series.
