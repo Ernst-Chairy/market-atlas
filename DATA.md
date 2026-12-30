@@ -9,3 +9,7 @@
 - [Japan MOF securities transactions FAQ](https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/faq_its_english.html): designated major investor reporting differs from BOP coverage; verify sign convention and January 2014 break before comparison.
 
 Each real source requires observed release dates, data version, coverage, currency, unit, measure definitions, licensing/redistribution review and a documented update policy. Do not combine holdings and flows from incompatible populations or periods.
+
+## Fixed income model / 固定收益模型
+
+The Bond Lab is an original, entirely synthetic cash-flow experiment. Inputs are hypothetical face amount, coupon, term, periodic frequency, nominal annual yield and parallel yield shock, not prices fetched from an exchange. Valuation is at a coupon date, no accrued interest, call or credit risk. References: [SEC fixed-income investor bulletin](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-86), [TreasuryDirect notes/bonds pricing](https://treasurydirect.gov/marketable-securities/understanding-pricing/), [FINRA duration/convexity](https://syndication.finra.org/content/duration-what-interest-rate-hike-could-do-your-bond-portfolio). None of their market data are ingested or republished.
