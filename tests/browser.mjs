@@ -8,7 +8,7 @@ try {
   await mkdir('test-results',{recursive:true});
   for(const [locale,expected] of [['zh-CN','zh-Hans'],['en-US','en'],['ja-JP','en']]){
     const page=await browser.newPage({locale});
-    for(const route of ['', 'flows/', 'bonds/', 'curves/', 'futures/', 'equities/', 'methodology/']){
+    for(const route of ['', 'flows/', 'bonds/', 'curves/', 'futures/', 'equities/', 'cross-border/', 'methodology/']){
       await page.goto(new URL(route,base).href);
       assert.equal(await page.locator('html').getAttribute('lang'),expected);
       assert.equal(await page.evaluate(()=>localStorage.getItem('market-atlas-language')),null);
@@ -69,7 +69,7 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.match(await value('status'),/investor money left/);
     assert.equal(await page.locator('h1').innerText(),'Assets rose. Did money flow in?');
-    for(const route of ['flows/','methodology/','bonds/','curves/','futures/','equities/','']){
+    for(const route of ['flows/','methodology/','bonds/','curves/','futures/','equities/','cross-border/','']){
       await page.goto(new URL(route,base).href);
       assert.equal(await page.locator('html').getAttribute('lang'),'en');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`width ${width} ${route}`);
@@ -188,8 +188,31 @@ try {
     await page.click('#equity-reset');assert.equal(await value('reinvest-return'),'+7.14%');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`equities English width ${width}`);
     if([390,1440].includes(width))await page.screenshot({path:'test-results/equities-en-'+width+'.png',fullPage:true});
+    await page.locator('.breadcrumbs a').click();
+    await page.locator('a.card[href="cross-border/"]').click();await page.waitForURL(/\/cross-border\/$/);
+    assert.equal(await value('tic-change'),'-153.965');
+    assert.equal(await value('tic-net'),'+191.727');
+    assert.equal(await value('tic-valuation'),'-504.345');
+    assert.equal(await value('tic-residual'),'+158.653');
+    assert.equal(await page.locator('#tic-bars rect').count(),4);
+    assert.equal(await page.locator('#tic-rows tr').count(),1);
+    assert.equal(await page.locator('#tic-start option').count(),34);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`TIC English width ${width}`);
+    if([390,1440].includes(width))await page.screenshot({path:'test-results/tic-en-'+width+'.png',fullPage:true});
+    await page.click('#tic-jan');assert.equal(await value('tic-change'),'+171.134');assert.equal(await value('tic-net'),'-38.812');
+    await page.click('#tic-all');assert.equal(await value('tic-change'),'+12,167.358');assert.equal(await page.locator('#tic-rows tr').count(),34);
+    await page.selectOption('#tic-asset','treas');assert.equal(await value('tic-net'),'+1,260.047');
+    await page.click('#language');assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
+    assert.equal(await page.locator('#tic-asset').inputValue(),'treas');assert.equal(await value('tic-net'),'+1,260.047');
+    await page.selectOption('#tic-start','2026-10');await page.selectOption('#tic-end','2026-09');
+    assert.equal(await value('tic-change'),'—');assert.equal(await page.locator('#tic-rows tr').count(),0);
+    await page.click('#tic-sept');assert.equal(await value('tic-change'),'-153.965');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`TIC Chinese width ${width}`);
+    if([390,1440].includes(width))await page.screenshot({path:'test-results/tic-zh-'+width+'.png',fullPage:true});
+    const ticCsv=await page.request.get(new URL('assets/tic-monthly.csv',base).href);
+    assert.equal(ticCsv.status(),200);assert.equal((await ticCsv.text()).trim().split('\n').length,36);
     assert.deepEqual(errors,[]);
     await page.close();
   }
 } finally {await browser.close()}
-console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, historical Treasury curves, futures margin, language persistence, 7 pages passed.');
+console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, historical Treasury curves, futures margin, language persistence, 8 pages passed.');
