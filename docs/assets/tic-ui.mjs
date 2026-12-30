@@ -29,21 +29,23 @@ function charts(r){
  }
  bars.setAttribute('aria-label',translate('本期持仓变化、净交易、估值与其他残差对比。','Period holdings change, net transactions, valuation and residual.'));
  const history=$('tic-history');history.replaceChildren();
- const ks=keys.slice(1),b=axis(history,r.ledger.flatMap(v=>ks.map(k=>v[k])));
- const x=i=>r.ledger.length===1?(b.left+b.right)/2:b.left+i/(r.ledger.length-1)*(b.right-b.left);
+ const end=r.ledger.at(-1).date, context=r.ledger.length===1?period($('tic-asset').value,dates[Math.max(0,dates.indexOf(end)-11)],end).ledger:r.ledger;
+ $('tic-history-period').textContent=translate((r.ledger.length===1?'单月选择：向前展示最多12个月（含所选月）：':'已选区间：')+context[0].date+' — '+end,(r.ledger.length===1?'Single-month selection: up to 12 months of context, ending in ':'Selected period: ')+(r.ledger.length===1?end+' (from '+context[0].date+')':context[0].date+' — '+end));
+ const ks=keys.slice(1),b=axis(history,context.flatMap(v=>ks.map(k=>v[k])));
+ const x=i=>context.length===1?(b.left+b.right)/2:b.left+i/(context.length-1)*(b.right-b.left);
  for(const [i,k] of ks.entries()){
-  let pts=r.ledger.map((row,index)=>[x(index),b.y(row[k])]);
+  let pts=context.map((row,index)=>[x(index),b.y(row[k])]);
   if(pts.length>1)svg(history,'path',{d:pts.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' '),fill:'none',stroke:colors[k],'stroke-width':2.1,'stroke-dasharray':['none','6 4','2 4'][i]});
-  pts.forEach(([x,y],j)=>{const c=svg(history,'circle',{cx:x,cy:y,r:pts.length>20?2.2:3.6,fill:colors[k]});svg(c,'title',{},r.ledger[j].date+' '+translate(...names[k])+': '+text(r.ledger[j][k])+' USD bn')});
+  pts.forEach(([x,y],j)=>{const c=svg(history,'circle',{cx:x,cy:y,r:pts.length>20?2.2:3.6,fill:colors[k]});svg(c,'title',{},context[j].date+' '+translate(...names[k])+': '+text(context[j][k])+' USD bn')});
  }
- r.ledger.forEach((row,i)=>{if(i===0||i===r.ledger.length-1||i%Math.ceil(r.ledger.length/5)===0)svg(history,'text',{x:x(i),y:b.bottom+24,fill:'#a7b2c3','text-anchor':'middle','font-size':11},row.date)});
+ context.forEach((row,i)=>{if(i===0||i===context.length-1||i%Math.ceil(context.length/5)===0)svg(history,'text',{x:x(i),y:b.bottom+24,fill:'#a7b2c3','text-anchor':'middle','font-size':11},row.date)});
  history.setAttribute('aria-label',translate('逐月净交易、估值变化和残差，精确数值在账本。','Monthly transactions, valuation and residual; exact values in the ledger.'));
 }
 function render(){
  const status=$('tic-status');let r;
  try{r=period($('tic-asset').value,$('tic-start').value,$('tic-end').value)}catch{
   for(const k of keys)$('tic-'+k).textContent='—';
-  $('tic-bars').replaceChildren();$('tic-history').replaceChildren();$('tic-rows').replaceChildren();status.dataset.state='error';status.textContent=translate('请选择有效区间：起始月不能晚于最后一月。','Choose a valid period: the first month cannot be later than the last month.');return;
+  $('tic-bars').replaceChildren();$('tic-history').replaceChildren();$('tic-rows').replaceChildren();$('tic-history-period').textContent='';status.dataset.state='error';status.textContent=translate('请选择有效区间：起始月不能晚于最后一月。','Choose a valid period: the first month cannot be later than the last month.');return;
  }
  for(const k of keys){let v=$('tic-'+k);v.textContent=text(r[k]);v.title=r[k]+' USD million';v.classList.toggle('negative',r[k]<0);v.classList.toggle('positive',r[k]>0&&k!=='residual')}
  status.dataset.state='balanced';status.textContent=translate('期初 '+text(r.opening,false)+' → 期末 '+text(r.closing,false)+' 十亿美元；共 '+r.ledger.length+' 个月。','Opening '+text(r.opening,false)+' → closing '+text(r.closing,false)+' USD bn; '+r.ledger.length+' month(s).');

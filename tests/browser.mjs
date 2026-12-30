@@ -195,6 +195,9 @@ try {
     assert.equal(await value('tic-valuation'),'-504.345');
     assert.equal(await value('tic-residual'),'+158.653');
     assert.equal(await page.locator('#tic-bars rect').count(),4);
+    assert.equal(await page.locator('#tic-history path').count(),3);
+    assert.equal(await page.locator('#tic-history circle').count(),36);
+    assert.match(await value('tic-history-period'),/12 months of context/);
     assert.equal(await page.locator('#tic-rows tr').count(),1);
     assert.equal(await page.locator('#tic-start option').count(),34);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`TIC English width ${width}`);
