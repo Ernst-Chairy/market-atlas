@@ -3,15 +3,16 @@
 *A quiet observatory for the movement of capital.*  
 **资金的流向，比价格的喧嚣更值得辨认。**
 
-Market Atlas is an independent research and teaching project within Light-Year. Its first working model separates changes in fund assets from subscriptions, redemptions, valuation and other changes. The flow, bond, futures and equity experiments are synthetic; the yield-curve explorer uses dated public statistical observations. No prices or account balances are live.
+Market Atlas is an independent research and teaching project within Light-Year. Its first working model separates changes in fund assets from subscriptions, redemptions, valuation and other changes. The flow, bond, futures and equity experiments are synthetic; the yield-curve and cross-border capital explorers use dated public statistical observations. No prices or account balances are live.
 
-市场图谱是光年数字空间的独立金融研究项目。第一版以基金规模调和为入口，帮助区分资金净流、市场估值与其他变动。资金流、债券定价、期货保证金与股票总回报实验为原创合成教学样本；历史收益率曲线来自公开官方统计。均不代表实时行情或真实账户。
+市场图谱是光年数字空间的独立金融研究项目。第一版以基金规模调和为入口，帮助区分资金净流、市场估值与其他变动。资金流、债券定价、期货保证金与股票总回报实验为原创合成教学样本；历史收益率曲线与跨境资本流来自公开官方统计。均不代表实时行情或真实账户。
 
 - **The Flow Observatory / 资金流观测室** — editable five-variable ledger, signed waterfall, balance test and five worked scenarios.
 - **Bond Lab / 债券实验室** — fixed-coupon cash-flow model, exact yield shocks, Macaulay/modified duration, convexity and DV01; interactive curve and full modeled ledger.
 - **Historical Yield Curves / 历史收益率曲线** — official U.S. Treasury month-end 2022–2024 observations, comparison, spread history and reproducible data extract.
 - **Futures Margin Lab / 期货保证金实验室** — synthetic daily mark-to-market, initial/maintenance margin, funding calls and path-dependent cash demand with exact Python/JS reconciliation.
 - **Equity Return Lab / 股票总回报实验室** — split-adjusted price returns, retained cash dividends and fractional reinvestment, with exact rational arithmetic and editable daily ledger.
+- **Cross-border Capital Observatory / 跨境资本流观测室** — 34 monthly reconciliations of official Treasury TIC SLT foreign holdings of U.S. long-term securities, 2024–October 2026; distinguish net transactions, valuation and residual across four security types and the official total.
 - **Method / 研究方法** — distinguish holdings, transactions, valuation, sample scope and release timing.
 - Python reference model, exact decimal arithmetic, CSV schema, repeatable tests; the static browser model uses integer cents.
 - Planned: benchmark-relative equity research, fixed-income settlement conventions and further term structures, futures roll mechanics, option payoffs, cross-asset portfolio risk, research backtests with costs and out-of-sample validation.
