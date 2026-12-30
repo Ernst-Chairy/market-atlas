@@ -38,7 +38,7 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.match(await value('status'),/investor money left/);
     assert.equal(await page.locator('h1').innerText(),'Assets rose. Did money flow in?');
-    for(const route of ['flows/','methodology/','bonds/','']){
+    for(const route of ['flows/','methodology/','bonds/','curves/','']){
       await page.goto(new URL(route,base).href);
       assert.equal(await page.locator('html').getAttribute('lang'),'en');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`width ${width} ${route}`);
@@ -75,8 +75,38 @@ try {
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`bonds Chinese width ${width}`);
     if([390,1440].includes(width))await page.screenshot({path:'test-results/bonds-zh-'+width+'.png',fullPage:true});
     if(width<=390) assert.ok((await page.locator('nav').boundingBox()).height<135);
+    await page.locator('a[href="../curves/"]').click();
+    await page.waitForURL(/\/curves\/$/);
+    assert.equal(await value('spread-a'),'+33 bp');
+    assert.equal(await value('spread-b'),'−106 bp');
+    assert.equal(await value('spread-change'),'+139 bp');
+    assert.equal(await value('short-spread'),'+21 bp / −162 bp');
+    assert.equal(await page.locator('#curve-rows tr').count(),10);
+    assert.equal(await page.locator('#yield-plot path').count(),2);
+    assert.equal(await page.locator('#yield-plot circle').count(),20);
+    assert.equal(await page.locator('#curve-a option').count(),36);
+    assert.equal(await page.locator('#curve-b option').count(),36);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`curves width ${width}`);
+    if([390,1440].includes(width))await page.screenshot({path:'test-results/curves-zh-'+width+'.png',fullPage:true});
+    await page.selectOption('#curve-a','2022-01-31');assert.equal(await value('spread-a'),'+61 bp');
+    assert.equal(await value('spread-change'),'+167 bp');
+    await page.selectOption('#curve-b','2022-01-31');assert.equal(await value('spread-change'),'0 bp');
+    assert.equal(await page.locator('#curve-rows td:last-child').filter({hasText:'0 bp'}).count(),10);
+    await page.click('#language');assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    assert.equal(await page.locator('h1').innerText(),'The shape of interest rates');
+    assert.equal(await page.locator('#curve-a').inputValue(),'2022-01-31');
+    await page.click('#curve-reset');assert.equal(await value('spread-change'),'+139 bp');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`curves English width ${width}`);
+    if([390,1440].includes(width))await page.screenshot({path:'test-results/curves-en-'+width+'.png',fullPage:true});
+    const csv=await page.request.get(new URL('assets/treasury-monthly.csv',base).href);
+    assert.equal(csv.status(),200);
+    assert.equal((await csv.text()).trim().split('\n').length,37);
+    await page.locator('.breadcrumbs a').click();
+    await page.locator('a.card[href="curves/"]').click();await page.waitForURL(/\/curves\/$/);
+    assert.equal(await value('spread-a'),'+33 bp');
+    await page.click('#language');
     assert.deepEqual(errors,[]);
     await page.close();
   }
 } finally {await browser.close()}
-console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, language persistence, 4 pages passed.');
+console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, historical Treasury curves, language persistence, 5 pages passed.');
