@@ -6,11 +6,13 @@ const base = process.env.SITE_URL || 'http://127.0.0.1:8000/';
 const browser = await chromium.launch({headless:true});
 try {
   await mkdir('test-results',{recursive:true});
-  for(const [locale,expected] of [['zh-CN','zh-Hans'],['en-US','en'],['ja-JP','en']]){
+  for(const locale of ['zh-CN','en-US','ja-JP']){
     const page=await browser.newPage({locale});
     for(const route of ['', 'flows/', 'bonds/', 'curves/', 'futures/', 'equities/', 'cross-border/', 'portfolio/', 'methodology/']){
       await page.goto(new URL(route,base).href);
-      assert.equal(await page.locator('html').getAttribute('lang'),expected);
+      assert.equal(await page.locator('html').getAttribute('lang'),'en');
+      await page.goto(new URL('zh/'+route,base).href);
+      assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
       assert.equal(await page.evaluate(()=>localStorage.getItem('market-atlas-language')),null);
     }
     await page.close();
@@ -28,8 +30,11 @@ try {
   await context.addCookies([{name:'ly_language',value:'zh-CN',domain:'.light-year.space',path:'/',secure:true,sameSite:'Lax'}]);
   const publicPage=await context.newPage();
   await publicPage.goto('https://finance.light-year.space/');
+  assert.equal(await publicPage.locator('html').getAttribute('lang'),'en');
+  await publicPage.goto('https://finance.light-year.space/zh/');
   assert.equal(await publicPage.locator('html').getAttribute('lang'),'zh-Hans');
   await publicPage.locator('#language').click();
+  assert.equal(publicPage.url(),'https://finance.light-year.space/');
   assert.equal(await publicPage.locator('html').getAttribute('lang'),'en');
   assert.equal((await context.cookies()).find(c=>c.name==='ly_language').value,'en');
   await publicPage.goto('https://finance.light-year.space/curves/');
@@ -40,8 +45,12 @@ try {
     const page=await browser.newPage({locale:'zh-CN',viewport:{width,height:844}});
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    const response=await page.goto(base);
+    const response=await page.goto(new URL('zh/',base).href);
     assert.equal(response.status(),200);
+    assert.equal(await page.locator('.snapshot-points circle').count(),10);
+    assert.equal(await page.locator('.snapshot-metrics dd').last().innerText(),'+33 bp');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    if([390,1440].includes(width))await page.screenshot({path:'test-results/home-zh-'+width+'.png',fullPage:true});
     await page.locator('.cta').click();
     await page.waitForURL(/\/flows\/$/);
     const value=async id=>page.locator('#'+id).innerText();
@@ -102,6 +111,7 @@ try {
     await page.click('#reset-bond');
     await page.click('#language');
     assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
+    assert.match(page.url(),/\/zh\/bonds\/$/);
     assert.equal(await page.locator('h1').innerText(),'利率改变，债券值多少钱？');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`bonds Chinese width ${width}`);
     if([390,1440].includes(width))await page.screenshot({path:'test-results/bonds-zh-'+width+'.png',fullPage:true});
@@ -215,7 +225,7 @@ try {
     if([390,1440].includes(width))await page.screenshot({path:'test-results/tic-zh-'+width+'.png',fullPage:true});
     const ticCsv=await page.request.get(new URL('assets/tic-monthly.csv',base).href);
     assert.equal(ticCsv.status(),200);assert.equal((await ticCsv.text()).trim().split('\n').length,36);
-    await page.goto(new URL('',base).href);
+    await page.goto(new URL('zh/',base).href);
     await page.locator('a.card[href="portfolio/"]').click();await page.waitForURL(/\/portfolio\/$/);
     assert.equal(await value('risk-sigma'),'10.58%');
     assert.equal(await value('risk-benchmark'),'16.00%');
