@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An educational two-asset covariance and stress experiment."><title>组合风险 / Portfolio Risk · Market Atlas</title><link rel="stylesheet" href="../assets/site.css"></head>
+<body><header><nav aria-label="Main navigation"><a class="brand" href="../">Market Atlas · 市场图谱</a><a href="../flows/" data-zh="资金流" data-en="Flows">资金流</a><a href="../bonds/" data-zh="债券" data-en="Bonds">债券</a><a href="../methodology/" data-zh="方法" data-en="Method">方法</a><a href="https://light-year.space/">Light-Year ↗</a><button id="language" type="button">English</button></nav></header>
+
+
+<main><div class="breadcrumbs"><a href="../" data-zh="市场图谱" data-en="Market Atlas">市场图谱</a> / <span  data-zh="组合风险" data-en="Portfolio risk">组合风险</span></div><div class="title">
+<span class="badge" data-zh="原创合成实验 · 非真实资产配置" data-en="SYNTHETIC EXPERIMENT · NOT AN ALLOCATION RECOMMENDATION">原创合成实验 · 非真实资产配置</span>
+<h1  data-zh="分散之后，风险去了哪里？" data-en="Where does risk go when we diversify?">分散之后，风险去了哪里？</h1>
+<p class="muted" data-zh="两项虚拟资产、固定权重与一组假设年化波动率。改变相关性，观察波动率如何变化；再用单独的压力情景检视共同下跌可能带来的损失。" data-en="Two fictional assets, fixed weights and assumed annual volatilities. Change their correlation to explore portfolio volatility, then consider a separate joint-loss stress scenario.">两项虚拟资产、固定权重与一组假设年化波动率。改变相关性，观察波动率如何变化；再用单独的压力情景检视共同下跌可能带来的损失。</p>
+</div><section class="panel"><h2 data-zh="选择模型假设" data-en="Set the model assumptions">选择模型假设</h2><div class="risk-controls">
+<label class="risk-field"><span  data-zh="资产 A 权重 (%)" data-en="Asset A weight (%)">资产 A 权重 (%)</span><input id="risk-weight" type="number" min="0" max="100" step="1" value="60" inputmode="numeric"></label>
+<label class="risk-field"><span  data-zh="A 年化波动率 (%)" data-en="A annual volatility (%)">A 年化波动率 (%)</span><input id="risk-vol-a" type="number" min="0" max="100" step="1" value="20" inputmode="numeric"></label>
+<label class="risk-field"><span  data-zh="B 年化波动率 (%)" data-en="B annual volatility (%)">B 年化波动率 (%)</span><input id="risk-vol-b" type="number" min="0" max="100" step="1" value="10" inputmode="numeric"></label>
+<label class="risk-field"><span  data-zh="相关系数 × 100" data-en="Correlation × 100">相关系数 × 100</span><input id="risk-rho" type="number" min="-100" max="100" step="1" value="-50" inputmode="numeric"></label>
+<label class="risk-field"><span  data-zh="A 压力回报 (%)" data-en="A stress return (%)">A 压力回报 (%)</span><input id="risk-shock-a" type="number" min="-100" max="100" step="1" value="-20" inputmode="numeric"></label>
+<label class="risk-field"><span  data-zh="B 压力回报 (%)" data-en="B stress return (%)">B 压力回报 (%)</span><input id="risk-shock-b" type="number" min="-100" max="100" step="1" value="-10" inputmode="numeric"></label>
+</div><p class="muted" id="risk-weight-b"></p><div class="scenario-buttons risk-buttons">
+<button type="button" data-risk="balanced" data-zh="60/40 · ρ = −0.5" data-en="60/40 · ρ = −0.5">60/40 · ρ = −0.5</button>
+<button type="button" data-risk="together" data-zh="完全正相关" data-en="Perfect positive correlation">完全正相关</button>
+<button type="button" data-risk="offset" data-zh="完全负相关、共同下跌" data-en="Perfect negative correlation + joint loss">完全负相关、共同下跌</button>
+<button type="button" data-risk="concentrated" data-zh="单一资产" data-en="Single asset">单一资产</button>
+</div>
+<p class="muted" data-zh="相关系数填写 −100 至 100 的整数（−50 表示 −0.50）。权重 B = 100% − 权重 A，不允许做空或杠杆。压力回报与年化波动假设分开输入。" data-en="Enter an integer from −100 to 100 for correlation (−50 represents −0.50). Asset B receives the remaining weight; no shorting or leverage. Stress returns are separate assumptions.">相关系数填写 −100 至 100 的整数（−50 表示 −0.50）。权重 B = 100% − 权重 A，不允许做空或杠杆。压力回报与年化波动假设分开输入。</p>
+</section><div class="numbers risk-metrics">
+<div class="metric"><small  data-zh="组合年化波动率" data-en="Portfolio annual volatility">组合年化波动率</small><output id="risk-sigma">10.58%</output></div>
+<div class="metric"><small  data-zh="若完全正相关" data-en="If perfectly positively correlated">若完全正相关</small><output id="risk-benchmark">16.00%</output></div>
+<div class="metric"><small  data-zh="一次性压力回报" data-en="One-off stress return">一次性压力回报</small><output id="risk-stress">−16.00%</output></div>
+</div><p id="risk-status" class="status" aria-live="polite"></p><section class="panel risk-chart-panel">
+<h2  data-zh="权重改变，年化波动率如何变化？" data-en="How does annual volatility vary with the weight?">权重改变，年化波动率如何变化？</h2>
+<div class="curve-legend"><span><i class="swatch" style="border-color:#82c7ac"></i><span  data-zh="所选相关系数" data-en="Selected correlation">所选相关系数</span></span><span><i class="swatch" style="border-color:#9daaca;border-top-style:dashed"></i><span  data-zh="完全正相关" data-en="Perfect positive correlation">完全正相关</span></span></div><svg id="risk-chart" class="chart curve-chart" viewBox="0 0 560 320" role="img" aria-label="Portfolio volatility by weight"></svg>
+<p class="muted" data-zh="横轴 A 权重 (0–100%)；纵轴假设年化波动率 (%)。标点为所选权重；虚线只是假设对照，不是实测风险。" data-en="Horizontal axis: asset A weight (0–100%); vertical axis: assumed annual volatility (%). The marker is your selected weight, and the dashed line is a hypothetical benchmark.">横轴 A 权重 (0–100%)；纵轴假设年化波动率 (%)。标点为所选权重；虚线只是假设对照，不是实测风险。</p>
+</section><section class="panel">
+<h2  data-zh="方差的三个组成部分" data-en="Three components of portfolio variance">方差的三个组成部分</h2>
+<div class="risk-formula"><span>σ<sub>p</sub><sup>2</sup> = </span><span>w<sub>A</sub><sup>2</sup>σ<sub>A</sub><sup>2</sup></span><span>+ w<sub>B</sub><sup>2</sup>σ<sub>B</sub><sup>2</sup></span><span>+ 2w<sub>A</sub>w<sub>B</sub>ρσ<sub>A</sub>σ<sub>B</sub></span></div><div class="risk-terms">
+<div><small  data-zh="A 权重平方项" data-en="A own-variance term">A 权重平方项</small><output id="risk-a">—</output></div>
+<div><small  data-zh="B 权重平方项" data-en="B own-variance term">B 权重平方项</small><output id="risk-b">—</output></div>
+<div><small  data-zh="协方差交叉项" data-en="Covariance cross term">协方差交叉项</small><output id="risk-cov">—</output></div>
+<div><small  data-zh="合计方差" data-en="Total variance">合计方差</small><output id="risk-var">—</output></div>
+</div>
+<p class="muted" data-zh="上面以百分比平方 (%²) 为单位，负相关时交叉项可以为负，但总方差永远不小于零。方差开平方得到波动率 (%)，不是最大可能损失。" data-en="These figures are in squared percentage points (%²). The cross term can be negative when correlation is negative; total variance is nonnegative. Taking the square root yields volatility (%), not a maximum possible loss.">上面以百分比平方 (%²) 为单位，负相关时交叉项可以为负，但总方差永远不小于零。方差开平方得到波动率 (%)，不是最大可能损失。</p>
+</section><article class="article"><section>
+<h2  data-zh="为什么零波动仍可能出现损失？" data-en="Why can a zero-volatility model still suffer a loss?">为什么零波动仍可能出现损失？</h2>
+<p  data-zh="当两资产的加权波动完全相同且相关系数为 −1 时，模型给出零方差。那是对随机回报共同分布的特定假设，不是现实的保险。若另设两资产均下跌30%，50/50组合在该压力情景下同样下跌30%。这组冲击刻意不受原先相关性假设约束，检验假设失效时的风险；不是从原分布抽到的样本。" data-en="Equal weighted volatilities and perfect negative correlation imply zero variance in this model. That is a restrictive assumption about the joint distribution of returns, not insurance. If a separate stress scenario assumes both assets fall 30%, a 50/50 portfolio also falls 30%. That shock deliberately steps outside the original correlation assumption to test what happens when it fails; it is not a draw from the original distribution.">当两资产的加权波动完全相同且相关系数为 −1 时，模型给出零方差。那是对随机回报共同分布的特定假设，不是现实的保险。若另设两资产均下跌30%，50/50组合在该压力情景下同样下跌30%。这组冲击刻意不受原先相关性假设约束，检验假设失效时的风险；不是从原分布抽到的样本。</p>
+<h2  data-zh="假设与边界" data-en="Assumptions and limits">假设与边界</h2>
+<p  data-zh="这里只计算两资产、单期固定权重的组合波动与线性压力回报。不估计波动、相关性、期望收益、风险价值（VaR）、概率或最大回撤；不模拟再平衡、交易成本、流动性、尾部依赖、税费或汇率。所有数字均是可编辑的原创合成设定，不代表任何实际股票、债券或投资组合。" data-en="This calculates variance and a linear stress return for two assets with fixed one-period weights. It does not estimate volatility, correlations, expected returns, value at risk (VaR), probabilities or maximum drawdown; nor does it simulate rebalancing, transaction costs, liquidity, tail dependence, taxes or exchange rates. All numbers are editable fictional assumptions, not observations of any actual security or portfolio.">这里只计算两资产、单期固定权重的组合波动与线性压力回报。不估计波动、相关性、期望收益、风险价值（VaR）、概率或最大回撤；不模拟再平衡、交易成本、流动性、尾部依赖、税费或汇率。所有数字均是可编辑的原创合成设定，不代表任何实际股票、债券或投资组合。</p>
+<ul><li><a href="https://www.investor.gov/introduction-investing/getting-started/asset-allocation?view=full" data-zh="SEC 投资者教育：资产配置和分散化" data-en="SEC Investor.gov: asset allocation and diversification">SEC 投资者教育：资产配置和分散化</a></li><li><a href="https://syndication.finra.org/content/know-your-risk-tolerance" data-zh="FINRA：理解风险承受能力与分散化的局限" data-en="FINRA: risk tolerance and the limits of diversification">FINRA：理解风险承受能力与分散化的局限</a></li></ul></section></article></main><footer>
+<p  data-zh="Market Atlas / Light-Year · 合成教育示例，不构成投资建议。" data-en="Market Atlas / Light-Year · Synthetic educational example, not investment advice.">Market Atlas / Light-Year · 合成教育示例，不构成投资建议。</p>
+</footer><script type="module" src="../assets/portfolio-ui.mjs"></script></body></html>
