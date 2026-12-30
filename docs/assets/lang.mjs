@@ -12,6 +12,9 @@ function apply(){
  const button=document.querySelector('#language');
  button.textContent=lang==='zh'?'English':'中文';
  button.setAttribute('aria-label',lang==='zh'?'Switch to English':'切换为中文');
+ for(const a of document.querySelectorAll('a[href]')){
+  const raw=a.getAttribute('href');if(/^https:\/\/(?:www\.)?light-year\.space\/(?:zh\/)?$/.test(raw))a.href=raw.replace(/(?:zh\/)?$/,'')+(lang==='zh'?'zh/':'');
+ }
  const canonical=document.querySelector('link[rel=canonical]');
  if(canonical)canonical.href='https://finance.light-year.space'+location.pathname;
 }

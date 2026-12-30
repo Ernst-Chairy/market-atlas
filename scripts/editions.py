@@ -29,6 +29,7 @@ def edition(s,route,zh=False):
     en='https://finance.light-year.space/'+suffix;cn='https://finance.light-year.space/zh/'+suffix
     s=s.replace('</head>',f'<link rel="canonical" href="{cn if zh else en}"><link rel="alternate" hreflang="en" href="{en}"><link rel="alternate" hreflang="zh-Hans" href="{cn}"></head>')
     s=re.sub(r'(<button id="language"[^>]*>)[^<]*',r'\g<1>'+('English' if zh else '中文'),s)
+    s=re.sub(r'href="(https://(?:www\.)?light-year\.space/)(?:zh/)?"',lambda m:'href="'+m[1]+('zh/' if zh else '')+'"',s)
     return s.strip()+'\n'
 for route in routes:
     p=root/route/'index.html'
