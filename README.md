@@ -36,3 +36,7 @@ The local teaching website is `http://localhost:8000/`. The verified public site
 First visits follow the primary browser language: Chinese for Chinese locales, English otherwise. An explicit switch remembers the language with the same first-party preference as the Light-Year portal and uses local storage if cookies are unavailable. No identifier or reading history is shared.
 
 首次访问按浏览器首选语言显示中文或英文；手动切换在 Light-Year 官方 HTTPS 子域间共享语言偏好，不共享身份或阅读记录。
+
+### Option payoff lab / 期权到期实验
+
+An independent long-call and long-put expiration-only model, exact cents in Python and JavaScript. The browser compares premiums, intrinsic value, contract P&L, break-even and separate per-unit curves. All prices are synthesized, not actual market data. See [the lab](https://finance.light-year.space/options/) and DATA.md.

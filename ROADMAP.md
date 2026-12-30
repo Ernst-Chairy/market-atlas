@@ -7,6 +7,7 @@
 - [ ] Equity research: benchmark-relative results, trading calendar and licensed data.
 - [x] Fixed income: independent pricing, Macaulay/modified duration, convexity, DV01 and full-vs-approximate shock lab. 36 historic Treasury par curves and period-to-period spread comparison using official observations. Further: settlement/day-count conventions, more public market datasets.
 - [x] Futures daily settlement: synthetic long/short positions, initial and maintenance margin, cash calls and a funded/unfunded stopping rule.
+- [x] Purchased options: separate call and put expiration value, premium, break-even and net P&L (synthetic).
 - [ ] Further derivatives: contract roll, payoff and exposures; research documented historical series.
 - [x] Two-asset portfolio analysis: covariance, diversification and a separate joint-loss stress; exact variance terms.
 - [ ] Multi-asset analysis, drawdown and point-in-time realised risks. Avoid claiming correlation as causal.

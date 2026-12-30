@@ -1,0 +1,8 @@
+.option-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.option-ledgers,.option-formulas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.option-ledger,.option-formulas>div{border:1px solid #334358;border-radius:10px;background:#132034;padding:1rem;min-width:0}
+.option-ledger h3,.option-formulas h3{margin:0 0 .75rem;font-size:1.16rem}.option-ledger dl{margin:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.65rem .5rem;align-items:baseline}
+.option-ledger dt{font-size:.88rem;color:var(--muted,#a7b2c3)}.option-ledger dd{margin:0;text-align:right;overflow-wrap:anywhere;min-width:0}.option-ledger dd output{font-weight:600;font-size:.92rem}
+.option-formulas{margin-top:1rem}.option-formulas p{font:1.25rem/1.5 Georgia,serif;margin:.35rem 0;color:#dce6ef;white-space:nowrap}
+.call-swatch{border-color:#82c7ac!important}.put-swatch{border-color:#aebcec!important}
+@media(max-width:640px){.option-ledgers,.option-formulas{grid-template-columns:1fr}.option-metrics{grid-template-columns:1fr}.option-ledger{padding:.75rem}.option-formulas p{font-size:1.12rem}}

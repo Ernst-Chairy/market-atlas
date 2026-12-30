@@ -8,7 +8,7 @@ try {
   await mkdir('test-results',{recursive:true});
   for(const [locale,expected] of [['zh-CN','zh-Hans'],['en-US','en'],['ja-JP','en']]){
     const page=await browser.newPage({locale});
-    for(const route of ['', 'flows/', 'bonds/', 'curves/', 'futures/', 'equities/', 'cross-border/', 'portfolio/', 'methodology/']){
+    for(const route of ['', 'flows/', 'bonds/', 'curves/', 'futures/', 'equities/', 'cross-border/', 'portfolio/', 'options/', 'methodology/']){
       await page.goto(new URL(route,base).href);
       assert.equal(await page.locator('html').getAttribute('lang'),expected);
       assert.equal(await page.evaluate(()=>localStorage.getItem('market-atlas-language')),null);
@@ -69,7 +69,7 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.match(await value('status'),/investor money left/);
     assert.equal(await page.locator('h1').innerText(),'Assets rose. Did money flow in?');
-    for(const route of ['flows/','methodology/','bonds/','curves/','futures/','equities/','cross-border/','portfolio/','']){
+    for(const route of ['flows/','methodology/','bonds/','curves/','futures/','equities/','cross-border/','portfolio/','options/','']){
       await page.goto(new URL(route,base).href);
       assert.equal(await page.locator('html').getAttribute('lang'),'en');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`width ${width} ${route}`);
@@ -237,8 +237,24 @@ try {
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`Portfolio English width ${width}`);
     assert.equal(await page.locator(".risk-formula").evaluate(el=>el.scrollWidth<=el.clientWidth+1&&[...el.children].every(x=>x.getBoundingClientRect().right<=el.getBoundingClientRect().right)),true,`Entire equation visible: English ${width}`);
     if([390,1440].includes(width))await page.screenshot({path:'test-results/portfolio-en-'+width+'.png',fullPage:true});
+    await page.goto(new URL('options/',base).href);
+    assert.equal(await value('opt-call-net'),'−$600.00');assert.equal(await value('opt-put-net'),'−$400.00');
+    assert.equal(await value('opt-call-be'),'$106.00');assert.equal(await value('opt-put-be'),'$96.00');
+    assert.equal(await page.locator('#opt-chart path').count(),2);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    if([390,1440].includes(width))await page.screenshot({path:'test-results/options-en-'+width+'.png',fullPage:true});
+    await page.click('[data-option-scenario="inMoney"]');
+    assert.equal(await value('opt-call-intrinsic'),'$4.00');assert.equal(await value('opt-call-net'),'−$200.00');
+    await page.click('#language');assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');assert.equal(await page.locator('#opt-spot').inputValue(),'104.00');assert.equal(await value('opt-call-net'),'−$200.00');
+    await page.click('[data-option-scenario="rise"]');assert.equal(await value('opt-call-net'),'+$1,400.00');
+    await page.click('[data-option-scenario="fall"]');assert.equal(await value('opt-put-net'),'+$600.00');
+    await page.fill('#opt-put','101');assert.equal(await value('opt-put-be'),'无非负价格');
+    await page.fill('#opt-spot','');assert.equal(await value('opt-call-net'),'—');assert.equal(await page.locator('#opt-chart path').count(),0);
+    await page.click('[data-option-scenario="at"]');assert.equal(await value('opt-call-net'),'−$600.00');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    if([390,1440].includes(width))await page.screenshot({path:'test-results/options-zh-'+width+'.png',fullPage:true});
     assert.deepEqual(errors,[]);
     await page.close();
   }
 } finally {await browser.close()}
-console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, historical Treasury curves, futures margin, language persistence, 9 pages, including the portfolio risk lab, passed.');
+console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, historical Treasury curves, futures margin, language persistence, 10 pages, including portfolio risk and options, passed.');
