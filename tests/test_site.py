@@ -20,16 +20,19 @@ class SiteTests(unittest.TestCase):
     def test_all_local_links_and_bilingual_strings(self):
         root=Path('docs')
         pages=list(root.rglob('index.html'))
-        self.assertEqual(len(pages),9)
+        self.assertEqual(len(pages),18)
         for page in pages:
-            p=PageParser();p.feed(page.read_text(encoding='utf-8'))
+            source=page.read_text(encoding='utf-8')
+            self.assertIn('<html lang="'+('zh-Hans' if page.relative_to(root).parts[0]=='zh' else 'en')+'">',source)
+            p=PageParser();p.feed(source)
             self.assertEqual(len(p.ids),len(set(p.ids)))
             self.assertTrue(all(x.get('data-zh') and x.get('data-en') for x in p.labels))
             self.assertIn('language',p.ids)
             for link in p.links:
                 u=urlsplit(link)
                 if u.scheme or u.netloc:continue
-                target=page.parent/u.path
+                if not u.path:continue
+                target=root/u.path.lstrip('/') if u.path.startswith('/') else page.parent/u.path
                 if target.is_dir():target=target/'index.html'
                 self.assertTrue(target.is_file(),(page,link))
     def test_python_js_parity(self):
@@ -45,3 +48,4 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(None if p[field] is None else int(p[field]*100),other[field])
 
 if __name__=='__main__':unittest.main()
+
