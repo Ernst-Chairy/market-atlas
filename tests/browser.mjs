@@ -41,6 +41,48 @@ try {
   assert.equal(await publicPage.locator('html').getAttribute('lang'),'en');
   await context.close();
 
+  // The entrance is scoped and visually checked independently of the existing
+  // laboratories, using native language URLs and the same published files.
+  for(const width of [320,360,390,430,768,820,1024,1440,1920]){
+    for(const lang of ['en','zh']){
+      const view=await browser.newPage({locale:'en-US',reducedMotion:'reduce',viewport:{width,height:844}});
+      const errors=[];view.on('pageerror',e=>errors.push(e.message));
+      const route=lang==='zh'?'zh/':'';
+      assert.equal((await view.goto(new URL(route,base).href)).status(),200);
+      assert.equal(await view.locator('html').getAttribute('lang'),lang==='zh'?'zh-Hans':'en');
+      assert.equal(await view.locator('#market-research-style').count(),1);
+      assert.equal(await view.evaluate(()=>getComputedStyle(document.body,'::before').position),'fixed');
+      assert.equal(await view.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+      await view.evaluate(()=>document.fonts.ready);
+      assert.equal(await view.locator('.snapshot').evaluate(e=>getComputedStyle(e).animationName),'none');
+      assert.equal(await view.locator('.snapshot-date').innerText().then(t=>t.includes('2024-12-31')),true);
+      assert.equal(await view.locator('.snapshot-points circle').count(),10);
+      assert.deepEqual(await view.locator('.snapshot-metrics dd').allTextContents(),['4.25%','4.58%','+33 bp']);
+      assert.deepEqual(await view.locator('.research-list .card').evaluateAll(a=>a.map(e=>e.getAttribute('href'))),['curves/','cross-border/','flows/','bonds/','futures/','equities/','portfolio/','methodology/']);
+      assert.equal(await view.locator('.research-list').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);
+      assert.equal(await view.locator('.market-illustration img').evaluate(async i=>{await i.decode();const r=i.getBoundingClientRect();return i.naturalWidth===1774&&i.naturalHeight===887&&Math.abs(r.width/r.height-2)<.025&&getComputedStyle(i).objectFit==='contain'}),true);
+      assert.equal(await view.locator('.market-illustration figcaption').innerText(),lang==='zh'?'原创插画 · 非市场数据':'Original illustration · not market data');
+      if([390,820,1440].includes(width)){
+        await view.evaluate(()=>window.scrollTo(0,0));
+        await view.screenshot({path:'test-results/market-'+width+'-'+lang+'.png',animations:'disabled'});
+        await view.evaluate(()=>window.scrollTo(0,document.querySelector('main>h2').getBoundingClientRect().top+scrollY-12));
+        await view.screenshot({path:'test-results/market-register-'+width+'-'+lang+'.png',animations:'disabled'});
+        if([390,1440].includes(width)){
+          await view.locator('main>.note').scrollIntoViewIfNeeded();
+          await view.screenshot({path:'test-results/market-reference-'+width+'-'+lang+'.png',animations:'disabled'});
+        }
+      }
+      if(width===390) assert.ok((await view.locator('nav').boundingBox()).height<135);
+      if(width===390||width===1440){
+        await view.locator('.snapshot>a').click();
+        await view.waitForURL(/\/curves\/$/);
+        assert.equal(await view.locator('#spread-a').innerText(),'+33 bp');
+        assert.equal(await view.locator('#market-research-style').count(),0);
+      }
+      assert.deepEqual(errors,[]);
+      await view.close();
+    }
+  }
   for(const width of [320,390,820,1440]){
     const page=await browser.newPage({locale:'zh-CN',viewport:{width,height:844}});
     const errors=[];
