@@ -16,6 +16,26 @@ jobs:
       - run: python scripts/editions.py --check
       - run: python -m unittest discover -s tests -v
       - run: node --test tests/*.test.mjs
+      - name: Restore CJK review fonts
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/fonts/light-year-ci
+          key: ${{ runner.os }}-noto-cjk-sc-otf-sans2.004-serif2.003-v2
+      - name: Prepare verified Chinese review fonts
+        shell: bash
+        run: |
+          font_dir="$HOME/.local/share/fonts/light-year-ci"
+          mkdir -p "$font_dir"
+          cd "$font_dir"
+          if ! test -s sans.otf || ! test -s serif.otf; then
+            curl -fsSL --connect-timeout 8 --max-time 45 --retry 1 https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf -o sans.otf & p1=$!
+            curl -fsSL --connect-timeout 8 --max-time 45 --retry 1 https://raw.githubusercontent.com/notofonts/noto-cjk/Serif2.003/Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Regular.otf -o serif.otf & p2=$!
+            wait "$p1"
+            wait "$p2"
+          fi
+          printf '%s\n' '2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b  sans.otf' '2a2eae2628df83556c54018c41e20fa532c1b862c5256ae8b3f23feb918d12ca  serif.otf' | sha256sum -c -
+          fc-cache -f "$font_dir"
+          fc-match -f '%{family}\n' "Noto Sans CJK SC"
       - name: Browser checks
         run: |
           npm install --no-save --no-package-lock playwright@1.55.0
