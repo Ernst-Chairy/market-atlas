@@ -83,6 +83,39 @@ try {
       await view.close();
     }
   }
+
+  // Research rooms: all existing native-language interior routes, not the entrance.
+  for(const width of [320,390,430,820,1440,1920]){
+    for(const lang of ['en','zh']){
+      const page=await browser.newPage({locale:'en-US',reducedMotion:'reduce',viewport:{width,height:900}});
+      const errors=[];page.on('pageerror',e=>errors.push(e.message));
+      for(const room of ['flows','bonds','curves','futures','equities','cross-border','portfolio','methodology']){
+        const route=(lang==='zh'?'zh/':'')+room+'/';
+        assert.equal((await page.goto(new URL(route,base).href)).status(),200);
+        assert.equal(await page.locator('html').getAttribute('lang'),lang==='zh'?'zh-Hans':'en');
+        await page.evaluate(()=>document.fonts.ready);
+        assert.equal(await page.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--market-lab-paper').trim()),'#e4edf7',room);
+        assert.equal(await page.evaluate(()=>getComputedStyle(document.body,'::before').position),'fixed');
+        assert.ok(await page.locator('h1').isVisible());
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,`${route} ${width}`);
+        if(width<=390)assert.ok((await page.locator('nav').boundingBox()).height<135);
+        if([390,820,1440].includes(width)){
+          await page.screenshot({path:`test-results/research-${room}-${lang}-${width}.png`,animations:'disabled'});
+          if(room!=='methodology'){
+            const chart=page.locator('main .chart').first();
+            assert.ok(await chart.isVisible());
+            await chart.scrollIntoViewIfNeeded();
+            await page.screenshot({path:`test-results/research-${room}-chart-${lang}-${width}.png`,animations:'disabled'});
+          }
+        }
+      }
+      await page.goto(new URL(lang==='zh'?'zh/':'',base).href);
+      assert.equal(await page.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--market-lab-paper').trim()),'');
+      assert.deepEqual(errors,[]);
+      await page.close();
+    }
+  }
+
   for(const width of [320,390,820,1440]){
     const page=await browser.newPage({locale:'zh-CN',viewport:{width,height:844}});
     const errors=[];
