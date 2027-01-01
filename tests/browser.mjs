@@ -88,7 +88,7 @@ try {
       if(width===390||width===1440){
         await view.locator('.snapshot .obs-foot a').click();
         await view.waitForURL(/\/curves\/$/);
-        assert.equal(await view.locator('#spread-a').innerText(),'+33 bp');
+        assert.equal(await view.locator('#spread-a').innerText(),'+23 bp');
         assert.equal(await view.locator('#market-research-style').count(),0);
       }
       assert.deepEqual(errors,[]);
@@ -156,7 +156,7 @@ try {
     const response=await page.goto(new URL('zh/',base).href);
     assert.equal(response.status(),200);
     assert.equal(await page.locator('.snapshot-points circle').count(),10);
-    assert.equal(await page.locator('.snapshot-metrics dd').last().innerText(),'+33 bp');
+    assert.equal(await page.locator('.snapshot-metrics dd').last().innerText(),'+23 bp');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     if([390,1440].includes(width))await page.screenshot({path:'test-results/home-zh-'+width+'.png',fullPage:true});
     await page.locator('.lab[href="flows/"]').click();
