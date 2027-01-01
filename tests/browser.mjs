@@ -3,6 +3,27 @@ import { chromium } from 'playwright';
 import {mkdir,stat} from 'node:fs/promises';
 import path from 'node:path';
 const base = process.env.SITE_URL || 'http://127.0.0.1:8000/';
+async function verifyReadingEdge(page){
+  await page.waitForFunction(()=>document.documentElement.style.getPropertyValue('--market-reading-edge')!=='');
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+  await page.waitForFunction(()=>!document.querySelector('[data-market-reading-edge]'));
+  await page.evaluate(()=>{
+    const heading=document.querySelector('main h1'),y=heading.getBoundingClientRect().top+scrollY-20;
+    scrollTo({top:y,behavior:'instant'});
+  });
+  await page.waitForFunction(()=>document.querySelector('[data-market-reading-edge]:not([data-market-reading-hidden])'));
+  assert.equal(await page.evaluate(()=>{
+    const mast=document.querySelector('.market-nav'),edge=mast.getBoundingClientRect().bottom,style=getComputedStyle(mast);
+    return style.backgroundColor==='rgba(0, 0, 0, 0)'&&style.boxShadow==='none'&&style.backdropFilter==='none'
+      &&[...document.querySelectorAll('[data-market-reading-edge]:not([data-market-reading-hidden])')].every(el=>{
+        const cut=parseFloat(el.style.getPropertyValue('--market-reading-cut')),r=el.getBoundingClientRect();
+        return Math.abs(r.top+cut-edge)<=1.1;
+      })&&[...document.body.children].filter(el=>getComputedStyle(el).position==='fixed').every(el=>getComputedStyle(el).clipPath==='none');
+  }),true,'closed mast remains transparent; only foreground cuts meet its measured edge');
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+  await page.waitForFunction(()=>!document.querySelector('[data-market-reading-edge]'));
+}
+
 const browser = await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:["--no-sandbox","--disable-dev-shm-usage"]}:{})});
 try {
   await mkdir('test-results',{recursive:true});
@@ -68,6 +89,7 @@ try {
       assert.equal(await view.locator('.market-illustration img').evaluate(async i=>{await i.decode();const r=i.getBoundingClientRect();return i.naturalWidth===1774&&i.naturalHeight===887&&Math.abs(r.width/r.height-2)<.025&&getComputedStyle(i).objectFit==='contain'}),true);
       assert.equal(await view.locator('.market-illustration figcaption small').innerText(),lang==='zh'?'原创插画 · 非市场数据':'Original illustration · not market data');
       if([390,820,1440].includes(width)){
+        await verifyReadingEdge(view);
         await view.evaluate(()=>window.scrollTo(0,0));
         await view.screenshot({path:'test-results/market-'+width+'-'+lang+'.png',animations:'disabled'});
         await view.evaluate(()=>window.scrollTo(0,document.querySelector('#market-data').getBoundingClientRect().top+scrollY-12));
@@ -558,6 +580,7 @@ try {
         assert.ok(nav.height<135,'Mobile navigation should remain compact');
       }
       if([390,1440].includes(width))await page.screenshot({path:'test-results/'+(route.replace('/','')||'home')+'-en-'+width+'.png',fullPage:true});
+      if([390,1440].includes(width))await verifyReadingEdge(page);
     }
     await page.locator('a.card[href="bonds/"]').click();
     await page.waitForURL(/\/bonds\/$/);
