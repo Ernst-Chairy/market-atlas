@@ -1,0 +1,11 @@
+# U.S. Energy Information Administration, Weekly Petroleum Status Report
+Frozen December 30, 2026 release (week ending December 25, 2026). Source: U.S. Energy Information Administration, 2026-12-30.
+Official weekly table: https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_NUS_W.htm
+Official series:
+- WCRSTUS1 total U.S. crude oil including SPR: https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCRSTUS1
+- WCESTUS1 U.S. commercial crude oil excluding SPR and lease stocks: https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCESTUS1
+- WCSSTUS1 U.S. crude oil in SPR: https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCSSTUS1
+Original XLS files are linked by those pages at https://www.eia.gov/dnav/pet/hist_xls/SERIESw.xls. The three exact downloaded HTML files and three original XLS workbooks are preserved in the owner's evidence archive; the repo contains only 2022–2026 public statistical facts. All six original file hashes pinned in scripts/build_eia_crude.py. Every extracted value matches both independently formatted official sources, all release dates confirmed 12/30/2026.
+Methodology (December 2026): https://www.eia.gov/petroleum/supply/weekly/pdf/com-crude-stocks-methodology.pdf . Commercial crude stocks are weekly survey estimates, subject to sampling and revision; not actual observed transaction flows. Source units are thousand barrels, not seasonally adjusted, week ending Friday. No missing dates in the selected 260 observations, all total= commercial+SPR exact at published precision. Values are not all petroleum products, global inventories, futures prices, futures returns, CFTC positions or cash flow, and do not imply price direction.
+Reuse policy: https://www.eia.gov/about/copyrights_reuse.php . Government statistical aggregates only, with EIA attribution; no private/vendor prices or copyrighted pictures.
+Reproduce: python scripts/build_eia_crude.py --check . To verify original six downloaded files, extract evidence ZIP to a folder and run python scripts/build_eia_crude.py --check --official-dir <folder> (optional xlrd for original XLS; normal CI uses only stdlib). Weekly and 52-week differences from actual dates, blank before available historical comparisons; 52 weeks = 364 days, not same calendar date or seasonal adjustment.
