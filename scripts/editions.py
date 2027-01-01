@@ -1,6 +1,6 @@
 """Build native HTML editions; edit docs/<route>/index.html and its paired data attributes."""
 from pathlib import Path
-import re,html,csv,sys
+import re,html,csv,sys,math
 from datetime import date as Date
 from urllib.parse import urljoin
 root=Path(__file__).resolve().parents[1]/'docs'
@@ -18,8 +18,12 @@ def curve():
     keys=list(row)[1:]
     # A linear maturity axis, from 0 to 30 years. All yields are derived from the archived CSV.
     # Approved visual layout: linear maturity axis and dated values still derived from the archived CSV.
-    xy=[(53+month/360*480, 176-(int(row[key])/100-4)*150) for (month,_),key in zip(data,keys)]
-    labels=''.join(f'<text x="44" y="{176-(v-4)*150+4}" text-anchor="end">{v:.2f}%</text><path d="M53 {176-(v-4)*150}H533"/>' for v in (4,4.25,4.5,4.75,5))
+    ymin=math.floor(min(int(row[k]) for k in keys)/50)/2
+    ymax=max(ymin+1,math.ceil(max(int(row[k]) for k in keys)/50)/2)
+    y=lambda v:176-(v-ymin)/(ymax-ymin)*150
+    xy=[(53+month/360*480,y(int(row[key])/100)) for (month,_),key in zip(data,keys)]
+    labels=''.join(f'<text x="44" y="{y(v)+4:.2f}" text-anchor="end">{v:.2f}%</text><path d="M53 {y(v):.2f}H533"/>' for v in [ymin+i*(ymax-ymin)/4 for i in range(5)])
+
     ticks=''.join(f'<text x="{53+year/30*480}" y="201" text-anchor="middle">{year}y</text>' for year in (0,5,10,15,20,25,30))
     line=' '.join(f'{x:.2f},{y:.2f}' for x,y in xy)
     area=line+f' {xy[-1][0]:.2f},176 {xy[0][0]:.2f},176'

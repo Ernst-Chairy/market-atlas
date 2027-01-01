@@ -1,14 +1,24 @@
 import {language,translate} from './lang.mjs';
-import {rows,months,dates,findCurve,compare,bp,pct,history} from './curves.mjs';
+import {rows,dailyRows,months,findCurve,compare,bp,pct} from './curves.mjs';
 const $=id=>document.getElementById(id);
-const A='2024-12-31', B='2023-06-30';
-function options(){
- for(const id of ['curve-a','curve-b']){
-  const el=$(id);for(const date of [...dates].reverse()){
-   const o=document.createElement('option');o.value=date;o.textContent=date;el.append(o);
+const A=rows.at(-1)[0], B='2023-06-30';
+let selectedRows=rows;
+let dates=selectedRows.map(r=>r[0]),history=selectedRows.map(r=>[r[0],r[8]-r[4]]);
+function options(preserve=false){
+ const prev=['curve-a','curve-b'].map(id=>$(id).value);
+ selectedRows=$('curve-frequency').value==='daily'?dailyRows:rows;
+ dates=selectedRows.map(r=>r[0]);
+ history=selectedRows.map(r=>[r[0],r[8]-r[4]]);
+ for(const [i,id] of ['curve-a','curve-b'].entries()){
+  const el=$(id);el.replaceChildren();let group=null,year='';
+  for(const date of [...dates].reverse()){
+   if(date.slice(0,4)!==year){year=date.slice(0,4);group=document.createElement('optgroup');group.label=year;el.append(group)}
+   const o=document.createElement('option');o.value=date;o.textContent=date;group.append(o);
   }
+  const fallback=i===0?A:B;
+  // Keep the date if available, otherwise use its actual month-end or default.
+  el.value=preserve?(dates.includes(prev[i])?prev[i]:dates.find(d=>d.slice(0,7)===prev[i].slice(0,7))||fallback):fallback;
  }
- $('curve-a').value=A;$('curve-b').value=B;
 }
 const NS='http://www.w3.org/2000/svg';
 function el(parent,tag,attrs={},content=''){
@@ -20,10 +30,10 @@ function line(s,x1,y1,x2,y2,other={}){return el(s,'line',{x1,y1,x2,y2,stroke:col
 function label(s,x,y,t,anchor='middle',attrs={}){return el(s,'text',{x,y,fill:colors.text,'text-anchor':anchor,'font-size':12,...attrs},t);}
 function plotCurves(a,b){
  const s=$('yield-plot');s.replaceChildren();
- const left=56,right=468,top=22,bottom=229,max=600;
+ const left=56,right=468,top=22,bottom=229,max=Math.max(600,Math.ceil(Math.max(...dailyRows.flatMap(r=>r.slice(1)))/100)*100);
  const x=m=>left+(Math.log(m/3)/Math.log(360/3))*(right-left);
  const y=v=>bottom-v/max*(bottom-top);
- for(let v=0;v<=600;v+=100){line(s,left,y(v),right,y(v));label(s,left-8,y(v)+4,v/100+'%','end')}
+ for(let v=0;v<=max;v+=100){line(s,left,y(v),right,y(v));label(s,left-8,y(v)+4,v/100+'%','end')}
  for(const m of [3,6,12,24,60,120,360]){line(s,x(m),top,x(m),bottom,{opacity:.5});label(s,x(m),bottom+18,m<12?m+'M':m/12+'Y')}
  for(const [r,color,dashed] of [[b,colors.b,true],[a,colors.a,false]]){
   el(s,'path',{d:r.slice(1).map((v,i)=>(i?'L':'M')+x(months[i]).toFixed(2)+' '+y(v).toFixed(2)).join(' '),fill:'none',stroke:color,'stroke-width':2.8,'stroke-dasharray':dashed?'7 5':'none','stroke-linejoin':'round','stroke-linecap':'round'});
@@ -34,17 +44,18 @@ function plotCurves(a,b){
 }
 function plotSpreads(a,b){
  const s=$('spread-plot');s.replaceChildren();
- const left=56,right=468,top=24,bottom=172,low=-150,high=150;
- const x=i=>left+i/(history.length-1)*(right-left);
+ const left=56,right=468,top=24,bottom=172,limit=Math.max(150,Math.ceil(Math.max(...dailyRows.map(r=>Math.abs(r[8]-r[4])))/50)*50),low=-limit,high=limit;
+ const time=d=>Date.parse(d+'T00:00:00Z');const minTime=time(dates[0]),maxTime=time(dates.at(-1));
+ const x=i=>left+(time(dates[i])-minTime)/(maxTime-minTime)*(right-left);
  const y=v=>bottom-(v-low)/(high-low)*(bottom-top);
  for(let v=low;v<=high;v+=50){
   line(s,left,y(v),right,y(v),v===0?{stroke:'#95a6bf','stroke-dasharray':'5 4'}:{});
   label(s,left-8,y(v)+4,v===0?'0':(v>0?'+'+v:'−'+Math.abs(v)),'end');
  }
- for(const [i,t] of [[0,'2022'],[12,'2023'],[24,'2024'],[35,'12/24']]){line(s,x(i),top,x(i),bottom,{opacity:.5});label(s,x(i),bottom+18,t);}
+ for(const year of [...new Set(dates.map(d=>d.slice(0,4)))]){const i=dates.findIndex(d=>d.startsWith(year));line(s,x(i),top,x(i),bottom,{opacity:.5});label(s,x(i),bottom+18,year);}
  el(s,'path',{d:history.map((r,i)=>(i?'L':'M')+x(i).toFixed(2)+' '+y(r[1]).toFixed(2)).join(' '),fill:'none',stroke:'#98b4df','stroke-width':2.7});
  for(const [r,color] of [[b,colors.b],[a,colors.a]]){const i=dates.indexOf(r[0]);line(s,x(i),top,x(i),bottom,{stroke:color,'stroke-dasharray':'4 4'});el(s,'circle',{cx:x(i),cy:y(history[i][1]),r:4.8,fill:color,stroke:'#0b1220','stroke-width':1.5})}
- s.setAttribute('aria-label',translate('2022年至2024年月末10年减2年利差（基点）。','Monthly 10-year minus 2-year spread, 2022 to 2024, in basis points.'));
+ s.setAttribute('aria-label',$('curve-frequency').value==='daily'?translate('2022年至2026年每日公布的10年减2年利差（基点）。','Daily published 10-year minus 2-year spread, 2022–2026, in basis points.'):translate('2022年至2026年月末10年减2年利差（基点）。','Month-end 10-year minus 2-year spread, 2022–2026, in basis points.'));
 }
 function render(){
  const a=findCurve($('curve-a').value),b=findCurve($('curve-b').value),c=compare(a,b);
@@ -64,6 +75,7 @@ function render(){
  plotCurves(a,b);plotSpreads(a,b);
 }
 options();
+$('curve-frequency').addEventListener('change',()=>{options(true);render()});
 for(const id of ['curve-a','curve-b'])$(id).addEventListener('change',render);
-$('curve-reset').addEventListener('click',()=>{$('curve-a').value=A;$('curve-b').value=B;render()});
+$('curve-reset').addEventListener('click',()=>{$('curve-frequency').value='monthly';options();render()});
 document.addEventListener('market-language',render);render();

@@ -12,32 +12,46 @@ TENORS = ("3 Mo", "6 Mo", "1 Yr", "2 Yr", "3 Yr", "5 Yr", "7 Yr", "10 Yr", "20 Y
 MONTHS = (3,6,12,24,36,60,84,120,240,360)
 FIELDS = ("date",)+tuple(f"{m}m_bp" for m in MONTHS)
 
-def extract(path):
-    path = Path(path)
-    if hashlib.sha256(path.read_bytes()).hexdigest()!=SOURCE_SHA256:
-        raise ValueError("Archive differs from the documented snapshot; re-audit before use")
-    with path.open(newline="",encoding="utf-8-sig") as stream:
-        source=list(csv.DictReader(stream))
-    days={}
-    for row in source:
-        date=dt.datetime.strptime(row["Date"],"%m/%d/%y").date()
-        if date in days: raise ValueError("Duplicate date")
-        days[date]=row
-    if len(days)!=8757 or min(days)!=dt.date(1990,1,2) or max(days)!=dt.date(2024,12,31):
-        raise ValueError("Unexpected source range")
-    last={}
-    for date,row in sorted(days.items()):
-        if 2022<=date.year<=2024: last[(date.year,date.month)]=(date,row)
+ANNUAL = {
+    2025: ("cf2fa3da7f160384b63d2ead698532b1d76cd9f789ce4911e2304db85b14e6d5", 249, dt.date(2025,1,2), dt.date(2025,12,31)),
+    2026: ("2ca0e9841bcb371989dee08a9734464fbb96f64741e3e222b7c932aadec73ac4", 250, dt.date(2026,1,2), dt.date(2026,12,31)),
+}
+def checked(path,digest,count,start,end,fmt):
+    path=Path(path)
+    if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+        raise ValueError("Source differs from documented snapshot; re-audit before use")
+    with path.open(newline="",encoding="utf-8-sig") as f:
+        days={}
+        for row in csv.DictReader(f):
+            day=dt.datetime.strptime(row["Date"],fmt).date()
+            if day in days:raise ValueError("Duplicate date")
+            days[day]=row
+    if len(days)!=count or min(days)!=start or max(days)!=end:raise ValueError("Unexpected source range")
+    return days
+def extract_daily(archive,annual_2025,annual_2026):
+    days=checked(archive,SOURCE_SHA256,8757,dt.date(1990,1,2),dt.date(2024,12,31),"%m/%d/%y")
+    days={d:r for d,r in days.items() if 2022<=d.year<=2024}
+    for y,path in [(2025,annual_2025),(2026,annual_2026)]:
+        digest,count,start,end=ANNUAL[y]
+        new=checked(path,digest,count,start,end,"%m/%d/%Y")
+        if days.keys() & new.keys():raise ValueError("Overlapping source years")
+        days.update(new)
     result=[]
-    for date,row in last.values():
+    for day,row in sorted(days.items()):
         rates=[]
         for k in TENORS:
-            b=Decimal(row[k])*100  # data are percent; store exact integral basis points
-            if not b.is_finite() or b!=int(b): raise ValueError("Missing or inexact yield")
+            b=Decimal(row[k])*100
+            if not b.is_finite() or b!=int(b) or b<0:raise ValueError("Missing or inexact nominal yield")
             rates.append(int(b))
-        result.append([date.isoformat(),*rates])
-    if len(result)!=36:raise ValueError("Incomplete monthly observation set")
+        result.append([day.isoformat(),*rates])
+    if len(result)!=1248:raise ValueError("Incomplete daily observation set")
     return result
+def month_end(daily):
+    last={}
+    for row in daily:last[row[0][:7]]=row
+    return list(last.values())
+def extract(archive,annual_2025,annual_2026):
+    return month_end(extract_daily(archive,annual_2025,annual_2026))
 
 def comparison(a,b):
     if len(a)!=11 or len(b)!=11:raise ValueError("Complete curves required")
@@ -56,8 +70,13 @@ def read_snapshot(path):
 def render_js(rows):
     return "// Generated from the documented Treasury snapshot; do not edit by hand.\nexport const rows="+json.dumps(rows,separators=(",",":"))+";\n"
 
-def write_outputs(rows, root):
-    root=Path(root); csv_path=root/"docs/assets/treasury-monthly.csv"
-    with csv_path.open("w",newline="",encoding="utf-8") as f:
-        writer=csv.writer(f,lineterminator="\n");writer.writerow(FIELDS);writer.writerows(rows)
-    (root/"docs/assets/treasury-data.mjs").write_text(render_js(rows),encoding="utf-8")
+def write_outputs(daily,root):
+    root=Path(root)
+    monthly=month_end(daily)
+    if len(monthly)!=60:raise ValueError("Incomplete monthly observation set")
+    for name,rows in [('daily',daily),('monthly',monthly)]:
+        csv_path=root/f"docs/assets/treasury-{name}.csv"
+        with csv_path.open("w",newline="",encoding="utf-8") as f:
+            writer=csv.writer(f,lineterminator="\n");writer.writerow(FIELDS);writer.writerows(rows)
+    (root/"docs/assets/treasury-data.mjs").write_text(render_js(monthly),encoding="utf-8")
+    (root/"docs/assets/treasury-daily-data.mjs").write_text(render_js(daily),encoding="utf-8")

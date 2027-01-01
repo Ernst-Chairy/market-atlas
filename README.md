@@ -9,7 +9,7 @@ Market Atlas is an independent research and teaching project within Light-Year. 
 
 - **The Flow Observatory / 资金流观测室** — editable five-variable ledger, signed waterfall, balance test and five worked scenarios.
 - **Bond Lab / 债券实验室** — fixed-coupon cash-flow model, exact yield shocks, Macaulay/modified duration, convexity and DV01; interactive curve and full modeled ledger.
-- **Historical Yield Curves / 历史收益率曲线** — official U.S. Treasury month-end 2022–2024 observations, comparison, spread history and reproducible data extract.
+- **Historical Yield Curves / 历史收益率曲线** — official U.S. Treasury 2022–2026 daily and month-end observations, comparison, spread history and reproducible data extract.
 - **Futures Margin Lab / 期货保证金实验室** — synthetic daily mark-to-market, initial/maintenance margin, funding calls and path-dependent cash demand with exact Python/JS reconciliation.
 - **Equity Return Lab / 股票总回报实验室** — split-adjusted price returns, retained cash dividends and fractional reinvestment, with exact rational arithmetic and editable daily ledger.
 - **Cross-border Capital Observatory / 跨境资本流观测室** — 34 monthly reconciliations of official Treasury TIC SLT foreign holdings of U.S. long-term securities, 2024–October 2026; distinguish net transactions, valuation and residual across four security types and the official total.
