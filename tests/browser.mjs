@@ -619,6 +619,27 @@ try {
     assert.equal(await value('real-real'),'-1.58%');
     await page.locator('#language').click();
     await page.click('#real-reset');assert.equal(await value('real-real'),'3.01%');
+    // Distinct official Treasury bill quotations, not CMTs or TIPS.
+    assert.equal(await page.locator('#bill-date-a option').count(),1248);
+    assert.equal(await value('bill-discount'),'4.32%');assert.equal(await value('bill-coupon'),'4.43%');
+    assert.equal(await value('bill-gap'),'+11 bp');assert.equal(await page.locator('#bill-rows tr').count(),7);
+    assert.equal(await page.locator('#bill-chart path[data-series]').count(),2);
+    assert.equal(await page.locator('#bill-gap-chart path[data-series]').count(),1);
+    await page.selectOption('#bill-tenor','52');assert.equal(await value('bill-gap'),'+23 bp');
+    await page.selectOption('#bill-tenor','6');assert.match(await value('bill-coverage'),/468/);
+    assert.equal(await value('bill-gap-delta'),'Versus B: —');
+    await page.selectOption('#bill-date-a','2025-02-14');assert.equal(await value('bill-gap'),'—');
+    assert.equal(await page.locator('#bill-chart circle[data-marker=A]').count(),0);
+    await page.selectOption('#bill-date-a','2025-02-18');assert.equal(await value('bill-gap'),'+8 bp');
+    await page.selectOption('#bill-date-b','2025-02-18');assert.equal(await value('bill-gap-delta'),'Versus B: 0 bp');
+    await page.locator('#language').click();assert.equal(await page.locator('#bill-tenor').inputValue(),'6');
+    assert.equal(await page.locator('#bill-date-a').inputValue(),'2025-02-18');assert.equal(await value('bill-gap'),'+8 bp');
+    assert.match(await value('bill-gap-delta'),/0 bp/);
+    await page.locator('#language').click();
+    const billCsv=await page.request.get(new URL('assets/treasury-bill-quotes.csv',base).href);
+    assert.equal(billCsv.status(),200);assert.equal((await billCsv.text()).trim().split('\n').length,8737);
+    await page.click('#bill-reset');assert.equal(await value('bill-gap'),'+11 bp');
+
 
 
     assert.equal(await page.locator('#curve-a').inputValue(),'2022-01-31');

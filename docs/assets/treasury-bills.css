@@ -1,0 +1,25 @@
+/* Same existing yield research atmosphere; no artwork or other labs modified. */
+.curve-room #bill-study .bill-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+.curve-room #bill-study select{width:100%;min-width:0}
+.curve-room #bill-study .bill-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:1rem 0}
+.curve-room #bill-study .bill-kpis>div{min-width:0;border-top:1px solid #adc7df5c;padding:.6rem 0}
+.curve-room #bill-study .bill-kpis small{display:block;color:#d2dfed}
+.curve-room #bill-study .bill-kpis output{font-size:clamp(1.25rem,3.5vw,2rem);font-variant-numeric:tabular-nums;display:block;overflow-wrap:anywhere}
+.curve-room #bill-study #bill-discount{color:#bdddf7}
+.curve-room #bill-study #bill-coupon{color:#e9c8a0}
+.curve-room #bill-study #bill-gap{color:#c9a9ee}
+.curve-room #bill-study :is(#bill-chart,#bill-gap-chart){display:block;width:100%;height:auto;background:#0b17265c}
+.curve-room #bill-study .bill-legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.86rem}
+.curve-room #bill-study .bill-legend span::before{content:'';display:inline-block;width:1rem;height:2px;margin:0 .4em .25em 0;background:var(--trace)}
+.curve-room #bill-study .bill-table-wrap{overflow-x:auto;max-width:100%;scrollbar-color:#a6bad4 #182542}
+.curve-room #bill-study .bill-table{width:100%;min-width:775px}
+.curve-room #bill-study .bill-table :is(th,td){white-space:nowrap;font-variant-numeric:tabular-nums}
+.curve-room #bill-study tr[data-selected=true]{background:#b2cbf020}
+.curve-room #bill-study .bill-note{max-width:90ch;line-height:1.75}
+.curve-room #bill-study #bill-reset{margin:.75rem 0}
+@media(max-width:600px){
+ .curve-room #bill-study .bill-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .curve-room #bill-study .bill-controls label:first-child{grid-column:1/-1}
+ .curve-room #bill-study .bill-kpis{gap:8px}
+ .curve-room #bill-study .bill-kpis small{font-size:.76rem}
+}
