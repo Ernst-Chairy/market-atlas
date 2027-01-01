@@ -1,5 +1,5 @@
 .auction-study{margin:36px 0;padding:clamp(14px,3vw,34px);background:linear-gradient(125deg,#111c34eb,#20293bdb);border-top:1px solid #c4c1be66;color:#e6edf5;line-height:1.65;min-width:0;scroll-margin-top:115px}
-.auction-study>header{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;position:static}
+.auction-study>.auction-intro{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;position:static}
 .auction-study h2{font-family:var(--research-serif,Georgia,serif);font-size:clamp(1.5rem,3vw,2.5rem);font-weight:500;color:#e4d2b5;margin:.4em 0;text-wrap:balance}
 .auction-kicker{color:#b5d3dd;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
 .auction-study p{max-width:82ch;color:#dce6f3}
