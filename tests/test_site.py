@@ -28,6 +28,8 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(len(p.ids),len(set(p.ids)))
             self.assertTrue(all(x.get('data-zh') and x.get('data-en') for x in p.labels))
             self.assertIn('language',p.ids)
+            self.assertIn('/favicon.svg',p.links)
+            self.assertIn('/favicon.ico',p.links)
             for link in p.links:
                 u=urlsplit(link)
                 if u.scheme or u.netloc:continue
