@@ -1,4 +1,4 @@
-import {dates,period,assets} from './tic.mjs';
+import {dates,period,assets} from './tic.mjs?v=aad2eea1c50e';
 import {language,translate} from './lang.mjs';
 const $=id=>document.getElementById(id);
 const keys=['change','net','valuation','residual'];
@@ -60,7 +60,7 @@ function render(){
  const status=$('tic-status');let r;
  try{r=period($('tic-asset').value,$('tic-start').value,$('tic-end').value)}catch{
   for(const k of keys)$('tic-'+k).textContent='—';
-  $('tic-bars').replaceChildren();$('tic-history').replaceChildren();$('tic-rows').replaceChildren();$('tic-class-rows').replaceChildren();$('tic-history-period').textContent='';status.dataset.state='error';status.textContent=translate('请选择有效区间：起始月不能晚于最后一月。','Choose a valid period: the first month cannot be later than the last month.');return;
+  $('tic-bars').replaceChildren();$('tic-history').replaceChildren();$('tic-rows').replaceChildren();$('tic-class-rows').replaceChildren();$('tic-history-period').textContent='';status.dataset.state='error';status.textContent=translate('请选择有效区间：起始月不能晚于最后一月。','Choose a valid period: the first month cannot be later than the last month.');document.dispatchEvent(new Event('tic-period'));return;
  }
  for(const k of keys){let v=$('tic-'+k);v.textContent=text(r[k]);v.title=r[k]+' USD million';v.classList.toggle('negative',r[k]<0);v.classList.toggle('positive',r[k]>0&&k!=='residual')}
  status.dataset.state='balanced';status.textContent=translate('期初 '+text(r.opening,false)+' → 期末 '+text(r.closing,false)+' 十亿美元；共 '+r.ledger.length+' 个月。','Opening '+text(r.opening,false)+' → closing '+text(r.closing,false)+' USD bn; '+r.ledger.length+' month(s).');
@@ -68,6 +68,7 @@ function render(){
  for(const row of r.ledger){const tr=document.createElement('tr');for(const k of ['date','opening','closing',...keys]){const td=document.createElement('td');td.textContent=k==='date'?row[k]:text(row[k],!['opening','closing'].includes(k));if(k!=='date')td.title=row[k]+' USD million';tr.append(td)}$('tic-rows').append(tr)}
  charts(r);
  classContributions($('tic-start').value,$('tic-end').value);
+ document.dispatchEvent(new Event('tic-period'));
 }
 for(const id of ['tic-start','tic-end']){for(const date of dates){const o=document.createElement('option');o.value=date;o.textContent=date;$(id).append(o)}$(id).addEventListener('change',render)}
 $('tic-asset').addEventListener('change',render);
