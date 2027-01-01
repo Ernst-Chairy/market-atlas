@@ -691,6 +691,27 @@ try {
     await page.fill('#prices','100, ???');assert.equal(await value('total-pnl'),'—');
     assert.equal(await page.locator('#margin-rows tr').count(),0);assert.equal(await page.locator('#margin-chart path').count(),0);
     await page.click('#futures-reset');assert.equal(await value('total-pnl'),'0.00');
+    // Official CFTC history is independent of the fictional margin simulation.
+    assert.equal(await page.locator('#cot-date-a option').count(),262);
+    assert.equal(await value('cot-oi'),'370,175');
+    assert.equal(await value('cot-net'),'+104,473');assert.equal(await value('cot-share'),'+28.22%');
+    assert.equal(await page.locator('#cot-rows tr').count(),5);
+    assert.equal(await page.locator('#cot-rows tr[data-selected=true]').count(),1);
+    assert.equal(await page.locator('#cot-net-chart path[data-series]').count(),1);
+    assert.equal(await page.locator('#cot-share-chart path[data-series]').count(),1);
+    await page.selectOption('#cot-market','067651');assert.equal(await value('cot-net'),'−853');
+    await page.selectOption('#cot-market','002602');assert.equal(await value('cot-net'),'−249,304');
+    await page.selectOption('#cot-market','088691');await page.selectOption('#cot-category','producer');
+    assert.equal(await value('cot-net'),'+905');
+    assert.equal(await page.locator('#cot-rows tr[data-selected=true] td').nth(2).innerText(),'—');
+    await page.selectOption('#cot-date-b','2026-12-28');assert.match(await value('cot-net-change'),/0$/);
+    await page.locator('#language').click();assert.equal(await page.locator('#cot-category').inputValue(),'producer');
+    assert.equal(await page.locator('#cot-date-b').inputValue(),'2026-12-28');assert.equal(await value('cot-net'),'+905');
+    await page.locator('#language').click();await page.click('#cot-reset');
+    assert.equal(await value('cot-net'),'+104,473');assert.equal(await value('added-cash'),'700.00');
+    const cotCsv=await page.request.get(new URL('assets/cftc-cot-positions.csv',base).href);
+    assert.equal(cotCsv.status(),200);assert.equal((await cotCsv.text()).trim().split('\n').length,3931);
+
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`futures Chinese width ${width}`);
     if([390,1440].includes(width))await page.screenshot({path:'test-results/futures-zh-'+width+'.png',fullPage:true});
     await page.locator('.breadcrumbs a').click();
