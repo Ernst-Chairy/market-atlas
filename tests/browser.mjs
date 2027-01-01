@@ -178,6 +178,52 @@ try {
     await fresh.close();
   }
 
+  // Bond-only armillary and lanterns: separate art motion, data and pause.
+  for(const {width,height,lang} of [{width:1440,height:900,lang:'en'},{width:390,height:844,lang:'zh'},{width:820,height:1180,lang:'en'}]){
+    const page=await browser.newPage({viewport:{width,height},reducedMotion:'no-preference'});
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.goto(new URL((lang==='zh'?'zh/':'')+'bonds/',base).href);
+    await page.waitForFunction(()=>document.body.dataset.motion==='playing');
+    const canvas=page.locator('#bond-time-lights'),paint=page.locator('.bond-time-paint');
+    const frame=()=>canvas.evaluate(c=>c.toDataURL());
+    const matrix=()=>paint.evaluate(e=>getComputedStyle(e).transform);
+    const asset=()=>paint.evaluate(e=>getComputedStyle(e).backgroundImage);
+    assert.match(await asset(),width<height?/bond-time-portrait\.webp/:/bond-time-landscape\.webp/);
+    const initial=await frame(),initialMatrix=await matrix();
+    await page.waitForTimeout(650);
+    assert.notEqual(await frame(),initial);
+    assert.notEqual(await matrix(),initialMatrix);
+    await page.locator('#bond-time-motion').click();
+    const settle=()=>page.evaluate(async()=>{await Promise.all(document.getAnimations().filter(a=>a.animationName==='bond-starlight').map(a=>a.ready));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+    await settle();
+    const still=await frame(),stillMatrix=await matrix();
+    await page.waitForTimeout(300);
+    assert.equal(await frame(),still);assert.equal(await matrix(),stillMatrix);
+    const world=await page.locator('.bond-time-world').boundingBox();
+    await page.evaluate(()=>scrollTo(0,document.querySelector('.bond-work').offsetTop));
+    assert.deepEqual(await page.locator('.bond-time-world').boundingBox(),world);
+    assert.equal(await page.locator('header').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
+    assert.equal(await page.locator('#price').innerText(),'1,000.00');
+    await page.locator('#zero-bond').click();assert.equal(await page.locator('#macaulay').innerText(),'10.00');
+    await page.fill('#yield','0');assert.equal(await page.locator('#price').innerText(),'1,000.00');
+    await page.fill('#face','');assert.equal(await page.locator('#price').innerText(),'—');
+    assert.equal(await page.locator('#bond-message').getAttribute('data-state'),'error');
+    await page.locator('#reset-bond').click();assert.equal(await page.locator('#exact').innerText(),'-4.38%');
+    await page.locator('#language').click();assert.equal(await page.locator('#price').innerText(),'1,000.00');
+    assert.equal(await page.locator('#bond-time-motion').getAttribute('aria-pressed'),'true');
+    await page.locator('#bond-time-motion').click();
+    await page.waitForTimeout(300);assert.notEqual(await frame(),still);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.waitForFunction(()=>document.body.dataset.motion==='paused');await settle();
+    const quiet=await frame(),quietMatrix=await matrix();await page.waitForTimeout(250);
+    assert.equal(await frame(),quiet);assert.equal(await matrix(),quietMatrix);
+    await page.setViewportSize({width:height,height:width});
+    assert.match(await asset(),height<width?/bond-time-portrait\.webp/:/bond-time-landscape\.webp/);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+    assert.deepEqual(errors,[]);
+    await page.close();
+  }
+
   // Research rooms: all existing native-language interior routes, not the entrance.
   for(const width of [320,390,430,820,1440,1920]){
     for(const lang of ['en','zh']){
@@ -193,6 +239,13 @@ try {
           assert.match(await page.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage),/yield-arcs\.webp/);
           assert.equal(await page.locator('#yield-atmosphere').evaluate(e=>getComputedStyle(e).position),'fixed');
           assert.equal(await page.locator('#curve-motion').getAttribute('aria-pressed'),'true');
+        }else if(room==='bonds'){
+          assert.equal(await page.locator('body.bond-time-room').count(),1);
+          assert.equal(await page.locator('.bond-time-world').evaluate(e=>getComputedStyle(e).position),'fixed');
+          const painted=await page.locator('.bond-time-paint').evaluate(e=>getComputedStyle(e).backgroundImage);
+          assert.match(painted,width<900?/bond-time-portrait\.webp/:/bond-time-landscape\.webp/);
+          assert.equal(await page.locator('#bond-time-motion').getAttribute('aria-pressed'),'true');
+          assert.equal(await page.locator('#price').innerText(),'1,000.00');
         }else if(room==='cross-border'){
           assert.equal(await page.locator('body.tide-room').count(),1);
           assert.equal(await page.locator('.tide-world').evaluate(e=>getComputedStyle(e).position),'fixed');
@@ -202,7 +255,7 @@ try {
           assert.equal(await page.locator('#tic-start option').count(),45);
         }else{
           assert.equal(await page.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--market-lab-paper').trim()),'#e4edf7',room);
-          assert.equal(await page.locator('.tide-world').count(),0);
+          assert.equal(await page.locator('.tide-world,.bond-time-world').count(),0);
         }
         assert.equal(await page.evaluate(()=>getComputedStyle(document.body,'::before').position),'fixed');
         assert.ok(await page.locator('h1').isVisible());

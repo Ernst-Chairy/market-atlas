@@ -1,0 +1,69 @@
+/* The interest of time — the bond room alone is an original night
+   observatory. The art and light travel independently of the calculation. */
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room){
+ --bg:#0a1732;--surface:#101c36;--surface2:#172742;--text:#f1f1f9;--muted:#c3d1e7;--line:#bdcde548;--accent:#c4dfee;--focus:#e9ceaa;
+ background:#0a1732;isolation:isolate;position:relative;color:var(--text)
+}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room)::before{content:none}
+.bond-time-world{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;isolation:isolate}
+.bond-time-paint{position:absolute;inset:-2%;background:#0a1732 url("/assets/bond-time-landscape.webp?v=4d8743fc8c7e") 100% 50%/cover no-repeat;transform-origin:center;animation:bond-starlight 14s linear infinite alternate;will-change:transform}
+#bond-time-lights{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bond-time-veil{position:absolute;inset:0;background:linear-gradient(90deg,#0713298a,#101c3b3b 43%,transparent 83%),linear-gradient(0deg,#08152c58,transparent 63%);pointer-events:none}
+@keyframes bond-starlight{from{transform:translate(-.65%,.55%) scale(1)}to{transform:translate(1.2%,-.65%) scale(1.028)}}
+.bond-time-room[data-motion="paused"] .bond-time-paint{animation-play-state:paused}
+.bond-time-topline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .bond-time-topline .breadcrumbs{margin:0}
+.bond-time-heading{min-height:clamp(250px,39vh,405px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;max-width:660px;padding:25px 0 28px;position:relative;text-shadow:0 2px 12px #030d22}
+.bond-time-kicker{color:#e6c69b;font:400 clamp(1.25rem,3vw,2.25rem)/1.2 var(--research-serif,Georgia,serif);letter-spacing:.035em;margin-bottom:14px}
+html:lang(zh) .bond-time-kicker{letter-spacing:.075em}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .title h1{font:400 clamp(2.45rem,5.4vw,4.35rem)/1.1 var(--research-serif,Georgia,serif);color:#f3f1fa;letter-spacing:-.028em;max-width:20ch;margin:8px 0 16px}
+html:lang(zh):has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .title h1{font:500 clamp(2.1rem,4.3vw,3.65rem)/1.36 var(--research-serif,Georgia,serif);letter-spacing:.035em;max-width:18em;margin:8px 0 15px}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .title p{color:#e3eaf5;max-width:64ch;font-size:.98rem;line-height:1.78;text-shadow:0 1px 5px #061229,0 2px 10px #061229}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .title .bond-time-art-note{font-size:.71rem;color:#c1cee4;line-height:1.5;letter-spacing:.03em;margin:0}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .badge{border:0;border-left:1px solid #d7b78d;background:transparent;color:#d6e8f7;padding:2px 0 2px 10px;font-size:.72rem;letter-spacing:.09em;margin:0}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .panel{
+ background:linear-gradient(137deg,#0c1a38dc,#0e2038c9 76%,#0d1b35b5);border:0;border-top:1px solid #aac3e45a;border-radius:0;box-shadow:none;padding:clamp(15px,2.1vw,27px);min-width:0;backdrop-filter:blur(3px)
+}
+.bond-time-room .bond-work{gap:24px;grid-template-columns:minmax(265px,.83fr) minmax(0,1.17fr);align-items:start}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .bond-work>.panel:first-child{border-top-color:#d8b98d9c}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .bond-work>.panel:nth-child(2){border-top-color:#b5d8f6a0}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .panel h2{color:#ead5b3;font-family:var(--research-serif,Georgia,serif);font-weight:500;font-size:clamp(1.16rem,2.4vw,1.65rem)}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .panel :is(.muted,.range-label,label){color:#d2deee}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) :is(main button,main input,main select){background:#12243cde;border-color:#a1bfd364;color:#edf3fc;border-radius:2px}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) :is(main button,main select):hover{border-color:#e3c395;background:#253849dc;color:#f7e1bb}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) main input[type="range"]{accent-color:#d2b78f}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) #bond-time-motion{background:#0b1c33a0;border:1px solid #d1b49370;color:#ead8b8;min-height:37px;padding:.2rem .65rem;font-size:.72rem;white-space:nowrap;text-shadow:0 1px 5px #07142b}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .bond-metrics .metric{border:0;border-radius:0;border-top:1px solid #abc1dd78;background:transparent;padding:.65rem .3rem;text-shadow:0 1px 5px #040e24;min-width:0}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .bond-metrics .metric small{color:#c5d9ed;line-height:1.5}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .bond-metrics .metric output{font-variant-numeric:tabular-nums;color:#f0f4ff}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .bond-metrics .metric:first-child output{color:#f2d3a6;font-size:clamp(1.45rem,3.25vw,2.15rem)}
+.bond-time-room .bond-legend{color:#d5dfed}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) #bond-message{background:#0c1933b0;border:0;border-left:2px solid #91bdd4;border-radius:0;color:#dce6f4}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) #bond-message[data-state="error"]{border-left-color:#e8a5b1}
+.bond-time-room .cashflow-details summary{color:#efd2ad;font-weight:500}
+.bond-time-room .bond-table td{color:#dde8f6}
+html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .article{
+ background:linear-gradient(100deg,#0a1833d9,#0c1b35bb 80%,#0c1b358d);max-width:900px;border:0;border-top:1px solid #aec2d85c;padding:18px clamp(14px,2.4vw,32px);margin-top:30px;line-height:1.8;box-shadow:none;border-radius:0;text-shadow:0 1px 5px #031126
+}
+.bond-time-room .article h2{font-family:var(--research-serif,Georgia,serif);font-weight:500;color:#eed5b0;margin-top:1.5rem}
+.bond-time-room .bond-formula{color:#e9e6f0;border-color:#a8bfd05a;background:#0c1b35ab}
+.bond-time-room .note{background:#0d1e36a0;color:#d1dfed;padding:12px 17px;border-left-color:#d6bb92}
+.bond-time-room footer{text-shadow:0 1px 5px #071327;color:#dbe4ee}
+@media(max-width:760px){
+ .bond-time-veil{background:linear-gradient(180deg,#07132c65,#0b173b39 47%,#07132a2e),linear-gradient(90deg,#07162f28,transparent 90%)}
+ .bond-time-heading{min-height:clamp(240px,43vh,390px);padding:20px 0 24px}
+ html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .title h1{font-size:clamp(2.2rem,8.6vw,3.4rem);max-width:22ch}
+ html:lang(zh):has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .title h1{font-size:clamp(1.84rem,7.1vw,2.8rem);max-width:18em}
+ .bond-time-kicker{margin-bottom:9px}
+ html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .title p{font-size:.91rem}
+ html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .panel{backdrop-filter:none}
+ .bond-time-room .bond-work{grid-template-columns:1fr;gap:18px}
+}
+@media(orientation:portrait){.bond-time-paint{background-image:url("/assets/bond-time-portrait.webp?v=7fdb51f247a6");background-position:88% 50%}}
+@media(prefers-reduced-motion:reduce){
+ html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .bond-time-paint{animation:bond-starlight 14s linear infinite alternate!important;animation-play-state:paused!important}
+ html:has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room)[data-motion="playing"] .bond-time-paint{animation-play-state:running!important}
+}
+
+/* Keep Chinese editorial headlines balanced rather than orphaning the final glyph. */
+html:lang(zh):has(head link[rel="canonical"][href$="/bonds/"]) body.bond-time-room:not(.market-home):not(.curve-room) .title h1{text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
