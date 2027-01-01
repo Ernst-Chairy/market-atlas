@@ -1,0 +1,38 @@
+/* The editorial navigation shares Light-year's two approved calligraphic hands.
+   Scoped only to the site mast; lab labels, charts, data and controls stay unchanged. */
+@font-face{font-family:"Market Navigation Brush";src:url("fonts/market-brush-nav.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Market Navigation Tangerine";src:url("fonts/tangerine-latin-700.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+.market-nav{--nav-ink:#e9edf5;--nav-accent:#e4c699;--nav-glass:#09182de7;position:sticky;top:0;z-index:20;background:transparent!important;border:0!important;backdrop-filter:none!important;transition:background .28s ease,backdrop-filter .28s ease}
+.market-nav:is(.nav-scrolled,.nav-expanded){background:var(--nav-glass)!important;backdrop-filter:blur(16px)!important}
+.market-nav nav a:not(.brand),.market-nav nav summary,.market-nav .return-link{font:700 30px/1.03 "Market Navigation Tangerine",Georgia,serif!important;letter-spacing:.012em!important;color:var(--nav-ink)!important;text-decoration:none!important;position:relative;transition:color .2s ease,transform .2s ease}
+html:lang(zh) .market-nav nav :is(a,summary)[data-zh]{font:400 25px/1.13 "Market Navigation Brush","Noto Serif CJK SC",serif!important;letter-spacing:.055em!important}
+.market-nav .brand,.market-nav .brand span{font:700 30px/1.1 "Market Navigation Tangerine",Georgia,serif!important;letter-spacing:.012em!important;color:#f1e8da!important;white-space:nowrap}
+html:lang(zh) .market-nav .brand,html:lang(zh) .market-nav .brand span{font:400 25px/1.13 "Market Navigation Brush","Noto Serif CJK SC",serif!important;letter-spacing:.055em!important}
+.market-nav nav a:not(.brand):hover,.market-nav nav summary:hover,.market-nav .return-link:hover,.market-nav nav [aria-current=page]{color:var(--nav-accent)!important}
+.market-nav nav a:not(.brand)[aria-current=page]::after{content:"";position:absolute;bottom:3px;left:50%;width:16px;height:2px;background:var(--nav-accent);border:0;border-radius:2px;transform:translateX(-50%)}
+.market-nav .nav>a[aria-current=page]::after{bottom:4px}
+.market-nav nav :is(a,summary):focus-visible,.market-nav button:focus-visible{outline:2px solid #c7def1;outline-offset:4px;border-radius:3px}
+.market-nav .nav .dropdown{background:#0a1931f5;border-color:#b6cbe53a;box-shadow:0 12px 35px #030a1b6e}
+.market-nav .nav .dropdown a{font-size:26px!important;line-height:1.12!important;white-space:normal;min-height:40px}
+html:lang(zh) .market-nav .nav .dropdown a[data-zh]{font-size:21px!important;letter-spacing:.025em!important}
+.market-nav .nav summary::after{font-family:system-ui,sans-serif;font-size:.65rem;vertical-align:middle}
+.market-nav button:is(#language,#menu-toggle){font-family:system-ui,sans-serif!important;background:transparent!important;color:#e0e8f4!important;border:0!important;border-radius:4px!important;min-height:40px}
+.market-nav button:is(#language,#menu-toggle):hover{color:var(--nav-accent)!important}
+.market-nav .return-link{font-size:23px!important;text-transform:none!important;white-space:nowrap}
+.market-nav:not(.mast) nav{min-height:82px!important;align-items:center}
+.market-nav.mast .shell{min-height:82px!important}
+.market-nav .nav .dropdown a:hover{background:#c0d6fa0e}
+@media(max-width:1080px){.market-nav:not(.mast) nav,.market-nav.mast .shell{min-height:74px!important}.market-nav .nav{gap:16px}.market-nav .return-link{font-size:21px!important}}
+@media(max-width:760px){.market-nav.mast .shell{min-height:66px!important}.market-nav.mast .nav{top:66px;background:#0a1931f7;border-bottom:0}.market-nav .brand,.market-nav .brand span{font-size:27px!important}html:lang(zh) .market-nav .brand,html:lang(zh) .market-nav .brand span{font-size:23px!important}.market-nav nav a:not(.brand),.market-nav nav summary{font-size:25px!important}html:lang(zh) .market-nav nav :is(a,summary)[data-zh]{font-size:23px!important}.market-nav:not(.mast) nav{min-height:66px!important}.market-nav:not(.mast) nav a:not(.brand){font-size:23px!important}.market-nav:not(.mast) nav a:not(.brand):last-of-type{font-size:20px!important}.market-nav .nav .dropdown{box-shadow:none;background:#12233bd8}}
+@media(max-width:400px){.market-nav .brand,.market-nav .brand span{font-size:24px!important}html:lang(zh) .market-nav .brand,html:lang(zh) .market-nav .brand span{font-size:21px!important}.market-nav:not(.mast) nav a:not(.brand){font-size:21px!important}.market-nav:not(.mast) nav a:not(.brand):last-of-type{font-size:17px!important}html:lang(zh) .market-nav:not(.mast) nav :is(a,summary)[data-zh]{font-size:21px!important}.market-nav .navtools{gap:5px}}
+@media(prefers-reduced-motion:reduce){.market-nav,.market-nav *{transition:none!important}}
+/* Compact earlier than the old sans mast so fallback fonts also fit at tablet widths. */
+.market-nav.mast .nav>a,.market-nav.mast .nav summary{display:flex;align-items:center;min-height:44px}
+@media (min-width:761px) and (max-width:900px){
+ .market-nav.mast .shell{justify-content:space-between}
+ .market-nav.mast .menu-btn{display:inline-flex;align-items:center;justify-content:center;min-width:40px}
+ .market-nav.mast .nav{display:none;position:absolute;top:74px;left:0;width:100%;margin:0;padding:12px 25px 20px;background:#0a1931f7;border:0}
+ .market-nav.mast .nav.open{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .market-nav.mast .nav details .dropdown{position:static;padding:4px 12px;min-width:0;border:0;box-shadow:none;background:#12233bd8}
+ .market-nav.mast .nav .dropdown a{padding-block:9px}
+}

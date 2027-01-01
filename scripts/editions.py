@@ -1,3 +1,4 @@
+import hashlib
 """Build native HTML editions; edit docs/<route>/index.html and its paired data attributes."""
 from pathlib import Path
 import re,html,csv,sys,math
@@ -47,6 +48,11 @@ def edition(s,route,zh=False):
     s=s.replace('</head>',f'<link rel="canonical" href="{cn if zh else en}"><link rel="alternate" hreflang="en" href="{en}"><link rel="alternate" hreflang="zh-Hans" href="{cn}"></head>')
     s=re.sub(r'(<button id="language"[^>]*>)[^<]*',r'\g<1>'+('English' if zh else '中文'),s)
     s=re.sub(r'href="(https://(?:www\.)?light-year\.space/)(?:zh/)?"',lambda m:'href="'+m[1]+('zh/' if zh else '')+'"',s)
+    # Scoped navigation presentation, versioned from bytes for cached deployments.
+    for filename,tag,closing in (("nav.css","<link rel=\"stylesheet\" href=\"/assets/nav.css?v={version}\">","</head>"),("nav.mjs","<script type=\"module\" src=\"/assets/nav.mjs?v={version}\"></script>","</body>")):
+        version=hashlib.sha256((root/"assets"/filename).read_bytes()).hexdigest()[:12]
+        s=re.sub(r'<link rel="stylesheet" href="/assets/nav\.css(?:\?v=[^"]*)?">|<script type="module" src="/assets/nav\.mjs(?:\?v=[^"]*)?"></script>',lambda m: '' if filename in m[0] else m[0],s)
+        s=s.replace(closing,tag.format(version=version)+closing,1)
     return s.strip()+'\n'
 for route in routes:
     p=root/route/'index.html'
