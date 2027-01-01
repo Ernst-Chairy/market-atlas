@@ -759,6 +759,20 @@ try {
     await page.click('#equity-reset');assert.equal(await value('reinvest-return'),'+7.14%');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`equities English width ${width}`);
     if([390,1440].includes(width))await page.screenshot({path:'test-results/equities-en-'+width+'.png',fullPage:true});
+    assert.deepEqual(await page.locator('#issuance-focus output').allTextContents(),['-164.48','267.09','431.57','216.40','215.17']);
+    assert.equal(await page.locator('#issuance-rows tr').count(),59);
+    await page.selectOption('#issuance-a','2026Q3');
+    assert.ok((await page.locator('#issuance-focus .delta').allTextContents()).every(v=>v.includes('0.00')));
+    await page.selectOption('#issuance-range','all');assert.equal(await page.locator('#issuance-rows tr').count(),120);
+    await page.selectOption('#issuance-frequency','monthly');assert.equal(await page.locator('#issuance-rows tr').count(),393);
+    await page.selectOption('#issuance-b','2026-06-30');assert.deepEqual(await page.locator('#issuance-focus output').allTextContents(),['92.20','69.61']);
+    await page.click('#language');assert.equal(await page.locator('#issuance-b').inputValue(),'2026-06-30');
+    assert.equal(await page.locator('#issuance-frequency').inputValue(),'monthly');assert.equal(await value('reinvest-return'),'+7.14%');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    await page.click('#language');await page.selectOption('#issuance-range','five');assert.equal(await page.locator('#issuance-rows tr').count(),57);
+    const issuanceCsv=await page.request.get(new URL('assets/fed-issuance-monthly.csv',base).href);
+    assert.equal(issuanceCsv.status(),200);assert.equal((await issuanceCsv.text()).trim().split('\n').length,394);
+
     await page.locator('.breadcrumbs a').click();
     await page.locator('a.card[href="cross-border/"]').click();await page.waitForURL(/\/cross-border\/$/);
     assert.equal(await value('tic-change'),'-153.965');

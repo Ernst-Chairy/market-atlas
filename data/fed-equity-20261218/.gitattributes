@@ -1,0 +1,3 @@
+# Preserve exact downloaded source bytes, including original CRLF and spaces.
+*.csv -text -diff
+*.txt -text -diff
