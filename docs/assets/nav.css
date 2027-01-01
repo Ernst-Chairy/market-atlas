@@ -36,3 +36,22 @@ html:lang(zh) .market-nav .nav .dropdown a[data-zh]{font-size:21px!important;let
  .market-nav.mast .nav details .dropdown{position:static;padding:4px 12px;min-width:0;border:0;box-shadow:none;background:#12233bd8}
  .market-nav.mast .nav .dropdown a{padding-block:9px}
 }
+
+/* Mobile overview: reveal the menu as part of the document, not as a solid
+   overlay. The fixed artwork remains visible through the text and the next
+   section moves down. Research rooms retain their compact, visible rows. */
+@media(max-width:900px){
+ .market-nav.mast .shell{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:74px auto;align-items:center;column-gap:10px;row-gap:0}
+ .market-nav.mast .brand{grid-column:1;grid-row:1;justify-self:start;min-width:0}
+ .market-nav.mast .navtools{grid-column:2;grid-row:1;justify-self:end}
+ .market-nav.mast .nav,.market-nav.mast .nav.open{grid-row:2;grid-column:1/-1;position:static;inset:auto;display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;min-height:0;margin:0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;filter:none!important;max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .3s cubic-bezier(.22,.72,.2,1),opacity .2s ease,visibility .3s}
+ .market-nav.mast .nav.open{max-height:min(var(--market-menu-height,48rem),calc(100dvh - 74px));opacity:1;visibility:visible;overflow:auto}
+ .market-nav.mast .nav>a,.market-nav.mast .nav summary{border:0!important;text-shadow:0 1px 6px #030c21,0 1px 12px #030c21;flex-shrink:0;padding-inline:2px!important}
+ .market-nav.mast .nav details{flex-shrink:0}
+ .market-nav.mast .nav details .dropdown{position:static;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;filter:none!important;padding:2px 18px 10px;min-width:0}
+ .market-nav.mast .nav .dropdown a{background:transparent!important;border:0!important;text-shadow:0 1px 6px #030c21,0 1px 12px #030c21;padding-block:8px}
+ .market-nav.mast .nav .dropdown a:is(:hover,:focus-visible){background:transparent!important;color:var(--nav-accent)!important}
+ .market-nav.mast .nav>a[aria-current=page]::after{left:8px;transform:none;width:16px}
+}
+@media(max-width:760px){.market-nav.mast .shell{grid-template-rows:66px auto}.market-nav.mast .nav.open{max-height:min(var(--market-menu-height,48rem),calc(100dvh - 66px))}}
+@media(prefers-reduced-motion:reduce){.market-nav.mast .nav{transition:none!important}}
