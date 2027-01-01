@@ -55,3 +55,21 @@ html:lang(zh) .market-nav .nav .dropdown a[data-zh]{font-size:21px!important;let
 }
 @media(max-width:760px){.market-nav.mast .shell{grid-template-rows:66px auto}.market-nav.mast .nav.open{max-height:min(var(--market-menu-height,48rem),calc(100dvh - 66px))}}
 @media(prefers-reduced-motion:reduce){.market-nav.mast .nav{transition:none!important}}
+
+/* The reading boundary is a paint-only cut to scrolling foreground.
+   Never paint a colored rectangle, shadow, blur or mask on the mast/world. */
+body [data-market-reading-edge]{
+  clip-path:inset(var(--market-reading-cut,0px) -24px -24px -24px);
+}
+body [data-market-reading-hidden]{clip-path:inset(100% 0 0 0)}
+/* Anchor titles must land below the measured two-row research nav too. */
+html:root[style*="--market-reading-edge"] body main:is(:target),
+html:root[style*="--market-reading-edge"] body main :target{
+  scroll-margin-top:calc(var(--market-reading-edge,82px) + 12px)!important;
+}
+/* Narrow dark outlines are lettering, not a full mast surface. */
+.market-nav.nav-scrolled :is(.brand,.brand span,nav a,nav summary,#language,#menu-toggle,.return-link){
+  -webkit-text-stroke:.65px #081326;
+  paint-order:stroke fill;
+  text-shadow:0 0 1px #081326,0 1px 5px #031028,0 0 8px #031028;
+}
