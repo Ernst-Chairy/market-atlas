@@ -117,6 +117,32 @@ try {
     await page.close();
   }
 
+  // Portfolio's shared night sky is independent of correlation and stress.
+  for(const {width,height,lang} of [{width:1440,height:900,lang:'en'},{width:390,height:844,lang:'zh'}]){
+    const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.goto(new URL((lang==='zh'?'zh/':'')+'portfolio/',base).href);
+    const toggle=page.locator('#portfolio-sky-motion'),paint=page.locator('.portfolio-sky-paint'),canvas=page.locator('#portfolio-sky-lights');
+    const matrix=()=>paint.evaluate(e=>getComputedStyle(e).transform),frame=()=>canvas.evaluate(e=>e.toDataURL());
+    assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+    await toggle.click();await page.waitForTimeout(320);
+    const moving=await matrix(),movingFrame=await frame();await page.waitForTimeout(550);
+    assert.notEqual(await matrix(),moving);assert.notEqual(await frame(),movingFrame);
+    await toggle.click();await page.waitForFunction(()=>document.body.dataset.motion==='paused');
+    await page.evaluate(async()=>{await Promise.all(document.getAnimations().filter(a=>a.animationName==='portfolio-aurora').map(a=>a.ready));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+    const frozen=await matrix(),frozenFrame=await frame();await page.waitForTimeout(320);
+    assert.equal(await matrix(),frozen);assert.equal(await frame(),frozenFrame);
+    await page.evaluate(()=>scrollTo(0,document.querySelector('#risk-chart').offsetTop));
+    assert.equal((await page.locator('.portfolio-sky-world').boundingBox()).y,0);
+    await page.locator('[data-risk="offset"]').click();
+    assert.equal(await page.locator('#risk-sigma').innerText(),'0.00%');
+    assert.equal(await page.locator('#risk-stress').innerText(),'−30.00%');
+    await page.locator('#language').click();
+    assert.equal(await page.locator('#risk-sigma').innerText(),'0.00%');
+    assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+    assert.deepEqual(errors,[]);await page.close();
+  }
+
   // Option art is independent of the synthetic calculation and can be frozen.
   for(const {width,height,lang} of [{width:1440,height:900,lang:'en'},{width:390,height:844,lang:'zh'}]){
     const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
@@ -285,9 +311,16 @@ try {
           assert.match(painted,width<900?/option-futures-portrait\.webp/:/option-futures-landscape\.webp/);
           assert.equal(await page.locator('#option-futures-motion').getAttribute('aria-pressed'),'true');
           assert.equal(await page.locator('#opt-call-net').innerText(),'−$600.00');
+        }else if(room==='portfolio'){
+          assert.equal(await page.locator('body.portfolio-sky-room').count(),1);
+          assert.equal(await page.locator('.portfolio-sky-world').evaluate(e=>getComputedStyle(e).position),'fixed');
+          const painted=await page.locator('.portfolio-sky-paint').evaluate(e=>getComputedStyle(e).backgroundImage);
+          assert.match(painted,width<900?/portfolio-sky-portrait\.webp/:/portfolio-sky-landscape\.webp/);
+          assert.equal(await page.locator('#portfolio-sky-motion').getAttribute('aria-pressed'),'true');
+          assert.equal(await page.locator('#risk-sigma').innerText(),'10.58%');
         }else{
           assert.equal(await page.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--market-lab-paper').trim()),'#e4edf7',room);
-          assert.equal(await page.locator('.tide-world,.bond-time-world,.option-futures-world').count(),0);
+          assert.equal(await page.locator('.tide-world,.bond-time-world,.option-futures-world,.portfolio-sky-world').count(),0);
         }
         assert.equal(await page.evaluate(()=>getComputedStyle(document.body,'::before').position),'fixed');
         assert.ok(await page.locator('h1').isVisible());
