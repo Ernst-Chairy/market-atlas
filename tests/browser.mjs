@@ -569,6 +569,24 @@ try {
     assert.equal(await value('gap'),'0');
     const etfCsv=await page.request.get(new URL('assets/fed-etf-quarterly.csv',base).href);
     assert.equal(etfCsv.status(),200);assert.equal((await etfCsv.text()).trim().split('\n').length,886);
+    assert.equal(await value('reserve-level'),'2,954.369');
+    assert.equal(await value('reserve-change'),'−51.784');
+    assert.equal(await page.locator('#reserve-history polyline').count(),3);
+    assert.equal(await page.locator('#reserve-a option').count(),261);
+    await page.selectOption('#reserve-layer','components');assert.equal(await page.locator('#reserve-history polyline').count(),4);
+    await page.click('#reserve-year');assert.equal(await value('reserve-change'),'+100.928');
+    assert.equal(await page.locator('#reserve-bridge-bars [data-part="residual"] output').innerText(),'+0.001');
+    await page.click('#reserve-full');assert.equal(await value('reserve-change'),'−1,074.091');
+    await page.selectOption('#reserve-a','260');assert.equal(await value('reserve-change'),'0.000');
+    await page.selectOption('#reserve-b','0');assert.equal(await value('reserve-change'),'+1,074.091');
+    await page.click('#language');assert.equal(await page.locator('#reserve-b').inputValue(),'0');
+    assert.equal(await page.locator('#reserve-layer').inputValue(),'components');
+    assert.equal(await value('etf-stock'),'16,149.621');assert.equal(await value('gap'),'0');
+    await page.click('#language');await page.click('#reserve-last-week');
+    const reserveCsv=await page.request.get(new URL('assets/fed-reserves-weekly.csv',base).href);
+    assert.equal(reserveCsv.status(),200);assert.equal((await reserveCsv.text()).trim().split('\n').length,262);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+
 
     for(const route of ['flows/','methodology/','bonds/','curves/','futures/','equities/','cross-border/','portfolio/','options/','']){
       await page.goto(new URL(route,base).href);

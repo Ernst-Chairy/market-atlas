@@ -1,0 +1,2 @@
+# Preserve exact source CSV bytes on all platforms.
+*.csv -text -diff
