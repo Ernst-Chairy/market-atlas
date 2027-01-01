@@ -12,18 +12,26 @@ from pathlib import Path
 ASSETS=("total","treas","agcy","corp","eqty")
 METRICS=("pos","net","valchg")
 COLS=("date",)+tuple(f"for_lt_{a}_{m}" for a in ASSETS for m in METRICS)
-MONTHS=[f"{y}-{m:02}" for y in range(2023,2027) for m in range(1,13) if "2023-12"<=f"{y}-{m:02}"<="2026-10"]
+MONTHS=[f"{y}-{m:02}" for y in range(2023,2027) for m in range(1,13) if "2023-01"<=f"{y}-{m:02}"<="2026-10"]
 SOURCE_SHA="a03b86f965c8dd3db3ec037bc451806e9a529bcd893c208d21e23a9a01c1589c"
 
 def validate(rows):
     if [r[0] for r in rows] != MONTHS:
-        raise ValueError("Expected contiguous monthly observations, Dec 2023 through Oct 2026")
-    for r in rows:
-        if len(r)!=len(COLS) or not all(type(v) is int for v in r[1:]):
-            raise ValueError("Missing or malformed observation; do not replace with zero")
+        raise ValueError("Expected contiguous monthly observations, Jan 2023 through Oct 2026")
+    for i,r in enumerate(rows):
+        if len(r)!=len(COLS):
+            raise ValueError("Unexpected observation width")
+        # The January 2023 holdings anchor has published n.a. net/valuation
+        # fields. It is NOT a zero-flow observation and is never selectable.
+        for j,v in enumerate(r[1:]):
+            if i==0 and j%3:
+                if v is not None:
+                    raise ValueError("January baseline must preserve source n.a.")
+            elif type(v) is not int:
+                raise ValueError("Missing or malformed observation; do not replace with zero")
         if any(r[i]<0 for i in range(1,len(r),3)):
             raise ValueError("Negative position")
-        for j in range(3):
+        for j in (range(1) if i==0 else range(3)):
             if r[1+j]!=sum(r[1+j+3*k] for k in range(1,5)):
                 raise ValueError("Grand total differs from the four reported categories")
     return rows
@@ -41,7 +49,7 @@ def extract(source):
         if len(r)==len(lines[idx]) and r[1]=="99996" and r[2] in MONTHS:
             if r[0]!="Grand Total":
                 raise ValueError("Unexpected country label")
-            rows.append([r[2],*map(int,r[3:])])
+            rows.append([r[2],*[None if v=="n.a." else int(v) for v in r[3:]]])
     return validate(sorted(rows,key=lambda x:x[0]))
 
 def read_snapshot(path):
@@ -49,7 +57,7 @@ def read_snapshot(path):
         reader=csv.reader(f)
         if tuple(next(reader))!=COLS:
             raise ValueError("Unexpected snapshot header")
-        rows=[[r[0],*map(int,r[1:])] for r in reader]
+        rows=[[r[0],*[None if v=="n.a." else int(v) for v in r[1:]]] for r in reader]
     return validate(rows)
 
 def render_js(rows):
@@ -61,7 +69,7 @@ def write_outputs(rows,root):
     with (root/"docs/assets/tic-monthly.csv").open("w",newline="",encoding="utf-8") as f:
         writer=csv.writer(f,lineterminator="\n")
         writer.writerow(COLS)
-        writer.writerows(rows)
+        writer.writerows([["n.a." if v is None else v for v in r] for r in rows])
     (root/"docs/assets/tic-data.mjs").write_text(render_js(rows),encoding="utf-8")
 
 def period(rows,asset,start,end):
