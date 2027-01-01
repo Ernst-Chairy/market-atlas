@@ -396,6 +396,18 @@ try {
     assert.equal(await page.locator('#yield-plot circle').count(),20);
     assert.equal(await page.locator('#curve-a option').count(),60);
     assert.equal(await page.locator('#curve-b option').count(),60);
+    assert.equal(await value('inversion-negative'),'541 / 1248');
+    assert.equal(await value('inversion-longest'),'537');
+    assert.equal(await page.locator('#inversion-chart rect[data-inversion-run]').count(),4);
+    await page.selectOption('#inversion-pair','10y3m');
+    assert.equal(await value('inversion-negative'),'621 / 1248');
+    assert.equal(await value('inversion-count'),'19');
+    await page.selectOption('#inversion-pair','10y2y');
+    await page.selectOption('#inversion-start','2023-05-01');await page.selectOption('#inversion-end','2023-05-05');
+    assert.equal(await value('inversion-longest'),'5');
+    assert.equal(await page.locator('#inversion-rows tr').getAttribute('data-left-censored'),'true');
+    assert.equal(await page.locator('#inversion-rows tr').getAttribute('data-right-censored'),'true');
+
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`curves width ${width}`);
     if([390,1440].includes(width))await page.screenshot({path:'test-results/curves-zh-'+width+'.png',fullPage:true});
     await page.selectOption('#curve-a','2022-01-31');assert.equal(await value('spread-a'),'+61 bp');
@@ -404,6 +416,14 @@ try {
     assert.equal(await page.locator('#curve-rows td:last-child').filter({hasText:'0 bp'}).count(),10);
     await page.click('#language');assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.equal(await page.locator('h1').innerText(),'The shape of interest rates');
+    assert.equal(await page.locator('#inversion-start').inputValue(),'2023-05-01');
+    assert.equal(await value('inversion-longest'),'5');
+    await page.selectOption('#inversion-start','2026-12-31');
+    assert.equal(await value('inversion-count'),'—');
+    await page.selectOption('#inversion-end','2026-12-31');
+    assert.equal(await value('inversion-count'),'0');
+    await page.click('#inversion-full');assert.equal(await value('inversion-longest'),'537');
+
     assert.equal(await page.locator('#curve-a').inputValue(),'2022-01-31');
     await page.click('#curve-reset');assert.equal(await value('spread-change'),'+129 bp');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`curves English width ${width}`);

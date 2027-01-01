@@ -1,0 +1,17 @@
+/* A compact extension to the existing yield-curve research room. */
+.curve-room #inversion-study .inversion-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.curve-room #inversion-study .inversion-controls select{width:100%;min-width:0}
+.curve-room #inversion-study .inversion-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1rem 0}
+.curve-room #inversion-study .inversion-kpis div{min-width:0;border-top:1px solid #9eb9d34f;padding:.7rem 0}
+.curve-room #inversion-study .inversion-kpis small{display:block;color:#c4d4e8;margin-bottom:.3rem}
+.curve-room #inversion-study .inversion-kpis output{font-variant-numeric:tabular-nums;color:#ecf3fa;font-size:clamp(.95rem,2vw,1.4rem);overflow-wrap:anywhere}
+.curve-room #inversion-study #inversion-chart{display:block;width:100%;height:auto;background:#0b17265c}
+.curve-room #inversion-study .inversion-table{width:100%;min-width:760px}
+.curve-room #inversion-study tr[data-left-censored=true] td:last-child,.curve-room #inversion-study tr[data-right-censored=true] td:last-child{color:#ebc5a5}
+.curve-room #inversion-study .inversion-note{line-height:1.7;max-width:85ch}
+.curve-room #inversion-study #inversion-full{margin-top:.75rem}
+@media(max-width:600px){
+ .curve-room #inversion-study .inversion-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .curve-room #inversion-study .inversion-controls label:first-child{grid-column:1/-1}
+ .curve-room #inversion-study .inversion-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
