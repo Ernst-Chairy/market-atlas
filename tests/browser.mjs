@@ -117,6 +117,67 @@ try {
     await page.close();
   }
 
+  // TIC has its own independent original landscape/portrait painting and
+  // moving decorative tide layer. Neither motion nor language affects data.
+  for(const view of [{width:1440,height:900,lang:'en'},{width:390,height:844,lang:'zh'},{width:820,height:1180,lang:'en'}]){
+    const {width,height,lang}=view;
+    const page=await browser.newPage({viewport:{width,height},reducedMotion:'no-preference'});
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.goto(new URL((lang==='zh'?'zh/':'')+'cross-border/',base).href);
+    await page.waitForFunction(()=>document.body.dataset.motion==='playing');
+    const canvas=page.locator('#tide-luminescence'),paint=page.locator('.tide-paint');
+    const frame=()=>canvas.evaluate(c=>c.toDataURL());
+    const matrix=()=>paint.evaluate(e=>getComputedStyle(e).transform);
+    const src=await paint.evaluate(e=>getComputedStyle(e).backgroundImage);
+    assert.match(src,width<height?/tic-tides-portrait\.webp/:/tic-tides-landscape\.webp/);
+    const image=await page.evaluate(async src=>{const img=new Image();img.src=src.match(/url\(["']?(.*?)["']?\)/)[1];await img.decode();return [img.naturalWidth,img.naturalHeight]},src);
+    assert.deepEqual(image,width<height?[1024,1536]:[1672,941]);
+    const initial=await frame(),initialMatrix=await matrix();
+    await page.waitForTimeout(600);
+    assert.notEqual(await frame(),initial,'Tidal light layer must move independently');
+    assert.notEqual(await matrix(),initialMatrix,'Painted wave field must actually move');
+    await page.locator('#tide-motion').click();
+    await page.evaluate(async()=>{await Promise.all(document.getAnimations().filter(a=>a.animationName==='tide-drift').map(a=>a.ready));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+    const still=await frame(),stillMatrix=await matrix();
+    const header=await page.locator('header').evaluate(e=>getComputedStyle(e).backgroundColor);
+    assert.equal(header,'rgba(0, 0, 0, 0)');
+    await page.waitForTimeout(300);
+    assert.equal(await frame(),still);
+    assert.equal(await matrix(),stillMatrix);
+    const worldBefore=await page.locator('.tide-world').boundingBox();
+    await page.evaluate(()=>scrollTo(0,document.querySelector('.tic-plots').offsetTop));
+    const worldAfter=await page.locator('.tide-world').boundingBox();
+    assert.deepEqual(worldAfter,worldBefore,'Art remains fixed as reading text scrolls');
+    assert.equal(await matrix(),stillMatrix);
+    assert.equal(await page.locator('#tic-net').innerText(),'+191.727');
+    await page.locator('#tic-all').click();
+    assert.equal(await page.locator('#tic-change').innerText(),'+15,299.517');
+    assert.equal(await page.locator('#tic-class-rows tr').count(),5);
+    await page.locator('#language').click();
+    assert.equal(await page.locator('#tic-rows tr').count(),45);
+    assert.equal(await page.locator('#tide-motion').getAttribute('aria-pressed'),'true');
+    await page.locator('#tide-motion').click();
+    await page.waitForTimeout(300);
+    assert.notEqual(await frame(),still);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.waitForFunction(()=>document.body.dataset.motion==='paused');
+    await page.evaluate(async()=>{await Promise.all(document.getAnimations().filter(a=>a.animationName==='tide-drift').map(a=>a.ready));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+    const reducedFrame=await frame(),reducedMatrix=await matrix();
+    await page.waitForTimeout(300);
+    assert.equal(await frame(),reducedFrame);
+    assert.equal(await matrix(),reducedMatrix);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    assert.deepEqual(errors,[]);
+    await page.close();
+    const fresh=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+    await fresh.goto(new URL((lang==='zh'?'zh/':'')+'cross-border/',base).href);
+    assert.equal(await fresh.locator('#tide-motion').getAttribute('aria-pressed'),'true');
+    const frozen=await fresh.locator('#tide-luminescence').evaluate(c=>c.toDataURL());
+    await fresh.waitForTimeout(250);
+    assert.equal(await fresh.locator('#tide-luminescence').evaluate(c=>c.toDataURL()),frozen);
+    await fresh.close();
+  }
+
   // Research rooms: all existing native-language interior routes, not the entrance.
   for(const width of [320,390,430,820,1440,1920]){
     for(const lang of ['en','zh']){
@@ -132,8 +193,16 @@ try {
           assert.match(await page.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage),/yield-arcs\.webp/);
           assert.equal(await page.locator('#yield-atmosphere').evaluate(e=>getComputedStyle(e).position),'fixed');
           assert.equal(await page.locator('#curve-motion').getAttribute('aria-pressed'),'true');
+        }else if(room==='cross-border'){
+          assert.equal(await page.locator('body.tide-room').count(),1);
+          assert.equal(await page.locator('.tide-world').evaluate(e=>getComputedStyle(e).position),'fixed');
+          const painted=await page.locator('.tide-paint').evaluate(e=>getComputedStyle(e).backgroundImage);
+          assert.match(painted,width<900?/tic-tides-portrait\.webp/:/tic-tides-landscape\.webp/);
+          assert.equal(await page.locator('#tide-motion').getAttribute('aria-pressed'),'true');
+          assert.equal(await page.locator('#tic-start option').count(),45);
         }else{
           assert.equal(await page.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--market-lab-paper').trim()),'#e4edf7',room);
+          assert.equal(await page.locator('.tide-world').count(),0);
         }
         assert.equal(await page.evaluate(()=>getComputedStyle(document.body,'::before').position),'fixed');
         assert.ok(await page.locator('h1').isVisible());

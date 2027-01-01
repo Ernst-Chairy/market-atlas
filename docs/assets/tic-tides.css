@@ -1,0 +1,66 @@
+/* Transoceanic tides: this original layered artwork belongs only to the TIC
+   research room. Floating content follows normal document scroll; nothing in
+   the artistic scene encodes an observed transaction, value or destination. */
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room){
+ --bg:#09152e;--surface:#0a1932;--surface2:#132642;--text:#edf1fb;--muted:#c0d1e7;--line:#a4bed543;--accent:#b5dded;--focus:#e9cfaa;
+ background:#09152e;isolation:isolate;position:relative;color:var(--text)
+}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room)::before{content:none}
+.tide-room .tide-world{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;isolation:isolate}
+.tide-paint{position:absolute;inset:-4%;background:#09152e url("/assets/tic-tides-landscape.webp?v=c25e13438c43") 50% 50%/cover no-repeat;transform-origin:center;animation:tide-drift 11s linear infinite alternate;will-change:transform}
+#tide-luminescence{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tide-veil{position:absolute;inset:0;background:linear-gradient(90deg,#07132c8c 0%,#09172f40 40%,transparent 85%),linear-gradient(0deg,#08142f4f,transparent 63%);pointer-events:none}
+@keyframes tide-drift{from{transform:translate(-.8%,.5%) scale(1)}to{transform:translate(1.35%,-1%) scale(1.035)}}
+.tide-room[data-motion="paused"] .tide-paint{animation-play-state:paused}
+.tide-room .tide-topline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .tide-topline .breadcrumbs{margin:0}
+.tide-room .tide-title{min-height:clamp(295px,48vh,470px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;max-width:690px;padding:25px 0 36px;position:relative;text-shadow:0 2px 12px #030f24}
+.tide-kicker{color:#e5ca9e;font:400 clamp(1.25rem,3.2vw,2.3rem)/1.2 var(--research-serif,Georgia,serif);letter-spacing:.025em;margin-bottom:16px}
+html:lang(zh) .tide-kicker{letter-spacing:.075em}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .title h1{font:400 clamp(2.55rem,5.6vw,4.65rem)/1.08 var(--research-serif,Georgia,serif);color:#eff2f9;letter-spacing:-.028em;max-width:18ch;margin:8px 0 17px}
+html:lang(zh):has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .title h1{font:500 clamp(2.15rem,4.4vw,3.7rem)/1.4 var(--research-serif,Georgia,serif);letter-spacing:.04em;max-width:18em;margin:8px 0 16px}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .title p{color:#dee7f4;max-width:67ch;font-size:.98rem;line-height:1.78;text-shadow:0 1px 5px #061229,0 2px 10px #061229}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .title .tide-art-note{font-size:.71rem;color:#bfcee4;line-height:1.5;letter-spacing:.03em;margin:0}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .badge{border:0;border-left:1px solid #d7bd90;background:transparent;color:#d6e8f7;padding:2px 0 2px 10px;font-size:.7rem;letter-spacing:.08em;margin:0}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .panel{
+ background:linear-gradient(135deg,#0a1938d9 0%,#091a35c4 68%,#0b1c35a8);border:0;border-top:1px solid #adc7e45c;border-radius:0;box-shadow:none;
+ padding:clamp(15px,2.1vw,28px);min-width:0;backdrop-filter:blur(3px)
+}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .curve-controls{border-top-color:#d7ba8e95}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .panel h2{color:#e5d2b3;font-family:var(--research-serif,Georgia,serif);font-weight:500;font-size:clamp(1.15rem,2.5vw,1.65rem)}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .panel .muted{color:#d2deee}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) :is(main button,main select){background:#10223bdc;border-color:#9bbbd264;color:#edf3fc;border-radius:2px}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) :is(main button,main select):hover{border-color:#e0c395;background:#173453e8;color:#f7e1bb}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) #tide-motion{background:#0b1c32a0;border:1px solid #d1b49370;color:#ead8b8;min-height:37px;padding:.2rem .65rem;font-size:.72rem;text-shadow:0 1px 5px #07142b;white-space:nowrap}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .tic-metrics .metric{border:0;border-radius:0;border-top:1px solid #abc1dd91;background:linear-gradient(120deg,#0b1d3bb0,#0a17317a);padding:12px 12px;text-shadow:0 1px 7px #040e24}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .tic-metrics .metric small{color:#d1e0f1}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .tic-metrics output{font-variant-numeric:tabular-nums;color:#f0f4ff}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .tic-metrics output.positive{color:#a8e7ce}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .tic-metrics output.negative{color:#f3b6bc}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) #tic-status{background:#0a1932b0;border:0;border-left:2px solid #87a5bd;border-radius:0;text-shadow:0 1px 4px #040e24}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) #tic-status[data-state="error"]{border-left-color:#e8a5b1}
+.tide-room .curve-plots{align-items:start;gap:20px}
+.tide-room .futures-table-scroll{background:#0a1730aa}
+.tide-room .futures-table td{color:#dce8f7}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) #tic-class-rows button[data-asset]{background:transparent;border:0;color:#c8e9fa;min-height:38px;text-shadow:0 1px 3px #07142c}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) #tic-class-rows button[aria-pressed="true"]{border-left:2px solid #d6b788;color:#f0d4ab}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .article{
+ background:linear-gradient(100deg,#0a1734d8,#0b1b37ba 78%,#0b1b3785);max-width:900px;border:0;border-top:1px solid #aec2d85c;padding:18px clamp(14px,2.4vw,32px);margin-top:30px;line-height:1.8;box-shadow:none;border-radius:0;text-shadow:0 1px 5px #031126
+}
+.tide-room .article h2{font-family:var(--research-serif,Georgia,serif);font-weight:500;color:#eed5b0;margin-top:1.5rem}
+.tide-room footer{text-shadow:0 1px 5px #071327;color:#dbe4ee}
+@media(max-width:760px){
+ .tide-veil{background:linear-gradient(180deg,#07132c65,#0b173b50 47%,#07132a2e),linear-gradient(90deg,#07162f28,transparent 90%)}
+ .tide-room .tide-title{min-height:clamp(285px,48vh,450px);padding:20px 0 24px}
+ html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .title h1{font-size:clamp(2.25rem,8.7vw,3.5rem);max-width:21ch}
+ html:lang(zh):has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .title h1{font-size:clamp(1.85rem,7.1vw,2.8rem);max-width:18em}
+ .tide-kicker{margin-bottom:9px}
+ html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .title p{font-size:.91rem}
+ html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .panel{backdrop-filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room) .tide-paint{animation:tide-drift 11s linear infinite alternate!important;animation-play-state:paused!important}
+ html:has(head link[rel="canonical"][href$="/cross-border/"]) body.tide-room:not(.market-home):not(.curve-room)[data-motion="playing"] .tide-paint{animation-play-state:running!important}
+}
+
+@media(orientation:portrait){.tide-paint{background-image:url("/assets/tic-tides-portrait.webp?v=56abe3708faf");background-position:center center}}
