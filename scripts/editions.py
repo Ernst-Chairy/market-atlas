@@ -3,7 +3,7 @@ from pathlib import Path
 import re,html,csv,sys
 from urllib.parse import urljoin
 root=Path(__file__).resolve().parents[1]/'docs'
-routes=('', 'flows','bonds','curves','futures','equities','cross-border','portfolio','methodology')
+routes=('', 'flows','bonds','curves','futures','equities','cross-border','portfolio','options','methodology')
 def bilingual(zh,en):
     return 'data-zh="'+html.escape(zh,quote=True)+'" data-en="'+html.escape(en,quote=True)+'"'
 def curve():
