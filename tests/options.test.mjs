@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {options,cents} from '../docs/assets/options.mjs';
+test('in the money is not necessarily profitable',()=>{const x=options(10400,10000,600,400,100);assert.equal(x.call_intrinsic,400);assert.equal(x.call_net,-20000);assert.equal(x.put_net,-40000)});
+test('endpoints and break-even',()=>{for(const [s,c,p] of [[0,-60000,960000],[9000,-60000,60000],[9600,-60000,0],[10000,-60000,-40000],[10600,0,-40000],[12000,140000,-40000]]){const x=options(s,10000,600,400,100);assert.equal(x.call_net,c);assert.equal(x.put_net,p);assert.equal(x.call_break_even,10600);assert.equal(x.put_break_even,9600)}});
+test('put break-even outside admissible prices',()=>{assert.equal(options(0,10,1,11,100).put_break_even,null);assert.equal(options(0,10,1,10,100).put_break_even,0)});
+test('reject missing, fractional, negative and oversized model inputs',()=>{for(const a of [[null,1,1,1,1],[-1,1,1,1,1],[0,0,1,1,1],[0,1,0,1,1],[0,1,1,1,0],[0,1,1,1,1001],[0,1.2,1,1,1]])assert.throws(()=>options(...a))});
+test('decimal parsing is exact',()=>{assert.equal(cents('0.01'),1);assert.equal(cents('104.2'),10420);for(const x of ['', '1e2','0.001','-1','.5'])assert.throws(()=>cents(x))});

@@ -3,12 +3,12 @@ import { chromium } from 'playwright';
 import {mkdir,stat} from 'node:fs/promises';
 import path from 'node:path';
 const base = process.env.SITE_URL || 'http://127.0.0.1:8000/';
-const browser = await chromium.launch({headless:true});
+const browser = await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:["--no-sandbox","--disable-dev-shm-usage"]}:{})});
 try {
   await mkdir('test-results',{recursive:true});
   for(const locale of ['zh-CN','en-US','ja-JP']){
     const page=await browser.newPage({locale});
-    for(const route of ['', 'flows/', 'bonds/', 'curves/', 'futures/', 'equities/', 'cross-border/', 'portfolio/', 'methodology/']){
+    for(const route of ['', 'flows/', 'bonds/', 'curves/', 'futures/', 'equities/', 'cross-border/', 'portfolio/', 'options/', 'methodology/']){
       await page.goto(new URL(route,base).href);
       assert.equal(await page.locator('html').getAttribute('lang'),'en');
       await page.goto(new URL('zh/'+route,base).href);
@@ -58,23 +58,35 @@ try {
       assert.equal(await view.locator('.snapshot-date').innerText().then(t=>t.includes('2024-12-31')),true);
       assert.equal(await view.locator('.snapshot-points circle').count(),10);
       assert.deepEqual(await view.locator('.snapshot-metrics dd').allTextContents(),['4.25%','4.58%','+33 bp']);
-      assert.deepEqual(await view.locator('.research-list .card').evaluateAll(a=>a.map(e=>e.getAttribute('href'))),['curves/','cross-border/','flows/','bonds/','futures/','equities/','portfolio/','methodology/']);
-      assert.equal(await view.locator('.research-list').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);
+      assert.deepEqual(await view.locator('#market-data .data-row').evaluateAll(a=>a.map(e=>e.getAttribute('href'))),['curves/','cross-border/']);
+      assert.deepEqual(await view.locator('#labs .lab').evaluateAll(a=>a.map(e=>e.getAttribute('href'))),['flows/','bonds/','equities/','futures/','options/','portfolio/']);
+      assert.equal(await view.locator('#method a').getAttribute('href'),'methodology/');
+      assert.match(await view.locator('.cross-strip p').innerText(),lang==='zh'?/2026年10月/:/Oct 2026/);
+      assert.equal(await view.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage.includes('/assets/capital-currents.webp')),true);
+      assert.equal(await view.locator('#motion').getAttribute('aria-pressed'),'true');
+      assert.equal(await view.locator('#labs .labs').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),width<=760?1:2);
       assert.equal(await view.locator('.market-illustration img').evaluate(async i=>{await i.decode();const r=i.getBoundingClientRect();return i.naturalWidth===1774&&i.naturalHeight===887&&Math.abs(r.width/r.height-2)<.025&&getComputedStyle(i).objectFit==='contain'}),true);
-      assert.equal(await view.locator('.market-illustration figcaption').innerText(),lang==='zh'?'原创插画 · 非市场数据':'Original illustration · not market data');
+      assert.equal(await view.locator('.market-illustration figcaption small').innerText(),lang==='zh'?'原创插画 · 非市场数据':'Original illustration · not market data');
       if([390,820,1440].includes(width)){
         await view.evaluate(()=>window.scrollTo(0,0));
         await view.screenshot({path:'test-results/market-'+width+'-'+lang+'.png',animations:'disabled'});
-        await view.evaluate(()=>window.scrollTo(0,document.querySelector('main>h2').getBoundingClientRect().top+scrollY-12));
+        await view.evaluate(()=>window.scrollTo(0,document.querySelector('#market-data').getBoundingClientRect().top+scrollY-12));
         await view.screenshot({path:'test-results/market-register-'+width+'-'+lang+'.png',animations:'disabled'});
         if([390,1440].includes(width)){
-          await view.locator('main>.note').scrollIntoViewIfNeeded();
+          await view.locator('#method').scrollIntoViewIfNeeded();
           await view.screenshot({path:'test-results/market-reference-'+width+'-'+lang+'.png',animations:'disabled'});
         }
       }
-      if(width===390) assert.ok((await view.locator('nav').boundingBox()).height<135);
+      if(width===390){
+        assert.ok((await view.locator('.mast').boundingBox()).height<100);
+        await view.locator('#menu-toggle').click();
+        assert.equal(await view.locator('#menu-toggle').getAttribute('aria-expanded'),'true');
+        assert.ok(await view.locator('#nav').isVisible());
+        await view.keyboard.press('Escape');
+        assert.equal(await view.locator('#menu-toggle').getAttribute('aria-expanded'),'false');
+      }
       if(width===390||width===1440){
-        await view.locator('.snapshot>a').click();
+        await view.locator('.snapshot .obs-foot a').click();
         await view.waitForURL(/\/curves\/$/);
         assert.equal(await view.locator('#spread-a').innerText(),'+33 bp');
         assert.equal(await view.locator('#market-research-style').count(),0);
@@ -84,12 +96,33 @@ try {
     }
   }
 
+  // Approved homepage artwork has real independent motion rather than a static background.
+  {
+    const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.goto(base);
+    const frame=()=>page.locator('#currents').evaluate(c=>c.toDataURL());
+    const first=await frame();await page.waitForTimeout(500);
+    assert.notEqual(await frame(),first,'Painted light paths should visibly move');
+    await page.locator('#motion').click();
+    const stopped=await frame();await page.waitForTimeout(200);
+    assert.equal(await frame(),stopped,'Motion pause should freeze the canvas');
+    await page.locator('#language').click();
+    assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
+    assert.match(await page.locator('#motion-label').innerText(),/恢复光流/);
+    assert.match(page.url(),/\/zh\/$/);
+    await page.evaluate(()=>window.scrollTo(0,700));
+    assert.equal((await page.locator('#currents').boundingBox()).y,0);
+    assert.deepEqual(errors,[]);
+    await page.close();
+  }
+
   // Research rooms: all existing native-language interior routes, not the entrance.
   for(const width of [320,390,430,820,1440,1920]){
     for(const lang of ['en','zh']){
       const page=await browser.newPage({locale:'en-US',reducedMotion:'reduce',viewport:{width,height:900}});
       const errors=[];page.on('pageerror',e=>errors.push(e.message));
-      for(const room of ['flows','bonds','curves','futures','equities','cross-border','portfolio','methodology']){
+      for(const room of ['flows','bonds','curves','futures','equities','cross-border','portfolio','options','methodology']){
         const route=(lang==='zh'?'zh/':'')+room+'/';
         assert.equal((await page.goto(new URL(route,base).href)).status(),200);
         assert.equal(await page.locator('html').getAttribute('lang'),lang==='zh'?'zh-Hans':'en');
@@ -126,7 +159,7 @@ try {
     assert.equal(await page.locator('.snapshot-metrics dd').last().innerText(),'+33 bp');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     if([390,1440].includes(width))await page.screenshot({path:'test-results/home-zh-'+width+'.png',fullPage:true});
-    await page.locator('.cta').click();
+    await page.locator('.lab[href="flows/"]').click();
     await page.waitForURL(/\/flows\/$/);
     const value=async id=>page.locator('#'+id).innerText();
     const state=()=>page.locator('#status').getAttribute('data-state');
@@ -153,14 +186,14 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.match(await value('status'),/investor money left/);
     assert.equal(await page.locator('h1').innerText(),'Assets rose. Did money flow in?');
-    for(const route of ['flows/','methodology/','bonds/','curves/','futures/','equities/','cross-border/','portfolio/','']){
+    for(const route of ['flows/','methodology/','bonds/','curves/','futures/','equities/','cross-border/','portfolio/','options/','']){
       await page.goto(new URL(route,base).href);
       assert.equal(await page.locator('html').getAttribute('lang'),'en');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`width ${width} ${route}`);
       assert.ok(await page.locator('h1').isVisible());
       if(width<=390) {
-        const nav=await page.locator('nav').boundingBox();
-        assert.ok(nav.height<135,'Mobile navigation should fit in two compact rows');
+        const nav=await page.locator(route===''?'.mast':'nav').boundingBox();
+        assert.ok(nav.height<135,'Mobile navigation should remain compact');
       }
       if([390,1440].includes(width))await page.screenshot({path:'test-results/'+(route.replace('/','')||'home')+'-en-'+width+'.png',fullPage:true});
     }
@@ -322,8 +355,27 @@ try {
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`Portfolio English width ${width}`);
     assert.equal(await page.locator(".risk-formula").evaluate(el=>el.scrollWidth<=el.clientWidth+1&&[...el.children].every(x=>x.getBoundingClientRect().right<=el.getBoundingClientRect().right)),true,`Entire equation visible: English ${width}`);
     if([390,1440].includes(width))await page.screenshot({path:'test-results/portfolio-en-'+width+'.png',fullPage:true});
+    await page.goto(new URL('options/',base).href);
+    assert.equal(await value('opt-call-net'),'−$600.00');assert.equal(await value('opt-put-net'),'−$400.00');
+    assert.equal(await value('opt-call-be'),'$106.00');assert.equal(await value('opt-put-be'),'$96.00');
+    assert.equal(await page.locator('#opt-chart path').count(),2);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    if([390,1440].includes(width))await page.screenshot({path:'test-results/options-en-'+width+'.png',fullPage:true});
+    await page.click('[data-option-scenario="inMoney"]');
+    assert.equal(await value('opt-call-intrinsic'),'$4.00');assert.equal(await value('opt-call-net'),'−$200.00');
+    await page.click('#language');assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');assert.ok(page.url().endsWith('/zh/options/'));assert.equal(await page.locator('#opt-spot').inputValue(),'104.00');assert.equal(await value('opt-call-net'),'−$200.00');
+    await page.click('[data-option-scenario="rise"]');assert.equal(await value('opt-call-net'),'+$1,400.00');
+    await page.click('[data-option-scenario="fall"]');assert.equal(await value('opt-put-net'),'+$600.00');
+    await page.fill('#opt-put','101');assert.equal(await value('opt-put-be'),'无非负价格');
+    await page.fill('#opt-spot','');assert.equal(await value('opt-call-net'),'—');assert.equal(await page.locator('#opt-chart path').count(),0);
+    await page.click('[data-option-scenario="at"]');assert.equal(await value('opt-call-net'),'−$600.00');
+    await page.fill('#opt-spot','0');assert.equal(await value('opt-put-net'),'+$9,600.00');
+    await page.fill('#opt-mult','1.5');assert.equal(await value('opt-call-net'),'—');
+    await page.click('[data-option-scenario="at"]');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    if([390,1440].includes(width))await page.screenshot({path:'test-results/options-zh-'+width+'.png',fullPage:true});
     assert.deepEqual(errors,[]);
     await page.close();
   }
 } finally {await browser.close()}
-console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, historical Treasury curves, futures margin, language persistence, 9 pages, including the portfolio risk lab, passed.');
+console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, historical Treasury curves, futures margin, language persistence, 10 pages, including the portfolio risk lab and option expiration, passed.');
