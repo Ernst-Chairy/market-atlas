@@ -1,0 +1,28 @@
+.dollar-risk-study{margin:42px 0;padding:clamp(14px,3vw,35px);background:linear-gradient(120deg,#101b34ed,#18243ad6);border-top:1px solid #bbd5e25c;color:#e7edf5;line-height:1.65;min-width:0;scroll-margin-top:115px}
+.dollar-risk-study h2{font-family:var(--research-serif,Georgia,serif);font-size:clamp(1.45rem,3vw,2.5rem);font-weight:500;color:#e2d5b9;margin:.4em 0;text-wrap:balance}
+.dollar-risk-eyebrow{color:#b6d4dd;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+.dollar-risk-study p{max-width:82ch;color:#dce6f4}
+.dollar-risk-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 8px}
+.dollar-risk-controls label{min-width:0;font-size:.85rem}
+.dollar-risk-controls label span{display:block;margin-bottom:4px}
+.dollar-risk-controls select{width:100%;min-width:0;max-width:100%}
+.dollar-risk-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:18px 0}
+.dollar-risk-metrics div{border-top:1px solid #a8bdcf52;padding:9px 0;min-width:0}
+.dollar-risk-metrics small,.dollar-risk-metrics output{display:block;overflow-wrap:anywhere}
+.dollar-risk-metrics output{font-size:clamp(1.12rem,2.4vw,1.7rem);font-variant-numeric:tabular-nums;color:#e8f2ff}
+.dollar-risk-plots{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:22px 0;min-width:0}
+.dollar-risk-plots figure{min-width:0;margin:0}
+.dollar-risk-plots figcaption{font-weight:600;color:#e2d5b9;margin-bottom:8px}
+.dollar-risk-plots svg{width:100%;display:block;background:#07142963}
+.dollar-risk-small{font-size:.84rem}
+.dollar-risk-ledger{max-height:300px;overflow:auto;scrollbar-color:#b9c5dc #15213d}
+.dollar-risk-ledger table{min-width:695px;width:100%;font-variant-numeric:tabular-nums;margin:0}
+.dollar-risk-ledger thead th{position:sticky;top:0;z-index:1;background:#172640;color:#e2d5b9}
+.dollar-risk-ledger :is(th,td){padding:8px 10px;border-bottom:1px solid #a8bada42;text-align:right;white-space:nowrap}
+.dollar-risk-ledger :is(th,td):first-child{text-align:left}
+.dollar-risk-study details{border-top:1px solid #a8bada42;margin-top:20px;padding-top:12px}
+.dollar-risk-download,.dollar-risk-entry,.dollar-risk-study details a{color:#d6c7ad;text-decoration:underline;text-underline-offset:3px}
+.dollar-risk-download{display:inline-block;max-width:100%;overflow-wrap:anywhere;margin-top:12px}
+@media(max-width:760px){.dollar-risk-study{margin:24px 0}.dollar-risk-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.dollar-risk-controls label:last-child{grid-column:1/-1}.dollar-risk-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dollar-risk-plots{grid-template-columns:1fr;gap:16px}}
+.dollar-risk-study > header{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;position:static}
+@media(max-width:760px){.dollar-risk-plots svg text{font-size:15px}}
