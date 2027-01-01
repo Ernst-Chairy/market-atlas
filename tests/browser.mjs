@@ -127,7 +127,14 @@ try {
         assert.equal((await page.goto(new URL(route,base).href)).status(),200);
         assert.equal(await page.locator('html').getAttribute('lang'),lang==='zh'?'zh-Hans':'en');
         await page.evaluate(()=>document.fonts.ready);
-        assert.equal(await page.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--market-lab-paper').trim()),'#e4edf7',room);
+        if(room==='curves'){
+          assert.ok(await page.locator('body.curve-room').count());
+          assert.match(await page.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage),/yield-arcs\.webp/);
+          assert.equal(await page.locator('#yield-atmosphere').evaluate(e=>getComputedStyle(e).position),'fixed');
+          assert.equal(await page.locator('#curve-motion').getAttribute('aria-pressed'),'true');
+        }else{
+          assert.equal(await page.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--market-lab-paper').trim()),'#e4edf7',room);
+        }
         assert.equal(await page.evaluate(()=>getComputedStyle(document.body,'::before').position),'fixed');
         assert.ok(await page.locator('h1').isVisible());
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,`${route} ${width}`);
