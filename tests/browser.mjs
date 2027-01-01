@@ -776,6 +776,26 @@ try {
     assert.equal(await value('cot-net'),'+104,473');assert.equal(await value('added-cash'),'700.00');
     const cotCsv=await page.request.get(new URL('assets/cftc-cot-positions.csv',base).href);
     assert.equal(cotCsv.status(),200);assert.equal((await cotCsv.text()).trim().split('\n').length,3931);
+    assert.deepEqual(await page.locator('#crude-metrics output').allTextContents(),['684.010','428.269','255.741']);
+    assert.equal(await page.locator('#crude-a option').count(),260);
+    assert.deepEqual(await page.locator('#crude-reference-values output').allTextContents(),['−152.097','+5.381','−157.478']);
+    assert.match(await value('crude-reference-date'),/2025-12-26/);
+    assert.equal(await page.locator('#crude-history polyline').count(),3);
+    await page.selectOption('#crude-view','change');
+    assert.equal(await page.locator('#crude-history polyline[data-series=total]').evaluate(e=>e.getAttribute('points').split(' ').length),259);
+    await page.click('#crude-52');assert.match(await page.locator('#crude-metrics [data-stock=total] .crude-delta').innerText(),/−152.097/);
+    await page.click('#crude-full');assert.match(await page.locator('#crude-metrics [data-stock=total] .crude-delta').innerText(),/−322.670/);
+    await page.selectOption('#crude-a','259');assert.match(await page.locator('#crude-metrics [data-stock=total] .crude-delta').innerText(),/0.000/);
+    await page.selectOption('#crude-b','0');assert.match(await page.locator('#crude-metrics [data-stock=total] .crude-delta').innerText(),/\+322.670/);
+    assert.deepEqual(await page.locator('#crude-reference-values output').allTextContents(),['—','—','—']);
+    await page.click('#language');assert.equal(await page.locator('#crude-b').inputValue(),'0');
+    assert.equal(await page.locator('#crude-view').inputValue(),'change');
+    assert.equal(await value('cot-net'),'+104,473');assert.equal(await value('added-cash'),'700.00');
+    await page.click('#language');await page.click('#crude-latest');
+    const crudeCsv=await page.request.get(new URL('assets/eia-crude-weekly.csv',base).href);
+    assert.equal(crudeCsv.status(),200);assert.equal((await crudeCsv.text()).trim().split('\n').length,261);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+
 
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`futures Chinese width ${width}`);
     if([390,1440].includes(width))await page.screenshot({path:'test-results/futures-zh-'+width+'.png',fullPage:true});

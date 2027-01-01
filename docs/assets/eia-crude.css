@@ -1,0 +1,35 @@
+.eia-crude-study{margin:36px 0;padding:clamp(14px,3vw,34px);background:linear-gradient(125deg,#101c34eb,#19273dd9);border-top:1px solid #c1d3e162;color:#e6edf5;line-height:1.65;min-width:0;scroll-margin-top:115px}
+.eia-crude-study>header{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;position:static}
+.eia-crude-study h2{font-family:var(--research-serif,Georgia,serif);font-size:clamp(1.5rem,3vw,2.5rem);font-weight:500;color:#e4d2b5;margin:.4em 0;text-wrap:balance}
+.eia-crude-eyebrow{color:#b5d3dd;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+.eia-crude-study p{max-width:82ch;color:#dce6f3}
+.eia-crude-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 12px}
+.eia-crude-controls label{min-width:0;font-size:.85rem}.eia-crude-controls label span{display:block;margin-bottom:4px}
+.eia-crude-controls select{width:100%;min-width:0;max-width:100%}
+.eia-crude-presets{display:flex;flex-wrap:wrap;gap:8px}.eia-crude-presets button{font-size:.82rem;padding:6px 12px}
+.eia-crude-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:22px 0 12px}
+.eia-crude-metrics div{border-top:1px solid #a8bdcf52;padding:9px 0;min-width:0}
+.eia-crude-metrics small,.eia-crude-metrics output{display:block;overflow-wrap:anywhere}
+.eia-crude-metrics output{font-size:clamp(1.15rem,2.4vw,1.8rem);font-variant-numeric:tabular-nums;color:#e8edf3}
+.eia-crude-history{margin:22px 0 12px;min-width:0}
+.eia-crude-history figcaption,.eia-crude-analysis h3{color:#e4d2b5;font-weight:600}
+.eia-crude-legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.82rem;color:#dce5f4}
+.eia-crude-legend i{display:inline-block;width:20px;border-top:3px solid;vertical-align:middle;margin-right:5px}
+#crude-history{display:block;width:100%;background:#07142963}
+.eia-crude-small{font-size:.84rem}
+.eia-crude-analysis{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0;min-width:0}
+.eia-crude-analysis>section{min-width:0;border-top:1px solid #a8bdcf52;padding-top:9px}
+.eia-crude-composition-row{margin:13px 0}
+.eia-crude-composition-row>div{display:flex;justify-content:space-between;gap:9px;font-size:.82rem;flex-wrap:wrap}
+.eia-crude-composition-row svg{width:100%;height:12px;display:block;margin:6px 0}
+#crude-reference-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#crude-reference-values small,#crude-reference-values output{display:block;overflow-wrap:anywhere}
+#crude-reference-values output{color:#f1e7d9;font-variant-numeric:tabular-nums}
+.eia-crude-ledger{overflow:auto;scrollbar-color:#b9c5dc #15213d}
+.eia-crude-ledger table{min-width:540px;width:100%;font-variant-numeric:tabular-nums;margin:0}
+.eia-crude-ledger th{background:#17264078;color:#e4d2b5}.eia-crude-ledger :is(th,td){padding:8px 10px;border-bottom:1px solid #a8bada42;text-align:right;white-space:nowrap}
+.eia-crude-ledger :is(th,td):first-child{text-align:left}
+.eia-crude-study details{border-top:1px solid #a8bada42;margin-top:20px;padding-top:12px}
+.eia-crude-download,.eia-crude-entry,.eia-crude-study details a{color:#dfcbad;text-decoration:underline;text-underline-offset:3px}
+.eia-crude-entry{margin-top:6px;font-size:.88rem}.eia-crude-download{display:inline-block;max-width:100%;overflow-wrap:anywhere;margin-top:12px}
+@media(max-width:760px){.eia-crude-study{margin:24px 0}.eia-crude-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.eia-crude-controls label:last-child{grid-column:1/-1}.eia-crude-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.eia-crude-analysis{grid-template-columns:1fr;gap:12px}#crude-history text{font-size:18px}}
