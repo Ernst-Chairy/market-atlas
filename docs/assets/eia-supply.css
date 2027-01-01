@@ -1,0 +1,11 @@
+#eia-supply-study .supply-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+#eia-supply-study .supply-ledger{overflow-x:auto}
+#eia-supply-study .supply-ledger table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#eia-supply-study .supply-ledger th,#eia-supply-study .supply-ledger td{padding:.65rem .35rem;border-bottom:1px solid #a8bdcf40;text-align:right;overflow-wrap:anywhere}
+#eia-supply-study .supply-ledger th:first-child{text-align:left}
+#eia-supply-study .supply-charts svg{display:block;width:100%;height:auto;background:#07142963}
+#eia-supply-study .supply-separate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem;margin:1.4rem 0}
+#eia-supply-study .supply-separate div{border-top:1px solid #a8bdcf52;padding:.75rem 0}
+#eia-supply-study .supply-separate output{display:block;color:#ecd5b2;font:clamp(1.3rem,3vw,2rem)/1.5 Georgia,serif}
+#eia-supply-study .supply-separate small{display:block}
+@media(max-width:520px){#eia-supply-study .supply-controls,#eia-supply-study .supply-separate{grid-template-columns:1fr}#eia-supply-study .supply-ledger table{font-size:.79rem}}

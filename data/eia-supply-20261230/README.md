@@ -1,0 +1,15 @@
+# EIA weekly U.S. crude supply and refinery operation
+
+Frozen EIA December 30, 2026 release, retrieved January 1, 2027 UTC; observation weeks ending January 7, 2022 through December 25, 2026. Source: U.S. Energy Information Administration, [Weekly Supply Estimates](https://www.eia.gov/dnav/pet/PET_SUM_SNDW_DCUS_NUS_W.htm).
+- [WCRFPUS2](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCRFPUS2): field production of crude oil, thousand barrels/day.
+- [WCRNTUS2](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCRNTUS2): net imports of crude oil including SPR scope, thousand barrels/day.
+- [WCRRIUS2](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCRRIUS2): refinery net crude oil input, thousand barrels/day.
+- [WPULEUS3](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WPULEUS3): utilization of refinery operable capacity, published percent with one decimal, stored as integer tenths of a percentage point.
+
+All 1,040 values (4 × 260 weeks) match the official HTML and XLS (linked from those pages, at https://www.eia.gov/dnav/pet/hist_xls/SERIESw.xls). Original eight downloads kept in the evidence archive; SHA256s pinned in scripts/build_eia_supply.py. The repository retains only the selected public statistical aggregate facts. [EIA copyright and reuse](https://www.eia.gov/about/copyrights_reuse.php): attributed government statistics, no vendor price series, no third-party artwork.
+
+Production includes lease condensate, is estimated using forecasts and estimates; EIA changed weekly national/lower-48 rounding from 100,000 b/d to 1,000 b/d beginning Nov 15, 2024. See [EIA data notes](https://www.eia.gov/dnav/pet/pet_sum_sndw_a_epc0_eex_mbblpd_w.htm). Net imports may be negative. Crude inputs differ from the all-feedstock gross inputs underlying published capacity utilization, so this study does not divide crude inputs by utilization to derive capacity. Four-week averages are our exact arithmetic means of four consecutive published values (not EIA's independently published rolling utilization statistic).
+
+The partial gap = production + net crude imports − net refinery crude input. It is deliberately not a reconciled balance, an official adjustment, or the implied change in commercial or total crude stocks; it excludes transfers to crude supply, other adjustments and differences in measured estimates/units. The separately published total crude stock change, imported unchanged from the prior EIA stocks study, is a point-in-time difference in thousand barrels, not a thousand-barrel/day flow. First weekly change lacks the preceding stock observation and stays blank. Do not automatically equate opposite signed gaps or infer prices, returns, supply shocks or causality. No live feed or investment recommendation.
+
+Reproduce: python scripts/build_eia_supply.py --check; optional official-file comparison: python scripts/build_eia_supply.py --check --official-dir <folder> (xlrd needed only for original XLS, normal CI uses stdlib).

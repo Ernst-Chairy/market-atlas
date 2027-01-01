@@ -277,8 +277,8 @@ try {
     await page.setViewportSize({width:height,height:width});
     assert.match(await asset(),width<height?/method-measure-landscape\.webp/:/method-measure-portrait\.webp/);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
-    assert.equal(await page.locator('.evidence-row').count(),14);
-    assert.equal(await page.locator('[data-evidence-link=download]').count(),16);
+    assert.equal(await page.locator('.evidence-row').count(),15);
+    assert.equal(await page.locator('[data-evidence-link=download]').count(),17);
     assert.equal(await page.locator('#synthetic-labs a').count(),6);
     assert.equal(await page.locator('#future-sources a').count(),1);
     await page.locator('a.evidence-entry').click();
@@ -864,6 +864,27 @@ try {
     await page.click('#language');await page.click('#crude-latest');
     const crudeCsv=await page.request.get(new URL('assets/eia-crude-weekly.csv',base).href);
     assert.equal(crudeCsv.status(),200);assert.equal((await crudeCsv.text()).trim().split('\n').length,261);
+    // Distinct physical supply and refining study; source exact, no false balance.
+    assert.equal(await page.locator('#supply-week option').count(),260);
+    assert.equal(await value('supply-production'),'14,156');assert.equal(await value('supply-netImports'),'2,157');
+    assert.equal(await value('supply-refinerInput'),'17,258');assert.equal(await value('supply-utilization'),'97.3%');
+    assert.equal(await value('supply-avg-production'),'14,191.75');assert.equal(await value('supply-avg-utilization'),'97.525%');
+    assert.equal(await value('supply-partial'),'−945');assert.equal(await value('supply-stock'),'+1,254');
+    assert.equal(await page.locator('#supply-volume-chart path[data-series]').count(),3);
+    assert.equal(await page.locator('#supply-util-chart path[data-series]').count(),1);
+    await page.selectOption('#supply-mode','avg4');await page.selectOption('#supply-week','0');
+    assert.equal(await value('supply-avg-production'),'—');assert.equal(await value('supply-avg-utilization'),'—');
+    assert.equal(await value('supply-stock'),'—');assert.equal(await page.locator('#supply-volume-chart circle[data-marker]').count(),0);
+    await page.locator('#language').click();
+    assert.equal(await page.locator('#supply-week').inputValue(),'0');assert.equal(await page.locator('#supply-mode').inputValue(),'avg4');
+    assert.equal(await value('supply-stock'),'—');
+    await page.locator('#language').click();await page.click('#supply-reset');
+    assert.equal(await value('supply-partial'),'−945');assert.equal(await value('supply-stock'),'+1,254');
+    assert.equal(await page.locator('#supply-volume-chart circle[data-marker]').count(),3);
+    assert.equal(await page.locator('#supply-util-chart circle[data-marker]').count(),1);
+    const supplyCsv=await page.request.get(new URL('assets/eia-supply-weekly.csv',base).href);
+    assert.equal(supplyCsv.status(),200);assert.equal((await supplyCsv.text()).trim().split('\n').length,261);
+
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 
 
