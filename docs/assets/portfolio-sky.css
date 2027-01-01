@@ -1,0 +1,55 @@
+/* Beneath a common sky — original portrait/landscape artwork for the
+   portfolio covariance room alone. No visual element represents market data. */
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room){
+ --bg:#101a36;--surface:#131e3c;--surface2:#202c4b;--text:#f0f1fb;--muted:#c6d3e9;--line:#b6cae54a;--accent:#c8d9ed;--focus:#e8cba8;
+ background:#101a36;position:relative;isolation:isolate;color:var(--text)
+}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room)::before{content:none!important}
+.portfolio-sky-world{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;isolation:isolate}
+.portfolio-sky-paint{position:absolute;inset:-3%;background:#101a36 url("/assets/portfolio-sky-landscape.webp?v=136ad54fe07b") 100% 50%/cover no-repeat;transform-origin:center;animation:portfolio-aurora 13s ease-in-out infinite alternate;will-change:transform}
+#portfolio-sky-lights{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.portfolio-sky-veil{position:absolute;inset:0;background:linear-gradient(90deg,#07132d75,transparent 76%),linear-gradient(0deg,#0a17374b,transparent 65%);pointer-events:none}
+@keyframes portfolio-aurora{from{transform:translate(-.75%,.6%) scale(1)}to{transform:translate(1.2%,-.85%) scale(1.032)}}
+.portfolio-sky-room[data-motion="paused"] .portfolio-sky-paint{animation-play-state:paused}
+.portfolio-sky-topline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .portfolio-sky-topline .breadcrumbs{margin:0}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .portfolio-sky-heading{min-height:clamp(285px,55vh,540px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;max-width:650px;padding:24px 0 30px;text-shadow:0 2px 12px #060e27}
+.portfolio-sky-kicker{color:#e1c9b3;font:400 clamp(1.25rem,3.1vw,2.3rem)/1.2 var(--research-serif,Georgia,serif);letter-spacing:.045em;margin-bottom:12px}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .title h1{font:400 clamp(2.4rem,5.45vw,4.4rem)/1.1 var(--research-serif,Georgia,serif);color:#f1f1f9;letter-spacing:-.024em;max-width:20ch;margin:8px 0 16px;text-wrap:balance}
+html:lang(zh):has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .title h1{font:500 clamp(2.1rem,4.25vw,3.65rem)/1.38 var(--research-serif,Georgia,serif);letter-spacing:.04em;max-width:18em;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .title p{color:#e2e9f6;max-width:64ch;line-height:1.78;font-size:.98rem;text-shadow:0 1px 5px #060c23,0 2px 10px #060c23}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .title .portfolio-sky-note{color:#cad5ec;font-size:.72rem;line-height:1.45;margin:0}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .badge{color:#d4ddef;background:transparent;border:0;border-left:1px solid #d9baa1;padding:2px 0 2px 10px;font-size:.7rem;letter-spacing:.06em;margin:0}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) #portfolio-sky-motion{background:#14203caf;border:1px solid #c9b8ae76;color:#eddfc9;min-height:37px;padding:.2rem .65rem;font-size:.72rem;white-space:nowrap}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .panel{background:linear-gradient(128deg,#111c3bdf,#111c38bd 72%,#192641a8);border:0;border-top:1px solid #b9cce65c;border-radius:0;box-shadow:none;padding:clamp(15px,2.2vw,29px);backdrop-filter:blur(3px)}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .panel h2{font-family:var(--research-serif,Georgia,serif);font-weight:500;color:#e4d1bd;font-size:clamp(1.15rem,2.5vw,1.65rem)}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) :is(.panel .muted,.risk-field span){color:#d6e0f1}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) :is(main input,main button){background:#15233fe8;border-color:#acc0e16c;color:#f1f0f9;border-radius:2px}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) :is(main input,main button):hover{border-color:#d8bda5}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .risk-metrics .metric{background:linear-gradient(120deg,#162342b8,#101d3778);border:0;border-top:1px solid #b9cbe695;border-radius:0;text-shadow:0 2px 8px #080e25}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .risk-metrics .metric small{color:#dce5f3}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .risk-metrics output{color:#f1f2fa}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) #risk-status{background:#15203ab0;color:#dce6f6;border:0;border-left:2px solid #a9bddd;border-radius:0}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) #risk-status[data-state="error"]{border-color:#efb0b3}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .risk-formula{color:#edf0f8;background:#111d38a0;border-color:#b2bfe04f}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .risk-terms>div{border:0;border-top:1px solid #bbcbe454;background:transparent;border-radius:0}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) #risk-chart{background:linear-gradient(130deg,#0b17303d,#111c3733)}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) #risk-chart text{fill:#d0daed}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) #risk-chart line[stroke="#304158"]{stroke:#8198b44d}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .article{background:linear-gradient(105deg,#101b38df,#15223db0);max-width:900px;border:0;border-top:1px solid #bdcce65c;border-radius:0;box-shadow:none;padding:18px clamp(14px,2.4vw,32px);margin-top:30px;line-height:1.8}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .article h2{color:#e4d1bd;font-family:var(--research-serif,Georgia,serif);font-weight:500}
+html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) footer{color:#dbe5ee;text-shadow:0 1px 5px #071327}
+@media(max-width:760px){
+ .portfolio-sky-veil{background:linear-gradient(180deg,#07132c74,#101b3625 64%,#101b353c)}
+ html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .portfolio-sky-heading{min-height:clamp(285px,55vh,490px);padding:20px 0 24px}
+ html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .title h1{font-size:clamp(2.15rem,8.5vw,3.4rem);max-width:22ch}
+ html:lang(zh):has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .title h1{font-size:clamp(1.84rem,7.1vw,2.8rem)}
+ .portfolio-sky-kicker{margin-bottom:8px}
+ html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .title p{font-size:.91rem}
+ html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .panel{backdrop-filter:none}
+}
+@media(orientation:portrait){.portfolio-sky-paint{background-image:url("/assets/portfolio-sky-portrait.webp?v=cd0390c5c603");background-position:56% 50%;inset:-1.5%}}
+@media(prefers-reduced-motion:reduce){
+ html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room) .portfolio-sky-paint{animation:portfolio-aurora 13s ease-in-out infinite alternate!important;animation-play-state:paused!important}
+ html:has(head link[rel="canonical"][href$="/portfolio/"]) body.portfolio-sky-room:not(.market-home):not(.curve-room)[data-motion="playing"] .portfolio-sky-paint{animation-play-state:running!important}
+}
