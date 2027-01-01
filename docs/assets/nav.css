@@ -2,11 +2,11 @@
    Scoped only to the site mast; lab labels, charts, data and controls stay unchanged. */
 @font-face{font-family:"Market Navigation Brush";src:url("fonts/market-brush-nav.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:"Market Navigation Tangerine";src:url("fonts/tangerine-latin-700.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
-.market-nav{--nav-ink:#e9edf5;--nav-accent:#e4c699;--nav-glass:#09182de7;position:sticky;top:0;z-index:20;background:transparent!important;border:0!important;backdrop-filter:none!important;transition:background .28s ease,backdrop-filter .28s ease}
-.market-nav:is(.nav-scrolled,.nav-expanded){background:var(--nav-glass)!important;backdrop-filter:blur(16px)!important}
-.market-nav nav a:not(.brand),.market-nav nav summary,.market-nav .return-link{font:700 30px/1.03 "Market Navigation Tangerine",Georgia,serif!important;letter-spacing:.012em!important;color:var(--nav-ink)!important;text-decoration:none!important;position:relative;transition:color .2s ease,transform .2s ease}
+.market-nav{--nav-ink:#e9edf5;--nav-accent:#e4c699;position:sticky;top:0;z-index:20;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;filter:none!important;transition:none}
+.market-nav:is(.nav-scrolled,.nav-expanded){background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;filter:none!important}
+.market-nav nav a:not(.brand),.market-nav nav summary,.market-nav .return-link{font:700 30px/1.03 "Market Navigation Tangerine",Georgia,serif!important;letter-spacing:.012em!important;color:var(--nav-ink)!important;text-decoration:none!important;text-shadow:0 1px 5px #031028d6;position:relative;transition:color .2s ease,transform .2s ease}
 html:lang(zh) .market-nav nav :is(a,summary)[data-zh]{font:400 25px/1.13 "Market Navigation Brush","Noto Serif CJK SC",serif!important;letter-spacing:.055em!important}
-.market-nav .brand,.market-nav .brand span{font:700 30px/1.1 "Market Navigation Tangerine",Georgia,serif!important;letter-spacing:.012em!important;color:#f1e8da!important;white-space:nowrap}
+.market-nav .brand,.market-nav .brand span{font:700 30px/1.1 "Market Navigation Tangerine",Georgia,serif!important;letter-spacing:.012em!important;color:#f1e8da!important;text-shadow:0 1px 5px #031028d6;white-space:nowrap}
 html:lang(zh) .market-nav .brand,html:lang(zh) .market-nav .brand span{font:400 25px/1.13 "Market Navigation Brush","Noto Serif CJK SC",serif!important;letter-spacing:.055em!important}
 .market-nav nav a:not(.brand):hover,.market-nav nav summary:hover,.market-nav .return-link:hover,.market-nav nav [aria-current=page]{color:var(--nav-accent)!important}
 .market-nav nav a:not(.brand)[aria-current=page]::after{content:"";position:absolute;bottom:3px;left:50%;width:16px;height:2px;background:var(--nav-accent);border:0;border-radius:2px;transform:translateX(-50%)}
