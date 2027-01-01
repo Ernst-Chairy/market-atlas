@@ -60,3 +60,19 @@ Two fictional long-only assets, integer percentage weights, hypothetical annual 
 ## Option expiration experiment / 期权到期实验
 
 All amounts are fictional USD cents. Underlying price is nonnegative; strike and separate purchased call and put premiums are positive; contract multiplier is an integer from 1 to 1000. No pre-expiration valuation, market data, early exercise, settlement, fees or taxes. Per-unit intrinsic values are max(S−K,0) and max(K−S,0); deduct the initial premium before multiplying by contract units. A put premium above strike implies no nonnegative expiration-price break-even. Sources: [SEC Investor.gov options introduction](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63), [OIC long call](https://www.optionseducation.org/strategies/all-strategies/long-call), [OIC long put](https://www.optionseducation.org/strategies/all-strategies/long-put).
+
+### TIC geographic sample (same fixed 30 December 2026 SLT vintage)
+
+Five individual reporting-location rows from SLT Table 1: United Kingdom
+(13005), Japan (42609), China, Mainland (41408), Luxembourg (11703) and
+Cayman Islands (36137). Source and SHA-256 are identical to the world
+aggregate above; no new vintage or source download was used. Each location
+has 46 month-end holdings observations (2023-01–2026-10), and 45 complete
+transaction/valuation months (2023-02–2026-10). January 2023 transactions
+and valuation remain n.a. USD millions. The published total is retained:
+Luxembourg's holdings total is USD 1m below the sum of the four classes in
+August 2023 and December 2025. This does not justify altering the source.
+Location labels are reporting residence/custody, not ultimate beneficial
+ownership. The sample is neither exhaustive nor ranked; do not sum its
+rows into a world total, or combine totals with their constituent classes.
+Rebuild independently with `python scripts/build_tic_geography.py /path/to/slt_table1.txt`.

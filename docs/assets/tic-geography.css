@@ -1,0 +1,8 @@
+/* A focused geographic research ledger; no change to the artwork or other labs. */
+.tide-room #tic-geography .futures-table th:first-child{white-space:normal;min-width:9rem}
+.tide-room #tic-geography button[data-location]{width:100%;text-align:left;background:transparent;border:0;color:#d8eafa;min-height:42px;padding:.45rem .65rem}
+.tide-room #tic-geography button[data-location][aria-pressed="true"]{border-left:2px solid #d6b788;color:#f0d4ab;background:#afc9e510}
+.tide-room #tic-geo-detail{margin-top:1.6rem}
+.tide-room #tic-geo-detail summary{cursor:pointer;color:#e5d2b3;padding:.65rem 0;line-height:1.5;font-weight:600}
+.tide-room #tic-geo-status[data-state="error"]{color:#f3b6bc}
+.tide-room #tic-geography .geo-evidence{max-width:80ch;line-height:1.65}

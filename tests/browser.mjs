@@ -467,15 +467,30 @@ try {
     assert.equal(await page.locator('#tic-start option[value="2023-01"]').count(),0);
     await page.locator('#tic-class-rows button[data-asset="treas"]').click();assert.equal(await value('tic-net'),'+1,807.721');
     assert.equal(await page.locator('#tic-class-rows button[data-asset="treas"]').getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('#tic-geo-rows tr').count(),5);
+    assert.equal(await page.locator('#tic-geo-rows tr[data-location="41408"] [data-metric="change"]').innerText(),'-320.132');
+    await page.locator('#tic-geo-rows button[data-location="41408"]').click();
+    assert.equal(await page.locator('#tic-geo-months tr').count(),45);
+    assert.equal(await page.locator('#tic-geo-rows button[data-location="41408"]').getAttribute('aria-pressed'),'true');
+
     await page.click('#language');assert.equal(await page.locator('html').getAttribute('lang'),'zh-Hans');
     assert.equal(await page.locator('#tic-asset').inputValue(),'treas');assert.equal(await value('tic-net'),'+1,807.721');
+    assert.equal(await page.locator('#tic-geo-rows button[data-location="41408"]').innerText(),'中国内地');
+    assert.equal(await page.locator('#tic-geo-months tr').count(),45);
+
     await page.selectOption('#tic-start','2026-10');await page.selectOption('#tic-end','2026-09');
     assert.equal(await value('tic-change'),'—');assert.equal(await page.locator('#tic-rows tr').count(),0);assert.equal(await page.locator('#tic-class-rows tr').count(),0);
+    assert.equal(await page.locator('#tic-geo-rows tr').count(),0);
+    assert.equal(await page.locator('#tic-geo-months tr').count(),0);
+
     await page.click('#tic-sept');assert.equal(await value('tic-change'),'-153.965');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`TIC Chinese width ${width}`);
     if([390,1440].includes(width))await page.screenshot({path:'test-results/tic-zh-'+width+'.png',fullPage:true});
     const ticCsv=await page.request.get(new URL('assets/tic-monthly.csv',base).href);
     assert.equal(ticCsv.status(),200);assert.equal((await ticCsv.text()).trim().split('\n').length,47);
+    const geoCsv=await page.request.get(new URL('assets/tic-geography.csv',base).href);
+    assert.equal(geoCsv.status(),200);assert.equal((await geoCsv.text()).trim().split('\n').length,231);
+
     await page.goto(new URL('zh/',base).href);
     await page.locator('a.card[href="portfolio/"]').click();await page.waitForURL(/\/portfolio\/$/);
     assert.equal(await value('risk-sigma'),'10.58%');
