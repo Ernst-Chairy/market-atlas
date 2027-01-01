@@ -20,7 +20,7 @@ class SiteTests(unittest.TestCase):
     def test_all_local_links_and_bilingual_strings(self):
         root=Path('docs')
         pages=list(root.rglob('index.html'))
-        self.assertEqual(len(pages),18)
+        self.assertEqual(len(pages),20)
         for page in pages:
             source=page.read_text(encoding='utf-8')
             self.assertIn('<html lang="'+('zh-Hans' if page.relative_to(root).parts[0]=='zh' else 'en')+'">',source)
