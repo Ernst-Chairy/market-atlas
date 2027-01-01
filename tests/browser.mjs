@@ -117,6 +117,31 @@ try {
     await page.close();
   }
 
+  // The equity orchard's light is independent of return calculations.
+  for(const {width,height,lang} of [{width:1440,height:900,lang:'en'},{width:390,height:844,lang:'zh'}]){
+    const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.goto(new URL((lang==='zh'?'zh/':'')+'equities/',base).href);
+    const toggle=page.locator('#equity-orchard-motion'),paint=page.locator('.equity-orchard-paint'),canvas=page.locator('#equity-orchard-lights');
+    const matrix=()=>paint.evaluate(e=>getComputedStyle(e).transform),frame=()=>canvas.evaluate(e=>e.toDataURL());
+    assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+    await toggle.click();await page.waitForTimeout(320);
+    const moving=await matrix(),movingFrame=await frame();await page.waitForTimeout(550);
+    assert.notEqual(await matrix(),moving);assert.notEqual(await frame(),movingFrame);
+    await toggle.click();await page.waitForFunction(()=>document.body.dataset.motion==='paused');
+    await page.evaluate(async()=>{await Promise.all(document.getAnimations().filter(a=>a.animationName==='orchard-breeze').map(a=>a.ready));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+    const frozen=await matrix(),frozenFrame=await frame();await page.waitForTimeout(320);
+    assert.equal(await matrix(),frozen);assert.equal(await frame(),frozenFrame);
+    await page.evaluate(()=>scrollTo(0,document.querySelector('#equity-chart').offsetTop));
+    assert.equal((await page.locator('.equity-orchard-world').boundingBox()).y,0);
+    await page.locator('#scenario').selectOption('same-day');
+    assert.equal(await page.locator('#cash-return').innerText(),'-0.25%');
+    await page.locator('#language').click();
+    assert.equal(await page.locator('#cash-return').innerText(),'-0.25%');
+    assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+    assert.deepEqual(errors,[]);await page.close();
+  }
+
   // The flow observatory's river light is independent of ledger inputs.
   for(const {width,height,lang} of [{width:1440,height:900,lang:'en'},{width:390,height:844,lang:'zh'}]){
     const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
@@ -339,6 +364,13 @@ try {
           assert.match(painted,width<900?/option-futures-portrait\.webp/:/option-futures-landscape\.webp/);
           assert.equal(await page.locator('#option-futures-motion').getAttribute('aria-pressed'),'true');
           assert.equal(await page.locator('#opt-call-net').innerText(),'−$600.00');
+        }else if(room==='equities'){
+          assert.equal(await page.locator('body.equity-orchard-room').count(),1);
+          assert.equal(await page.locator('.equity-orchard-world').evaluate(e=>getComputedStyle(e).position),'fixed');
+          const painted=await page.locator('.equity-orchard-paint').evaluate(e=>getComputedStyle(e).backgroundImage);
+          assert.match(painted,width<900?/equity-orchard-portrait\.webp/:/equity-orchard-landscape\.webp/);
+          assert.equal(await page.locator('#equity-orchard-motion').getAttribute('aria-pressed'),'true');
+          assert.equal(await page.locator('#reinvest-return').innerText(),'+7.14%');
         }else if(room==='flows'){
           assert.equal(await page.locator('body.flow-river-room').count(),1);
           assert.equal(await page.locator('.flow-river-world').evaluate(e=>getComputedStyle(e).position),'fixed');
@@ -355,7 +387,7 @@ try {
           assert.equal(await page.locator('#risk-sigma').innerText(),'10.58%');
         }else{
           assert.equal(await page.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--market-lab-paper').trim()),'#e4edf7',room);
-          assert.equal(await page.locator('.tide-world,.bond-time-world,.option-futures-world,.portfolio-sky-world,.flow-river-world').count(),0);
+          assert.equal(await page.locator('.tide-world,.bond-time-world,.option-futures-world,.portfolio-sky-world,.flow-river-world,.equity-orchard-world').count(),0);
         }
         assert.equal(await page.evaluate(()=>getComputedStyle(document.body,'::before').position),'fixed');
         assert.ok(await page.locator('h1').isVisible());
