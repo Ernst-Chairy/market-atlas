@@ -9,9 +9,9 @@ Market Atlas is an independent research and teaching project within Light-Year. 
 
 ### Published research / 已接入真实研究
 
-The [bilingual evidence index](https://finance.light-year.space/methodology/#evidence-index) ( [中文](https://finance.light-year.space/zh/methodology/#evidence-index) ) lists observation dates, source vintage, frequency, units, limitations, study links and thirteen CSV downloads. See [data notes](DATA.md) and source-specific directories for reproducibility.
+The [bilingual evidence index](https://finance.light-year.space/methodology/#evidence-index) ( [中文](https://finance.light-year.space/zh/methodology/#evidence-index) ) lists observation dates, source vintage, frequency, units, limitations, study links and fourteen CSV downloads. See [data notes](DATA.md) and source-specific directories for reproducibility.
 
-- **Treasury and co-movement / 利率与共同波动** — nominal CMT and observed inversions (1,248 days, 60 month-ends), same-date TIPS real/nominal breakeven proxy, 7,757 valid Treasury bill quote pairs, and 1,242 paired dollar-index/yield changes (Fed H.10 and Treasury).
+- **Treasury and co-movement / 利率与共同波动** — nominal CMT and observed inversions (1,248 days, 60 month-ends), same-date TIPS real/nominal breakeven proxy, 7,757 valid Treasury bill quote pairs, 178 completed 2Y/5Y/10Y-original nominal Treasury note auctions and 1,242 paired dollar-index/yield changes (Fed H.10 and Treasury).
 - **Capital accounts / 资本账户** — TIC worldwide aggregate (46 holdings months, 45 comparable transaction months) and five reporting places; Fed ETF sector stocks and transactions (59 quarters); U.S. nonfinancial equity issuance/retirement (120 quarters and 393 monthly IPO/SEO observations); H.4.1 Wednesday reserve accounting bridge (261 weeks).
 - **Commodity research / 商品研究** — CFTC disaggregated futures-only positioning (3 markets × 262 report dates); EIA U.S. crude stocks (260 Fridays, commercial and SPR).
 

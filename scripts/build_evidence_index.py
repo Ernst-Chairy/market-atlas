@@ -32,6 +32,11 @@ period=('2022-01-03 至 2026-12-31 · 7 个期限类别 / 8,736 个位置 · 7,7
 measure=('银行贴现率与票息等价收益率，CSV 为基点；两种分母与年化口径不同。新增短期限不回填；报价差不是投资收益或实际成交价。','Bank discount and coupon-equivalent yields, CSV in bp; denominators and annual conventions differ. Newly introduced tenors are not backfilled; quote gaps are not returns or executed prices.'),
 sources=[('财政部票据报价','Treasury bill quotations','https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&type=daily_treasury_bill_rates')],
 files=[('treasury-bill-quotes.csv','报价 CSV','Quote CSV',8736,'date','2022-01-03','2026-12-31')]),
+dict(key='treasury-auctions',group='rates',title=('名义国债一级拍卖与配售','Nominal Treasury note auctions and allotments'),target='../bonds/#treasury-auction-study',
+period=('2022-01-12 至 2026-12-28 · 178 场已公布拍卖 · 2027-01-01 UTC新版Fiscal Data提取','2022-01-12 to 2026-12-28 · 178 published auctions · Jan 1, 2027 UTC Fiscal Data v2 extract'),
+measure=('财政部原始2/5/10年名义固定利率票据，实际剩余期限与重开单列；原始美元面额、最高收益率百分比和公布投标倍数。竞标份额排除非竞标/SOMA，间接投标不等于外国持仓，不是二级收益率或收益预测。','Treasury original 2/5/10-year nominal fixed-rate notes, with offered remaining term and reopening retained; original USD par, high yield percent and published bid-to-cover. Competitive shares exclude noncompetitive/SOMA; indirect is not foreign ownership, secondary yields or a return forecast.'),
+sources=[('财政部Fiscal Data新版拍卖','Treasury Fiscal Data updated auctions','https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/auctions'),('官方竞标类别','Official bidder categories','https://www.treasurydirect.gov/help-center/faqs/auction-faqs/')],
+files=[('treasury-note-auctions.csv','拍卖 CSV','Auctions CSV',178,'auction_date','2022-01-12','2026-12-28')]),
 dict(key='dollar-yields',group='rates',title=('美元与利率共同波动','Dollar and yield co-movement'),target='../portfolio/#dollar-risk-study',
 period=('2022-01-03 至 2026-12-24 · 1,243 个共同水平 / 1,242 对变动 · H.10 12月28日版本','2022-01-03 to 2026-12-24 · 1,243 common levels / 1,242 paired changes · H.10 Dec 28 vintage'),
 measure=('美联储名义广义美元指数变化百分比与2年/10年CMT变动基点；缺失日期不插值，间隔可跨多日。滚动Pearson相关不是双资产投资回报或预测。','Fed broad nominal dollar index percentage changes and 2Y/10Y CMT changes in bp; no missing-date interpolation and gaps may span days. Rolling Pearson association is not two-asset investment returns or forecasts.'),
@@ -78,7 +83,7 @@ def pair(tag,words,attrs=''):
 def link(url,words,download=False,kind=''):
     return pair('a',words,f' href="{html.escape(url,quote=True)}"'+(' download' if download else '')+(f' data-evidence-link="{kind}"' if kind else ''))
 def check_sources():
-    assert len(RECORDS)==11
+    assert len(RECORDS)==12
     seen=set()
     for r in RECORDS:
         route,_,anchor=r['target'].partition('#');page=route.removeprefix('../')+'index.html'
@@ -89,7 +94,7 @@ def check_sources():
             assert filename not in seen;seen.add(filename)
             with (DOCS/'assets'/filename).open() as f:rows=list(csv.DictReader(f))
             assert len(rows)==count and min(x[field] for x in rows)==first and max(x[field] for x in rows)==last,filename
-    assert len(seen)==13
+    assert len(seen)==14
     assert seen=={x.name for x in (DOCS/'assets').glob('*.csv')},'Catalogue must cover every public data CSV'
 def block():
     check_sources()
@@ -102,7 +107,7 @@ def block():
             actions += [link(s[2],(s[0],s[1]),kind='source') for s in r['sources']]
             body.append('<li class="evidence-row" data-evidence-key="'+r['key']+'"><div class="evidence-row-title">'+pair('h4',r['title'])+pair('p',r['period'],' class="evidence-period"')+'</div><div class="evidence-row-content">'+pair('p',r['measure'])+'<div class="evidence-actions">'+' '.join(actions)+'</div></div></li>')
         rows.append(f'<section class="evidence-group" id="evidence-{gid}">'+pair('h3',(zh,en))+pair('p',(zd,ed),' class="evidence-group-intro"')+'<ol class="evidence-rows">'+'\n'.join(body)+'</ol></section>')
-    output=BEGIN+'\n<section class="evidence-index" id="evidence-index" aria-labelledby="evidence-title">'+pair('span',('固定历史版本 · 非实时','Frozen historical vintages · not live'),' class="evidence-kicker"')+pair('h2',('三、已接入的真实研究证据','3. Published research evidence'),' id="evidence-title"')+pair('p',('十一项研究，十三份结构化数据下载。资料来自公开官方统计，图表与推导由本项目制作；观察期与发布/提取日不是同一概念。每次更新须重新核对口径和历史修订。','Eleven studies, thirteen structured data downloads. The records come from published official statistics, while this project builds the charts and derivations; observation dates differ from publication/retrieval dates. Recheck definitions and historical revisions at each update.'),' class="evidence-intro"')
+    output=BEGIN+'\n<section class="evidence-index" id="evidence-index" aria-labelledby="evidence-title">'+pair('span',('固定历史版本 · 非实时','Frozen historical vintages · not live'),' class="evidence-kicker"')+pair('h2',('三、已接入的真实研究证据','3. Published research evidence'),' id="evidence-title"')+pair('p',('十二项研究，十四份结构化数据下载。资料来自公开官方统计，图表与推导由本项目制作；观察期与发布/提取日不是同一概念。每次更新须重新核对口径和历史修订。','Twelve studies, fourteen structured data downloads. The records come from published official statistics, while this project builds the charts and derivations; observation dates differ from publication/retrieval dates. Recheck definitions and historical revisions at each update.'),' class="evidence-intro"')
     output+='<div class="evidence-directory" role="navigation" aria-label="Evidence chapters" data-aria-zh="证据章节目录" data-aria-en="Evidence chapters">'+' '.join(link('#evidence-'+gid,(zh,en)) for gid,zh,en,_,_ in GROUPS)+' '+link('#synthetic-labs',('合成实验','Synthetic labs'))+' '+link('#future-sources',('后续来源','Future sources'))+'</div>'
     output+='\n'+'\n'.join(rows)+ '</section>\n'+END
     return output

@@ -1,0 +1,2 @@
+# Preserve exact official response bytes.
+*.json -text -diff
