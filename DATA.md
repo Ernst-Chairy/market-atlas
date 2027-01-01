@@ -76,3 +76,20 @@ Location labels are reporting residence/custody, not ultimate beneficial
 ownership. The sample is neither exhaustive nor ranked; do not sum its
 rows into a world total, or combine totals with their constituent classes.
 Rebuild independently with `python scripts/build_tic_geography.py /path/to/slt_table1.txt`.
+
+### Observed inversion runs (same pinned Treasury daily snapshot)
+
+The separately selectable 10Y−2Y, 10Y−3M and 10Y−5Y spread analysis uses
+the existing 1,248 daily rows only, with no renewed retrieval. Spreads are
+integer basis points (long minus short). A run is a maximal contiguous
+sequence of strictly negative **published observations within the chosen
+date window**; zeros break runs. Earlier/later unpublished days are not
+filled. First/last negative dates and next nonnegative published value are
+actual observations, not estimates of the time of a transition. A run
+touching the selected first/last observation is flagged respectively as
+left/right censored. Minimum ties use the first observed date; longest
+ties are all identified. Negative days divided by all selected published
+observations includes zero and positive observations in the denominator.
+The Python reference implementation is in `market_atlas/curve_episodes.py`;
+test parity against the browser implementation from `treasury-daily.csv`.
+No recession prediction, forecast, causal identification or trading advice.
