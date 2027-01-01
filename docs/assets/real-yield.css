@@ -1,0 +1,24 @@
+/* Nominal–real comparison uses the existing research artwork. */
+.curve-room #real-yield-study .real-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+.curve-room #real-yield-study .real-controls select{width:100%;min-width:0}
+.curve-room #real-yield-study .real-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:1rem 0}
+.curve-room #real-yield-study .real-kpis>div{min-width:0;border-top:1px solid #adc7df5c;padding:.6rem 0}
+.curve-room #real-yield-study .real-kpis small{display:block;color:#d2dfed}
+.curve-room #real-yield-study .real-kpis output{font-size:clamp(1.3rem,3.5vw,2rem);font-variant-numeric:tabular-nums;display:block;overflow-wrap:anywhere}
+.curve-room #real-yield-study #real-nominal{color:#bdddf7}
+.curve-room #real-yield-study #real-real{color:#c5a8e5}
+.curve-room #real-yield-study #real-proxy{color:#e8c9a0}
+.curve-room #real-yield-study #real-chart{display:block;width:100%;height:auto;background:#0b17265c}
+.curve-room #real-yield-study .real-legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.86rem}
+.curve-room #real-yield-study .real-legend span::before{content:'';display:inline-block;width:1rem;height:2px;margin:0 .4em .25em 0;background:var(--trace)}
+.curve-room #real-yield-study .real-table-wrap{overflow-x:auto;max-width:100%}
+.curve-room #real-yield-study .real-table{width:100%;min-width:480px}
+.curve-room #real-yield-study tr[data-selected=true]{background:#b2cbf020}
+.curve-room #real-yield-study .real-note{max-width:87ch;line-height:1.7}
+.curve-room #real-yield-study #real-reset{margin:.75rem 0}
+@media(max-width:600px){
+ .curve-room #real-yield-study .real-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .curve-room #real-yield-study .real-controls label:first-child{grid-column:1/-1}
+ .curve-room #real-yield-study .real-kpis{gap:8px}
+ .curve-room #real-yield-study .real-kpis small{font-size:.77rem}
+}

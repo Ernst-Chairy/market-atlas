@@ -491,6 +491,26 @@ try {
     await page.selectOption('#inversion-end','2026-12-31');
     assert.equal(await value('inversion-count'),'0');
     await page.click('#inversion-full');assert.equal(await value('inversion-longest'),'537');
+    // Same-day par nominal vs real Treasury curves; separate from the inversion study.
+    assert.equal(await page.locator('#real-date-a option').count(),1248);
+    assert.equal(await value('real-nominal'),'5.21%');assert.equal(await value('real-real'),'3.01%');
+    assert.match(await value('real-proxy'),/^2.20/);
+    assert.equal(await page.locator('#real-chart path[data-series]').count(),3);
+    await page.selectOption('#real-date-a','2022-01-03');
+    assert.equal(await value('real-real'),'-0.97%');
+    assert.match(await value('real-proxy'),/^2.60/);
+    await page.selectOption('#real-tenor','5');
+    assert.equal(await value('real-real'),'-1.58%');
+    assert.match(await value('real-proxy'),/^2.95/);
+    assert.equal(await page.locator('#real-rows tr').count(),5);
+    assert.equal(await page.locator('#real-rows tr[data-selected=true]').count(),1);
+    await page.locator('#language').click();
+    assert.equal(await page.locator('#real-date-a').inputValue(),'2022-01-03');
+    assert.equal(await page.locator('#real-tenor').inputValue(),'5');
+    assert.equal(await value('real-real'),'-1.58%');
+    await page.locator('#language').click();
+    await page.click('#real-reset');assert.equal(await value('real-real'),'3.01%');
+
 
     assert.equal(await page.locator('#curve-a').inputValue(),'2022-01-31');
     await page.click('#curve-reset');assert.equal(await value('spread-change'),'+129 bp');
