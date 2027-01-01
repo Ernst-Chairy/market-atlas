@@ -865,6 +865,25 @@ try {
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`Portfolio English width ${width}`);
     assert.equal(await page.locator(".risk-formula").evaluate(el=>el.scrollWidth<=el.clientWidth+1&&[...el.children].every(x=>x.getBoundingClientRect().right<=el.getBoundingClientRect().right)),true,`Entire equation visible: English ${width}`);
     if([390,1440].includes(width))await page.screenshot({path:'test-results/portfolio-en-'+width+'.png',fullPage:true});
+    assert.equal(await value('dollar-r'),'0.064');
+    assert.equal(await value('dollar-full-r'),'0.279');
+    assert.equal(await page.locator('#dollar-end option').count(),1242);
+    assert.equal(await page.locator('#dollar-scatter circle').count(),60);
+    assert.equal(await page.locator('#dollar-pairs tr').count(),60);
+    await page.selectOption('#dollar-tenor','10');assert.equal(await value('dollar-r'),'0.132');
+    await page.selectOption('#dollar-window','120');assert.equal(await value('dollar-r'),'0.210');
+    assert.equal(await page.locator('#dollar-scatter circle').count(),120);
+    await page.selectOption('#dollar-end','0');assert.equal(await value('dollar-r'),'—');
+    assert.equal(await page.locator('#dollar-pairs tr').count(),1);
+    await page.click('#language');assert.equal(await page.locator('#dollar-end').inputValue(),'0');
+    assert.equal(await page.locator('#dollar-tenor').inputValue(),'10');
+    assert.equal(await value('risk-sigma'),'10.58%');
+    await page.click('#language');await page.selectOption('#dollar-end','1241');
+    await page.selectOption('#dollar-window','20');assert.equal(await value('dollar-r'),'-0.066');
+    const dollarCsv=await page.request.get(new URL('assets/dollar-rates-paired.csv',base).href);
+    assert.equal(dollarCsv.status(),200);assert.equal((await dollarCsv.text()).trim().split('\n').length,1243);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+
     await page.goto(new URL('options/',base).href);
     assert.equal(await value('opt-call-net'),'−$600.00');assert.equal(await value('opt-put-net'),'−$400.00');
     assert.equal(await value('opt-call-be'),'$106.00');assert.equal(await value('opt-put-be'),'$96.00');
