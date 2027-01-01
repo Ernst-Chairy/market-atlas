@@ -117,6 +117,31 @@ try {
     await page.close();
   }
 
+  // Option art is independent of the synthetic calculation and can be frozen.
+  for(const {width,height,lang} of [{width:1440,height:900,lang:'en'},{width:390,height:844,lang:'zh'}]){
+    const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.goto(new URL((lang==='zh'?'zh/':'')+'options/',base).href);
+    const toggle=page.locator('#option-futures-motion'),paint=page.locator('.option-futures-paint'),canvas=page.locator('#option-futures-lights');
+    const matrix=()=>paint.evaluate(e=>getComputedStyle(e).transform),frame=()=>canvas.evaluate(e=>e.toDataURL());
+    assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+    await toggle.click();await page.waitForTimeout(320);
+    const moving=await matrix(),movingFrame=await frame();await page.waitForTimeout(550);
+    assert.notEqual(await matrix(),moving);assert.notEqual(await frame(),movingFrame);
+    await toggle.click();await page.waitForFunction(()=>document.body.dataset.motion==='paused');
+    await page.evaluate(async()=>{await Promise.all(document.getAnimations().filter(a=>a.animationName==='option-horizon').map(a=>a.ready));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+    const frozen=await matrix(),frozenFrame=await frame();await page.waitForTimeout(320);
+    assert.equal(await matrix(),frozen);assert.equal(await frame(),frozenFrame);
+    await page.evaluate(()=>scrollTo(0,document.querySelector('#opt-chart').offsetTop));
+    assert.equal((await page.locator('.option-futures-world').boundingBox()).y,0);
+    await page.locator('[data-option-scenario="inMoney"]').click();
+    assert.equal(await page.locator('#opt-call-net').innerText(),'−$200.00');
+    await page.locator('#language').click();
+    assert.equal(await page.locator('#opt-call-net').innerText(),'−$200.00');
+    assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+    assert.deepEqual(errors,[]);await page.close();
+  }
+
   // TIC has its own independent original landscape/portrait painting and
   // moving decorative tide layer. Neither motion nor language affects data.
   for(const view of [{width:1440,height:900,lang:'en'},{width:390,height:844,lang:'zh'},{width:820,height:1180,lang:'en'}]){
@@ -253,9 +278,16 @@ try {
           assert.match(painted,width<900?/tic-tides-portrait\.webp/:/tic-tides-landscape\.webp/);
           assert.equal(await page.locator('#tide-motion').getAttribute('aria-pressed'),'true');
           assert.equal(await page.locator('#tic-start option').count(),45);
+        }else if(room==='options'){
+          assert.equal(await page.locator('body.option-futures-room').count(),1);
+          assert.equal(await page.locator('.option-futures-world').evaluate(e=>getComputedStyle(e).position),'fixed');
+          const painted=await page.locator('.option-futures-paint').evaluate(e=>getComputedStyle(e).backgroundImage);
+          assert.match(painted,width<900?/option-futures-portrait\.webp/:/option-futures-landscape\.webp/);
+          assert.equal(await page.locator('#option-futures-motion').getAttribute('aria-pressed'),'true');
+          assert.equal(await page.locator('#opt-call-net').innerText(),'−$600.00');
         }else{
           assert.equal(await page.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--market-lab-paper').trim()),'#e4edf7',room);
-          assert.equal(await page.locator('.tide-world,.bond-time-world').count(),0);
+          assert.equal(await page.locator('.tide-world,.bond-time-world,.option-futures-world').count(),0);
         }
         assert.equal(await page.evaluate(()=>getComputedStyle(document.body,'::before').position),'fixed');
         assert.ok(await page.locator('h1').isVisible());
