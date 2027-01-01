@@ -48,6 +48,14 @@ def edition(s,route,zh=False):
     s=s.replace('</head>',f'<link rel="canonical" href="{cn if zh else en}"><link rel="alternate" hreflang="en" href="{en}"><link rel="alternate" hreflang="zh-Hans" href="{cn}"></head>')
     s=re.sub(r'(<button id="language"[^>]*>)[^<]*',r'\g<1>'+('English' if zh else '中文'),s)
     s=re.sub(r'href="(https://(?:www\.)?light-year\.space/)(?:zh/)?"',lambda m:'href="'+m[1]+('zh/' if zh else '')+'"',s)
+    # Every existing footer has a single shared copyright line. Keep the
+    # existing localized research/disclaimer text and any source credits intact.
+    # The static fallback is deterministic; the shared module updates the year.
+    copyright_text = '© <time data-copyright-year datetime="2027">2027</time> Isaac Cheney'
+    s=re.sub(r'<span>© Market Atlas · Light-Year</span>', '', s)
+    s=re.sub(r'<(?:span|p) class="site-copyright">[^<]*<time[^>]*>[^<]*</time>[^<]*</(?:span|p)>', '', s)
+    tag='span' if not route else 'p'
+    s=re.sub(r'(<footer\b[^>]*>)', lambda m:m[1]+f'<{tag} class="site-copyright">{copyright_text}</{tag}>',s,count=1)
     # Scoped navigation presentation, versioned from bytes for cached deployments.
     for filename,tag,closing in (("nav.css","<link rel=\"stylesheet\" href=\"/assets/nav.css?v={version}\">","</head>"),("nav.mjs","<script type=\"module\" src=\"/assets/nav.mjs?v={version}\"></script>","</body>")):
         version=hashlib.sha256((root/"assets"/filename).read_bytes()).hexdigest()[:12]
