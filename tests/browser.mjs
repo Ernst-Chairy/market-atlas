@@ -227,6 +227,37 @@ try {
     assert.deepEqual(errors,[]);await page.close();
   }
 
+  // Methodology art is independent of the original evidence and source links.
+  for(const {width,height,lang} of [{width:1440,height:900,lang:'en'},{width:390,height:844,lang:'zh'}]){
+    const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.goto(new URL((lang==='zh'?'zh/':'')+'methodology/',base).href);
+    const toggle=page.locator('#method-measure-motion'),paint=page.locator('.method-measure-paint'),canvas=page.locator('#method-measure-lights');
+    const matrix=()=>paint.evaluate(e=>getComputedStyle(e).transform),frame=()=>canvas.evaluate(e=>e.toDataURL());
+    assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+    const asset=()=>paint.evaluate(e=>getComputedStyle(e).backgroundImage);
+    assert.match(await asset(),width<height?/method-measure-portrait\.webp/:/method-measure-landscape\.webp/);
+    assert.equal(await page.locator('.article dt').count(),7);assert.equal(await page.locator('.article dd').count(),7);
+    assert.equal(await page.locator('.formula').innerText(),'105 = 100 − 3 + 8 + 0');
+    await toggle.click();await page.waitForTimeout(320);
+    const moving=await matrix(),movingFrame=await frame();await page.waitForTimeout(550);
+    assert.notEqual(await matrix(),moving);assert.notEqual(await frame(),movingFrame);
+    await toggle.click();await page.waitForFunction(()=>document.body.dataset.motion==='paused');
+    await page.evaluate(async()=>{await Promise.all(document.getAnimations().filter(a=>a.animationName==='measure-breath').map(a=>a.ready));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+    const frozen=await matrix(),frozenFrame=await frame();await page.waitForTimeout(320);
+    assert.equal(await matrix(),frozen);assert.equal(await frame(),frozenFrame);
+    await page.evaluate(()=>scrollTo(0,document.querySelector('.article dl').offsetTop));
+    assert.equal((await page.locator('.method-measure-world').boundingBox()).y,0);
+    await page.locator('#language').click();
+    assert.equal(await page.locator('.article dt').count(),7);
+    assert.equal(await page.locator('.formula').innerText(),'105 = 100 − 3 + 8 + 0');
+    assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+    await page.setViewportSize({width:height,height:width});
+    assert.match(await asset(),width<height?/method-measure-landscape\.webp/:/method-measure-portrait\.webp/);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+    assert.deepEqual(errors,[]);await page.close();
+  }
+
   // Option art is independent of the synthetic calculation and can be frozen.
   for(const {width,height,lang} of [{width:1440,height:900,lang:'en'},{width:390,height:844,lang:'zh'}]){
     const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
@@ -402,6 +433,14 @@ try {
           assert.match(painted,width<900?/futures-covenant-portrait\.webp/:/futures-covenant-landscape\.webp/);
           assert.equal(await page.locator('#futures-covenant-motion').getAttribute('aria-pressed'),'true');
           assert.equal(await page.locator('#added-cash').innerText(),'700.00');
+        }else if(room==='methodology'){
+          assert.equal(await page.locator('body.method-measure-room').count(),1);
+          assert.equal(await page.locator('.method-measure-world').evaluate(e=>getComputedStyle(e).position),'fixed');
+          const painted=await page.locator('.method-measure-paint').evaluate(e=>getComputedStyle(e).backgroundImage);
+          assert.match(painted,width<900?/method-measure-portrait\.webp/:/method-measure-landscape\.webp/);
+          assert.equal(await page.locator('#method-measure-motion').getAttribute('aria-pressed'),'true');
+          assert.equal(await page.locator('.article dt').count(),7);
+          assert.equal(await page.locator('.formula').innerText(),'105 = 100 − 3 + 8 + 0');
         }else if(room==='equities'){
           assert.equal(await page.locator('body.equity-orchard-room').count(),1);
           assert.equal(await page.locator('.equity-orchard-world').evaluate(e=>getComputedStyle(e).position),'fixed');
@@ -425,7 +464,7 @@ try {
           assert.equal(await page.locator('#risk-sigma').innerText(),'10.58%');
         }else{
           assert.equal(await page.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--market-lab-paper').trim()),'#e4edf7',room);
-          assert.equal(await page.locator('.tide-world,.bond-time-world,.option-futures-world,.portfolio-sky-world,.flow-river-world,.equity-orchard-world,.futures-covenant-world').count(),0);
+          assert.equal(await page.locator('.tide-world,.bond-time-world,.option-futures-world,.portfolio-sky-world,.flow-river-world,.equity-orchard-world,.futures-covenant-world,.method-measure-world').count(),0);
         }
         assert.equal(await page.evaluate(()=>getComputedStyle(document.body,'::before').position),'fixed');
         assert.ok(await page.locator('h1').isVisible());
