@@ -277,8 +277,8 @@ try {
     await page.setViewportSize({width:height,height:width});
     assert.match(await asset(),width<height?/method-measure-landscape\.webp/:/method-measure-portrait\.webp/);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
-    assert.equal(await page.locator('.evidence-row').count(),13);
-    assert.equal(await page.locator('[data-evidence-link=download]').count(),15);
+    assert.equal(await page.locator('.evidence-row').count(),14);
+    assert.equal(await page.locator('[data-evidence-link=download]').count(),16);
     assert.equal(await page.locator('#synthetic-labs a').count(),6);
     assert.equal(await page.locator('#future-sources a').count(),1);
     await page.locator('a.evidence-entry').click();
@@ -731,6 +731,29 @@ try {
     assert.equal(await value('real-real'),'-1.58%');
     await page.locator('#language').click();
     await page.click('#real-reset');assert.equal(await value('real-real'),'3.01%');
+    // Retrospective CPI/CMT comparison: exact gaps, no synthetic month, native locale retention.
+    assert.equal(await page.locator('#cpi-month option').count(),60);
+    assert.equal(await value('cpi-h'),'3.68%');assert.equal(await value('cpi-c'),'2.89%');
+    assert.match(await value('cpi-p'),/^2.15/);
+    assert.equal(await page.locator('#cpi-chart path[data-series]').count(),3);
+    assert.equal((await page.locator('#cpi-chart path[data-series=headline]').getAttribute('d')).match(/M/g).length,3);
+    await page.selectOption('#cpi-tenor','5');assert.match(await value('cpi-p'),/^2.17/);
+    await page.selectOption('#cpi-month','2025-10');
+    assert.equal(await value('cpi-h'),'—');assert.equal(await value('cpi-h-index'),'—');
+    assert.equal(await page.locator('#cpi-chart circle[data-marker]').count(),1);
+    await page.selectOption('#cpi-month','2026-10');assert.equal(await value('cpi-h'),'—');
+    assert.equal(await value('cpi-h-index'),'337.511');assert.equal(await value('cpi-h-prior'),'—');
+    await page.selectOption('#cpi-month','2026-12');assert.equal(await value('cpi-c'),'—');
+    assert.equal(await value('cpi-treasury-date'),'2026-12-31');assert.match(await value('cpi-p'),/^2.22/);
+    await page.locator('#language').click();
+    assert.equal(await page.locator('#cpi-month').inputValue(),'2026-12');
+    assert.equal(await page.locator('#cpi-tenor').inputValue(),'5');
+    assert.match(await value('cpi-status'),/尚未公布/);
+    await page.locator('#language').click();await page.click('#cpi-reset');
+    assert.equal(await value('cpi-h'),'3.68%');assert.match(await value('cpi-p'),/^2.15/);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+    const cpiCsv=await page.request.get(new URL('assets/bls-cpi-comparison.csv',base).href);
+    assert.equal(cpiCsv.status(),200);assert.equal((await cpiCsv.text()).trim().split('\n').length,61);
     // Distinct official Treasury bill quotations, not CMTs or TIPS.
     assert.equal(await page.locator('#bill-date-a option').count(),1248);
     assert.equal(await value('bill-discount'),'4.32%');assert.equal(await value('bill-coupon'),'4.43%');
