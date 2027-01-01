@@ -1,6 +1,6 @@
 # Data notes · 数据说明
 
-Market Atlas now contains six independently labelled original synthetic calculation labs and thirteen official historical research entries. The [method evidence index](https://finance.light-year.space/methodology/#evidence-index) ([中文](https://finance.light-year.space/zh/methodology/#evidence-index)) links the corresponding studies, dates, coverage, source limits and fifteen static CSV downloads. Published stock levels, transactions, yields, price-index changes, contract counts and survey estimates are different phenomena. None is a live quote or forecast.
+Market Atlas now contains six independently labelled original synthetic calculation labs and fourteen official historical research entries. The [method evidence index](https://finance.light-year.space/methodology/#evidence-index) ([中文](https://finance.light-year.space/zh/methodology/#evidence-index)) links the corresponding studies, dates, coverage, source limits and sixteen static CSV downloads. Published stock levels, transactions, yields, price-index changes, contract counts and survey estimates are different phenomena. None is a live quote or forecast.
 
 市场图谱既有原创合成计算实验，也有分开呈现的固定版本官方历史研究；真实数据必须保留观察期、发布/提取日期、币种/单位、统计口径、缺值、许可与修订记录。合成数据不得冒充实际观测，实际观测不等于真实交易或投资回报。
 
@@ -10,6 +10,7 @@ Market Atlas now contains six independently labelled original synthetic calculat
 | --- | --- | --- | --- |
 | Nominal Treasury CMT + inversions | 2022-01-03–2026-12-31; 1,248 dates, 60 month-ends, 10 tenors | [Daily](docs/assets/treasury-daily.csv), [Monthly](docs/assets/treasury-monthly.csv) | [Treasury snapshot notes below](#historical-treasury-curve-snapshot--历史收益率曲线) |
 | Same-date nominal/real yields | Same 1,248 dates × 5 tenors; 6,240 pairs | [Joined](docs/assets/treasury-real-comparison.csv) | `python scripts/build_treasury_real.py --check` |
+| CPI-U and monthly inflation compensation | Jan 2022–Dec 2026; 60 Treasury months, 57 computable CPI YoY, 3 gaps | [Comparison](docs/assets/bls-cpi-comparison.csv) | [BLS dossier](data/bls-cpi-20270101/README.md); `python scripts/build_cpi.py --check` |
 | Treasury bill quotations | Same 1,248 dates × 7 tenors; 7,757 paired, 979 missing | [Bills](docs/assets/treasury-bill-quotes.csv) | `python scripts/build_treasury_bills.py --check` |
 | Treasury primary auctions | Jan 12 2022–Dec 28 2026; 178 actual auctions of 2Y/5Y/10Y original terms | [Auctions](docs/assets/treasury-note-auctions.csv) | [Source dossier](data/treasury-auctions-20270101/README.md); `python scripts/build_treasury_auctions.py --check` |
 | TIC aggregate | Jan 2023–Oct 2026; 46 positions, 45 comparable transactions | [Aggregate](docs/assets/tic-monthly.csv) | [TIC notes below](#cross-border-capital--跨境资本流) |

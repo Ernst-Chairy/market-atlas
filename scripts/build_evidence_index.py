@@ -27,6 +27,11 @@ period=('2022-01-03 至 2026-12-31 · 1,248 日 / 5 期限 · 6,240 个完整同
 measure=('财政部名义与TIPS实际平价收益率，原值以基点计；名义减实际只是简单盈亏平衡通胀代理，包含溢价等影响，并非实际通胀预测。','Treasury nominal and TIPS real par yields, original values in bp; nominal less real is a simple breakeven proxy affected by premia, not a realized inflation forecast.'),
 sources=[('财政部实际收益率','Treasury real yields','https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&type=daily_treasury_real_yield_curve')],
 files=[('treasury-real-comparison.csv','配对 CSV','Joined CSV',1248,'date','2022-01-03','2026-12-31')]),
+dict(key='bls-cpi',group='rates',title=('实际通胀与市场补偿','Realized inflation and market compensation'),target='../curves/#cpi-study',
+period=('2022-01 至 2026-12 · 60国债月 / 57可算CPI同比 · BLS 2027-01-01提取','2022-01 to 2026-12 · 60 Treasury months / 57 computable CPI YoY months · BLS Jan 1, 2027 extract'),
+measure=('BLS美国城市平均CPI-U非季调、全项目/核心，同月去年指数计算同比百分比；国债取每月最后真实公布日5/10年名义减实际，基点。三个同比缺值不补，CPI发布晚于观察月，期限与含义不一致，不是预测或回测。','BLS U.S. city average NSA CPI-U headline and core, exact same-calendar-month prior-year comparison in percent; last actual Treasury publication per month, 5/10Y nominal minus real in bp. Three YoY gaps preserved, CPI released after observation month, different horizons and measures; not a forecast or backtest.'),
+sources=[('BLS原始系列与发布','BLS series and release','https://www.bls.gov/news.release/archives/cpi_12102026.htm'),('10月同比说明','October YoY notice','https://www.bls.gov/cpi/notices/2026/12m-changes-202610.htm')],
+files=[('bls-cpi-comparison.csv','月度对照CSV','Monthly comparison CSV',60,'month','2022-01','2026-12')]),
 dict(key='treasury-bills',group='rates',title=('国库券的两种报价','Two Treasury bill quote conventions'),target='../curves/#bill-study',
 period=('2022-01-03 至 2026-12-31 · 7 个期限类别 / 8,736 个位置 · 7,757 个完整配对，979 缺报','2022-01-03 to 2026-12-31 · 7 tenor categories / 8,736 slots · 7,757 pairs, 979 unavailable'),
 measure=('银行贴现率与票息等价收益率，CSV 为基点；两种分母与年化口径不同。新增短期限不回填；报价差不是投资收益或实际成交价。','Bank discount and coupon-equivalent yields, CSV in bp; denominators and annual conventions differ. Newly introduced tenors are not backfilled; quote gaps are not returns or executed prices.'),
@@ -88,7 +93,7 @@ def pair(tag,words,attrs=''):
 def link(url,words,download=False,kind=''):
     return pair('a',words,f' href="{html.escape(url,quote=True)}"'+(' download' if download else '')+(f' data-evidence-link="{kind}"' if kind else ''))
 def check_sources():
-    assert len(RECORDS)==13
+    assert len(RECORDS)==14
     seen=set()
     for r in RECORDS:
         route,_,anchor=r['target'].partition('#');page=route.removeprefix('../')+'index.html'
@@ -99,7 +104,7 @@ def check_sources():
             assert filename not in seen;seen.add(filename)
             with (DOCS/'assets'/filename).open() as f:rows=list(csv.DictReader(f))
             assert len(rows)==count and min(x[field] for x in rows)==first and max(x[field] for x in rows)==last,filename
-    assert len(seen)==15
+    assert len(seen)==16
     assert seen=={x.name for x in (DOCS/'assets').glob('*.csv')},'Catalogue must cover every public data CSV'
 def block():
     check_sources()
@@ -112,7 +117,7 @@ def block():
             actions += [link(s[2],(s[0],s[1]),kind='source') for s in r['sources']]
             body.append('<li class="evidence-row" data-evidence-key="'+r['key']+'"><div class="evidence-row-title">'+pair('h4',r['title'])+pair('p',r['period'],' class="evidence-period"')+'</div><div class="evidence-row-content">'+pair('p',r['measure'])+'<div class="evidence-actions">'+' '.join(actions)+'</div></div></li>')
         rows.append(f'<section class="evidence-group" id="evidence-{gid}">'+pair('h3',(zh,en))+pair('p',(zd,ed),' class="evidence-group-intro"')+'<ol class="evidence-rows">'+'\n'.join(body)+'</ol></section>')
-    output=BEGIN+'\n<section class="evidence-index" id="evidence-index" aria-labelledby="evidence-title">'+pair('span',('固定历史版本 · 非实时','Frozen historical vintages · not live'),' class="evidence-kicker"')+pair('h2',('三、已接入的真实研究证据','3. Published research evidence'),' id="evidence-title"')+pair('p',('十三项研究，十五份结构化数据下载。资料来自公开官方统计，图表与推导由本项目制作；观察期与发布/提取日不是同一概念。每次更新须重新核对口径和历史修订。','Thirteen studies, fifteen structured data downloads. The records come from published official statistics, while this project builds the charts and derivations; observation dates differ from publication/retrieval dates. Recheck definitions and historical revisions at each update.'),' class="evidence-intro"')
+    output=BEGIN+'\n<section class="evidence-index" id="evidence-index" aria-labelledby="evidence-title">'+pair('span',('固定历史版本 · 非实时','Frozen historical vintages · not live'),' class="evidence-kicker"')+pair('h2',('三、已接入的真实研究证据','3. Published research evidence'),' id="evidence-title"')+pair('p',('十四项研究，十六份结构化数据下载。资料来自公开官方统计，图表与推导由本项目制作；观察期与发布/提取日不是同一概念。每次更新须重新核对口径和历史修订。','Fourteen studies, sixteen structured data downloads. The records come from published official statistics, while this project builds the charts and derivations; observation dates differ from publication/retrieval dates. Recheck definitions and historical revisions at each update.'),' class="evidence-intro"')
     output+='<div class="evidence-directory" role="navigation" aria-label="Evidence chapters" data-aria-zh="证据章节目录" data-aria-en="Evidence chapters">'+' '.join(link('#evidence-'+gid,(zh,en)) for gid,zh,en,_,_ in GROUPS)+' '+link('#synthetic-labs',('合成实验','Synthetic labs'))+' '+link('#future-sources',('后续来源','Future sources'))+'</div>'
     output+='\n'+'\n'.join(rows)+ '</section>\n'+END
     return output
