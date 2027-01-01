@@ -12,7 +12,7 @@ Market Atlas is an independent research and teaching project within Light-Year. 
 - **Historical Yield Curves / 历史收益率曲线** — official U.S. Treasury 2022–2026 daily and month-end observations, comparison, spread history and reproducible data extract.
 - **Futures Margin Lab / 期货保证金实验室** — synthetic daily mark-to-market, initial/maintenance margin, funding calls and path-dependent cash demand with exact Python/JS reconciliation.
 - **Equity Return Lab / 股票总回报实验室** — split-adjusted price returns, retained cash dividends and fractional reinvestment, with exact rational arithmetic and editable daily ledger.
-- **Cross-border Capital Observatory / 跨境资本流观测室** — 34 monthly reconciliations of official Treasury TIC SLT foreign holdings of U.S. long-term securities, 2024–October 2026; distinguish net transactions, valuation and residual across four security types and the official total.
+- **Cross-border Capital Observatory / 跨境资本流观测室** — 45 monthly reconciliations of official Treasury TIC SLT foreign holdings of U.S. long-term securities, February 2023–October 2026; distinguish net transactions, valuation and residual across four security types and the official total.
 - **Option Expiration Lab / 期权到期实验室** — separate hypothetical purchased calls and puts, exact premium-adjusted payoff and break-even, interactive curves and ledger.
 - **Portfolio Risk Lab / 组合风险实验室** — editable synthetic two-asset covariance model, weight–volatility curve and independent joint-loss stress.
 - **Method / 研究方法** — distinguish holdings, transactions, valuation, sample scope and release timing.

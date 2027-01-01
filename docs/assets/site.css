@@ -258,3 +258,13 @@ html:has(head link[rel="canonical"]:is([href$="/bonds/"],[href$="/cross-border/"
  .curve-room[data-motion="playing"]::after{animation:yield-breath 8s ease-in-out infinite alternate}
  .curve-room[data-motion="playing"] .curve-atmosphere-traces,.curve-room[data-motion="playing"] .curve-lightpoints{display:inline}
 }
+
+/* The official TIC class comparison is a data ledger, not a bank of cards. */
+html:has(head link[rel="canonical"][href$="/cross-border/"]) #tic-class-rows button[data-asset]{
+ background:transparent;border:0;padding:.2rem .35rem;min-height:36px;
+ text-align:left;text-decoration:underline;text-underline-offset:.22em;color:#c3dfed;border-radius:0
+}
+html:has(head link[rel="canonical"][href$="/cross-border/"]) #tic-class-rows button[aria-pressed="true"]{
+ color:#eacfa7;text-decoration:none;border-left:2px solid #e0bc87
+}
+#tic-class-rows tr[data-asset="total"]{border-top:1px solid #97b1ca;font-weight:650}
