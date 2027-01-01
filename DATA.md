@@ -1,6 +1,6 @@
 # Data notes · 数据说明
 
-Market Atlas now contains six independently labelled original synthetic calculation labs and twelve official historical research entries. The [method evidence index](https://finance.light-year.space/methodology/#evidence-index) ([中文](https://finance.light-year.space/zh/methodology/#evidence-index)) links the corresponding studies, dates, coverage, source limits and fourteen static CSV downloads. Published stock levels, transactions, yields, price-index changes, contract counts and survey estimates are different phenomena. None is a live quote or forecast.
+Market Atlas now contains six independently labelled original synthetic calculation labs and thirteen official historical research entries. The [method evidence index](https://finance.light-year.space/methodology/#evidence-index) ([中文](https://finance.light-year.space/zh/methodology/#evidence-index)) links the corresponding studies, dates, coverage, source limits and fifteen static CSV downloads. Published stock levels, transactions, yields, price-index changes, contract counts and survey estimates are different phenomena. None is a live quote or forecast.
 
 市场图谱既有原创合成计算实验，也有分开呈现的固定版本官方历史研究；真实数据必须保留观察期、发布/提取日期、币种/单位、统计口径、缺值、许可与修订记录。合成数据不得冒充实际观测，实际观测不等于真实交易或投资回报。
 
@@ -14,6 +14,7 @@ Market Atlas now contains six independently labelled original synthetic calculat
 | Treasury primary auctions | Jan 12 2022–Dec 28 2026; 178 actual auctions of 2Y/5Y/10Y original terms | [Auctions](docs/assets/treasury-note-auctions.csv) | [Source dossier](data/treasury-auctions-20270101/README.md); `python scripts/build_treasury_auctions.py --check` |
 | TIC aggregate | Jan 2023–Oct 2026; 46 positions, 45 comparable transactions | [Aggregate](docs/assets/tic-monthly.csv) | [TIC notes below](#cross-border-capital--跨境资本流) |
 | TIC five reporting places | 230 location-month observations; 45 comparable transaction months/location | [Location](docs/assets/tic-geography.csv) | Same raw SLT source; `build_tic_geography.py` |
+| Japan MOF securities transactions | Jan 2 2022–Dec 19 2026; 259 complete weeks, 22 reported amounts/week | [Weekly flows](docs/assets/japan-mof-weekly.csv) | [Source dossier](data/japan-mof-20261224/README.md); `python scripts/build_japan_mof.py --check` |
 | CFTC disaggregated futures | Jan 4 2022–Dec 28 2026; 3,930 market-date-category rows | [Positions](docs/assets/cftc-cot-positions.csv) | `python scripts/build_cftc_cot.py --check` |
 | Fed ETF sector | 2012Q1–2026Q3; 59 quarters, 885 quarter-category rows | [ETF](docs/assets/fed-etf-quarterly.csv) | `python scripts/build_fed_etf.py --check` |
 | Fed equity issuance/retirement | 1996Q4–2026Q3 120 quarters; Jan 1994–Sep 2026 393 months | [Quarterly](docs/assets/fed-issuance-quarterly.csv), [Monthly](docs/assets/fed-issuance-monthly.csv) | [Source dossier](data/fed-equity-20261218/README.md); `python scripts/build_fed_issuance.py --check` |
@@ -30,9 +31,8 @@ Source-specific notes below or in the linked dossiers distinguish the measures, 
 ## Further primary sources — not directly ingested
 
 - [ICI combined flows](https://www.ici.org/research/stats/combined_flows): weekly estimated mutual fund net new cash flow and ETF net issuance; monthly actual figures are a different release product. Check terms and revisions before ingesting.
-- [Japan MOF securities transactions FAQ](https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/faq_its_english.html): designated major investor reporting differs from BOP coverage; verify sign convention and January 2014 break before comparison.
 
-These remain prospective, not data currently ingested directly: the Fed Z.1 ETF study uses Board-published aggregate statistics, not private ICI files. Each real source requires observed release dates, data version, coverage, currency, unit, measure definitions, licensing/redistribution review and a documented update policy. Do not combine holdings and flows from incompatible populations or periods.
+ICI remains prospective, not data currently ingested directly: the Fed Z.1 ETF study uses Board-published aggregate statistics, not private ICI files. Each real source requires observed release dates, data version, coverage, currency, unit, measure definitions, licensing/redistribution review and a documented update policy. Do not combine holdings and flows from incompatible populations or periods.
 
 ## Fixed income model / 固定收益模型
 

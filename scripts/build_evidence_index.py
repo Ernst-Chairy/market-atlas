@@ -52,6 +52,11 @@ period=('2023-01 至 2026-10 · 5 地 × 46 月末 / 230 行 · 每地45个完�
 measure=('同一TIC原表，英国、日本、中国内地、卢森堡、开曼群岛；美元百万。报告或托管所在地不等于最终所有者，不是世界排名或可加总全球总量。','Same TIC table: United Kingdom, Japan, mainland China, Luxembourg, Cayman Islands; USD millions. Reporting/custody location is not beneficial ownership; neither exhaustive ranking nor a world total.'),
 sources=[('TIC官方原表','TIC official table','https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table1.txt')],
 files=[('tic-geography.csv','报告地 CSV','Location CSV',230,'date','2023-01','2026-10')]),
+dict(key='japan-mof',group='capital',title=('日本跨境证券交易','Japan international securities transactions'),target='../cross-border/#japan-mof-study',
+period=('2022-01-02 至 2026-12-19 · 259 个完整周 · 2026-12-24 财务省版本','2022-01-02 to 2026-12-19 · 259 complete weeks · MOF Dec 24, 2026 vintage'),
+measure=('指定主要投资者的居民对外与非居民对内证券交易，原单位亿日元，正为净取得；两个方向及三类别独立公布、保留舍入差。不涵盖全部国际收支，不与TIC的USD存量与估值相加。','Designated major investor reports of resident outward and nonresident inward securities transactions, in units of 100m JPY; positive means net acquisition. Directions and classes use separately published values and preserve rounding. Not full BOP; not added to TIC USD stocks or valuation.'),
+sources=[('日本财务省ITS统计','Japan MOF ITS statistics','https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/'),('原始周度CSV','Original weekly CSV','https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/week.csv')],
+files=[('japan-mof-weekly.csv','完整周度 CSV','Weekly CSV',259,'week_end','2022-01-08','2026-12-19')]),
 dict(key='fed-etf',group='capital',title=('美国ETF部门资产与交易','U.S. ETF sector assets and transactions'),target='../flows/#etf-study',
 period=('2012Q1 至 2026Q3 · 59 季 / 885 个季度分类行 · 2026-12-10 Z.1版本','2012Q1 to 2026Q3 · 59 quarters / 885 quarter-category rows · Dec 10, 2026 Z.1 vintage'),
 measure=('美联储部门期末余额、非季调季度交易及季调年率交易，原始美元百万（年率字段为百万/年）。工具与投资目标分类不同；不可把年率直接减余额、称为投资者申赎或ETF回报。','Fed sector end-quarter stocks, unadjusted quarterly transactions and seasonally adjusted annual-rate transactions, original USD millions (annual-rate millions/year). Instrument and objective classifications differ; never subtract SAAR from stocks or call these investor subscriptions or ETF returns.'),
@@ -83,7 +88,7 @@ def pair(tag,words,attrs=''):
 def link(url,words,download=False,kind=''):
     return pair('a',words,f' href="{html.escape(url,quote=True)}"'+(' download' if download else '')+(f' data-evidence-link="{kind}"' if kind else ''))
 def check_sources():
-    assert len(RECORDS)==12
+    assert len(RECORDS)==13
     seen=set()
     for r in RECORDS:
         route,_,anchor=r['target'].partition('#');page=route.removeprefix('../')+'index.html'
@@ -94,7 +99,7 @@ def check_sources():
             assert filename not in seen;seen.add(filename)
             with (DOCS/'assets'/filename).open() as f:rows=list(csv.DictReader(f))
             assert len(rows)==count and min(x[field] for x in rows)==first and max(x[field] for x in rows)==last,filename
-    assert len(seen)==14
+    assert len(seen)==15
     assert seen=={x.name for x in (DOCS/'assets').glob('*.csv')},'Catalogue must cover every public data CSV'
 def block():
     check_sources()
@@ -107,7 +112,7 @@ def block():
             actions += [link(s[2],(s[0],s[1]),kind='source') for s in r['sources']]
             body.append('<li class="evidence-row" data-evidence-key="'+r['key']+'"><div class="evidence-row-title">'+pair('h4',r['title'])+pair('p',r['period'],' class="evidence-period"')+'</div><div class="evidence-row-content">'+pair('p',r['measure'])+'<div class="evidence-actions">'+' '.join(actions)+'</div></div></li>')
         rows.append(f'<section class="evidence-group" id="evidence-{gid}">'+pair('h3',(zh,en))+pair('p',(zd,ed),' class="evidence-group-intro"')+'<ol class="evidence-rows">'+'\n'.join(body)+'</ol></section>')
-    output=BEGIN+'\n<section class="evidence-index" id="evidence-index" aria-labelledby="evidence-title">'+pair('span',('固定历史版本 · 非实时','Frozen historical vintages · not live'),' class="evidence-kicker"')+pair('h2',('三、已接入的真实研究证据','3. Published research evidence'),' id="evidence-title"')+pair('p',('十二项研究，十四份结构化数据下载。资料来自公开官方统计，图表与推导由本项目制作；观察期与发布/提取日不是同一概念。每次更新须重新核对口径和历史修订。','Twelve studies, fourteen structured data downloads. The records come from published official statistics, while this project builds the charts and derivations; observation dates differ from publication/retrieval dates. Recheck definitions and historical revisions at each update.'),' class="evidence-intro"')
+    output=BEGIN+'\n<section class="evidence-index" id="evidence-index" aria-labelledby="evidence-title">'+pair('span',('固定历史版本 · 非实时','Frozen historical vintages · not live'),' class="evidence-kicker"')+pair('h2',('三、已接入的真实研究证据','3. Published research evidence'),' id="evidence-title"')+pair('p',('十三项研究，十五份结构化数据下载。资料来自公开官方统计，图表与推导由本项目制作；观察期与发布/提取日不是同一概念。每次更新须重新核对口径和历史修订。','Thirteen studies, fifteen structured data downloads. The records come from published official statistics, while this project builds the charts and derivations; observation dates differ from publication/retrieval dates. Recheck definitions and historical revisions at each update.'),' class="evidence-intro"')
     output+='<div class="evidence-directory" role="navigation" aria-label="Evidence chapters" data-aria-zh="证据章节目录" data-aria-en="Evidence chapters">'+' '.join(link('#evidence-'+gid,(zh,en)) for gid,zh,en,_,_ in GROUPS)+' '+link('#synthetic-labs',('合成实验','Synthetic labs'))+' '+link('#future-sources',('后续来源','Future sources'))+'</div>'
     output+='\n'+'\n'.join(rows)+ '</section>\n'+END
     return output

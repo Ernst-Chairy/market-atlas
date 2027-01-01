@@ -9,10 +9,10 @@ Market Atlas is an independent research and teaching project within Light-Year. 
 
 ### Published research / 已接入真实研究
 
-The [bilingual evidence index](https://finance.light-year.space/methodology/#evidence-index) ( [中文](https://finance.light-year.space/zh/methodology/#evidence-index) ) lists observation dates, source vintage, frequency, units, limitations, study links and fourteen CSV downloads. See [data notes](DATA.md) and source-specific directories for reproducibility.
+The [bilingual evidence index](https://finance.light-year.space/methodology/#evidence-index) ( [中文](https://finance.light-year.space/zh/methodology/#evidence-index) ) lists observation dates, source vintage, frequency, units, limitations, study links and fifteen CSV downloads. See [data notes](DATA.md) and source-specific directories for reproducibility.
 
 - **Treasury and co-movement / 利率与共同波动** — nominal CMT and observed inversions (1,248 days, 60 month-ends), same-date TIPS real/nominal breakeven proxy, 7,757 valid Treasury bill quote pairs, 178 completed 2Y/5Y/10Y-original nominal Treasury note auctions and 1,242 paired dollar-index/yield changes (Fed H.10 and Treasury).
-- **Capital accounts / 资本账户** — TIC worldwide aggregate (46 holdings months, 45 comparable transaction months) and five reporting places; Fed ETF sector stocks and transactions (59 quarters); U.S. nonfinancial equity issuance/retirement (120 quarters and 393 monthly IPO/SEO observations); H.4.1 Wednesday reserve accounting bridge (261 weeks).
+- **Capital accounts / 资本账户** — TIC worldwide aggregate (46 holdings months, 45 comparable transaction months) and five reporting places; Japan MOF designated-investor securities transactions (259 weeks, two independent directions); Fed ETF sector stocks and transactions (59 quarters); U.S. nonfinancial equity issuance/retirement (120 quarters and 393 monthly IPO/SEO observations); H.4.1 Wednesday reserve accounting bridge (261 weeks).
 - **Commodity research / 商品研究** — CFTC disaggregated futures-only positioning (3 markets × 262 report dates); EIA U.S. crude stocks (260 Fridays, commercial and SPR).
 
 All figures come from fixed official historical extracts, not a live feed. Treasury quote conventions, TIC reporting locations, CFTC contract counts, Fed stocks and transaction frequencies, EIA survey estimates and derived comparisons are not interchangeable.
@@ -26,7 +26,7 @@ All figures come from fixed official historical extracts, not a live feed. Treas
 - **Option expiration / 期权到期** — hypothetical purchased calls/puts, premium-adjusted payoff and break-even.
 - **Portfolio risk / 组合风险** — synthetic two-asset covariance, weight–volatility curve and independent joint-loss stress.
 
-- **Method / 研究方法** — seven questions, a reconciliation example, published evidence catalogue, and explicitly un-ingested ICI/Japan MOF sources.
+- **Method / 研究方法** — seven questions, a reconciliation example, published evidence catalogue, and explicitly un-ingested ICI source.
 - Python reference models, exact arithmetic where applicable, CSV schemas, pinned historical builds and repeatable tests.
 - Planned: benchmark-relative equity research, fixed-income settlement conventions and further term structures, futures roll mechanics, pre-expiration option valuation, cross-asset portfolio risk, research backtests with costs and out-of-sample validation.
 
