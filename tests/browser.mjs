@@ -524,6 +524,30 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.match(await value('status'),/investor money left/);
     assert.equal(await page.locator('h1').innerText(),'Assets rose. Did money flow in?');
+    // Fixed Board ETF sector stock, NSA quarter and SAAR annual-rate data are independent.
+    assert.equal(await page.locator('#etf-date-a option').count(),19);
+    assert.equal(await value('etf-stock'),'16,149.621');
+    assert.equal(await value('etf-nsa'),'+499.961');assert.equal(await value('etf-saar'),'+1,966.405');
+    assert.equal(await page.locator('#etf-stock-chart path[data-series]').count(),1);
+    assert.equal(await page.locator('#etf-nsa-chart rect[data-quarter]').count(),19);
+    assert.equal(await page.locator('#etf-rows tr').count(),8);
+    assert.equal(await page.locator('#etf-composition .etf-segment').count(),6);
+    await page.selectOption('#etf-series','equities');assert.equal(await value('etf-stock'),'13,133.973');
+    assert.equal(await value('etf-nsa'),'+311.405');assert.equal(await value('etf-saar'),'+1,212.181');
+    await page.selectOption('#etf-group','objectives');assert.match(await value('etf-reconciliation'),/86,757/);
+    await page.selectOption('#etf-series','commodity');await page.selectOption('#etf-date-a','2026:Q2');
+    assert.equal(await value('etf-nsa'),'−6.745');assert.equal(await value('etf-saar'),'−26.980');
+    await page.selectOption('#etf-date-b','2026:Q2');assert.match(await value('etf-nsa-delta'),/0.000$/);
+    await page.locator('#language').click();assert.equal(await page.locator('#etf-series').inputValue(),'commodity');
+    assert.equal(await page.locator('#etf-date-a').inputValue(),'2026:Q2');assert.equal(await value('etf-nsa'),'−6.745');
+    await page.locator('#language').click();
+    await page.selectOption('#etf-window','full');assert.equal(await page.locator('#etf-date-a option').count(),59);
+    assert.equal(await page.locator('#etf-nsa-chart rect[data-quarter]').count(),59);
+    await page.click('#etf-reset');assert.equal(await value('etf-stock'),'16,149.621');
+    assert.equal(await value('gap'),'0');
+    const etfCsv=await page.request.get(new URL('assets/fed-etf-quarterly.csv',base).href);
+    assert.equal(etfCsv.status(),200);assert.equal((await etfCsv.text()).trim().split('\n').length,886);
+
     for(const route of ['flows/','methodology/','bonds/','curves/','futures/','equities/','cross-border/','portfolio/','options/','']){
       await page.goto(new URL(route,base).href);
       assert.equal(await page.locator('html').getAttribute('lang'),'en');
