@@ -82,6 +82,11 @@ period=('2022-01-04 至 2026-12-28 · 3 市场 × 262 报告日 · 3,930 个市�
 measure=('CFTC黄金COMEX、WTI NYMEX、玉米CBOT仅期货合约，按合约数和单边未平仓量。报告日非发布日期，改为每周两次的发布节奏及缺报不作回填；净多空不等于美元资金流入或价格。','CFTC COMEX gold, NYMEX WTI, CBOT corn futures-only contracts and single-sided open interest. Report date differs from release; semiweekly transition and absent records are not filled. Net contracts are not dollar flows or prices.'),
 sources=[('CFTC原始数据','CFTC source dataset','https://publicreporting.cftc.gov/Commitments-of-Traders/Disaggregated-Futures-Only/72hh-3qpy'),('分类说明','Explanatory notes','https://www.cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes/index.htm')],
 files=[('cftc-cot-positions.csv','持仓 CSV','Positions CSV',3930,'report_date','2022-01-04','2026-12-28')]),
+dict(key='eia-supply',group='commodity',title=('原油供应与炼厂运行','Crude supply and refinery activity'),target='../futures/#eia-supply-study',
+period=('2022-01-07 至 2026-12-25 · 260 周 / 1,040 公布值 · 2026-12-30 EIA版本','2022-01-07 to 2026-12-25 · 260 weeks / 1,040 published values · Dec 30, 2026 EIA vintage'),
+measure=('EIA生产、净进口、炼厂原油投入（千桶/日）与产能利用率（原值十分之一百分点）；四周算术均值、部分流量差不等于库存变化或官方调整。生产估计精度2024-11-15变动。','EIA production, net crude imports, refiner crude input (kb/d) and utilization (integer tenths of a percentage point); four-week arithmetic means, partial flow gap is not stock change or official adjustment. Production estimate rounding changed Nov 15, 2024.'),
+sources=[('EIA周度供给估计','EIA weekly supply estimates','https://www.eia.gov/dnav/pet/PET_SUM_SNDW_DCUS_NUS_W.htm'),('统计方法说明','Source documentation','https://www.eia.gov/dnav/pet/pet_sum_sndw_a_epc0_eex_mbblpd_w.htm')],
+files=[('eia-supply-weekly.csv','供给及炼厂 CSV','Supply and refinery CSV',260,'week_end','2022-01-07','2026-12-25')]),
 dict(key='eia-crude',group='commodity',title=('美国商业原油与战略储备','U.S. commercial crude and SPR'),target='../futures/#eia-crude-study',
 period=('2022-01-07 至 2026-12-25 · 260 个周五 · 2026-12-30 EIA版本','2022-01-07 to 2026-12-25 · 260 Fridays · Dec 30, 2026 EIA vintage'),
 measure=('EIA原油库存（商业不含租赁库存与SPR），千桶。商业库存为调查估计，可能修订；52周比较为364日实际日期，不是季节调整、购销交易或期货收益。','EIA crude stocks (commercial excludes lease stocks and SPR), thousand barrels. Commercial stocks are survey estimates subject to revision; 52-week comparison is an actual 364-day reference, not seasonal adjustment, transactions or futures returns.'),
@@ -93,7 +98,7 @@ def pair(tag,words,attrs=''):
 def link(url,words,download=False,kind=''):
     return pair('a',words,f' href="{html.escape(url,quote=True)}"'+(' download' if download else '')+(f' data-evidence-link="{kind}"' if kind else ''))
 def check_sources():
-    assert len(RECORDS)==14
+    assert len(RECORDS)==15
     seen=set()
     for r in RECORDS:
         route,_,anchor=r['target'].partition('#');page=route.removeprefix('../')+'index.html'
@@ -104,7 +109,7 @@ def check_sources():
             assert filename not in seen;seen.add(filename)
             with (DOCS/'assets'/filename).open() as f:rows=list(csv.DictReader(f))
             assert len(rows)==count and min(x[field] for x in rows)==first and max(x[field] for x in rows)==last,filename
-    assert len(seen)==16
+    assert len(seen)==17
     assert seen=={x.name for x in (DOCS/'assets').glob('*.csv')},'Catalogue must cover every public data CSV'
 def block():
     check_sources()
@@ -117,7 +122,7 @@ def block():
             actions += [link(s[2],(s[0],s[1]),kind='source') for s in r['sources']]
             body.append('<li class="evidence-row" data-evidence-key="'+r['key']+'"><div class="evidence-row-title">'+pair('h4',r['title'])+pair('p',r['period'],' class="evidence-period"')+'</div><div class="evidence-row-content">'+pair('p',r['measure'])+'<div class="evidence-actions">'+' '.join(actions)+'</div></div></li>')
         rows.append(f'<section class="evidence-group" id="evidence-{gid}">'+pair('h3',(zh,en))+pair('p',(zd,ed),' class="evidence-group-intro"')+'<ol class="evidence-rows">'+'\n'.join(body)+'</ol></section>')
-    output=BEGIN+'\n<section class="evidence-index" id="evidence-index" aria-labelledby="evidence-title">'+pair('span',('固定历史版本 · 非实时','Frozen historical vintages · not live'),' class="evidence-kicker"')+pair('h2',('三、已接入的真实研究证据','3. Published research evidence'),' id="evidence-title"')+pair('p',('十四项研究，十六份结构化数据下载。资料来自公开官方统计，图表与推导由本项目制作；观察期与发布/提取日不是同一概念。每次更新须重新核对口径和历史修订。','Fourteen studies, sixteen structured data downloads. The records come from published official statistics, while this project builds the charts and derivations; observation dates differ from publication/retrieval dates. Recheck definitions and historical revisions at each update.'),' class="evidence-intro"')
+    output=BEGIN+'\n<section class="evidence-index" id="evidence-index" aria-labelledby="evidence-title">'+pair('span',('固定历史版本 · 非实时','Frozen historical vintages · not live'),' class="evidence-kicker"')+pair('h2',('三、已接入的真实研究证据','3. Published research evidence'),' id="evidence-title"')+pair('p',('十五项研究，十七份结构化数据下载。资料来自公开官方统计，图表与推导由本项目制作；观察期与发布/提取日不是同一概念。每次更新须重新核对口径和历史修订。','Fifteen studies, seventeen structured data downloads. The records come from published official statistics, while this project builds the charts and derivations; observation dates differ from publication/retrieval dates. Recheck definitions and historical revisions at each update.'),' class="evidence-intro"')
     output+='<div class="evidence-directory" role="navigation" aria-label="Evidence chapters" data-aria-zh="证据章节目录" data-aria-en="Evidence chapters">'+' '.join(link('#evidence-'+gid,(zh,en)) for gid,zh,en,_,_ in GROUPS)+' '+link('#synthetic-labs',('合成实验','Synthetic labs'))+' '+link('#future-sources',('后续来源','Future sources'))+'</div>'
     output+='\n'+'\n'.join(rows)+ '</section>\n'+END
     return output

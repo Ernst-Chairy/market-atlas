@@ -1,6 +1,6 @@
 # Data notes · 数据说明
 
-Market Atlas now contains six independently labelled original synthetic calculation labs and fourteen official historical research entries. The [method evidence index](https://finance.light-year.space/methodology/#evidence-index) ([中文](https://finance.light-year.space/zh/methodology/#evidence-index)) links the corresponding studies, dates, coverage, source limits and sixteen static CSV downloads. Published stock levels, transactions, yields, price-index changes, contract counts and survey estimates are different phenomena. None is a live quote or forecast.
+Market Atlas now contains six independently labelled original synthetic calculation labs and fifteen official historical research entries. The [method evidence index](https://finance.light-year.space/methodology/#evidence-index) ([中文](https://finance.light-year.space/zh/methodology/#evidence-index)) links the corresponding studies, dates, coverage, source limits and seventeen static CSV downloads. Published stock levels, transactions, yields, price-index changes, contract counts and survey estimates are different phenomena. None is a live quote or forecast.
 
 市场图谱既有原创合成计算实验，也有分开呈现的固定版本官方历史研究；真实数据必须保留观察期、发布/提取日期、币种/单位、统计口径、缺值、许可与修订记录。合成数据不得冒充实际观测，实际观测不等于真实交易或投资回报。
 
@@ -21,6 +21,7 @@ Market Atlas now contains six independently labelled original synthetic calculat
 | Fed equity issuance/retirement | 1996Q4–2026Q3 120 quarters; Jan 1994–Sep 2026 393 months | [Quarterly](docs/assets/fed-issuance-quarterly.csv), [Monthly](docs/assets/fed-issuance-monthly.csv) | [Source dossier](data/fed-equity-20261218/README.md); `python scripts/build_fed_issuance.py --check` |
 | Fed dollar/Treasury co-movement | Jan 3 2022–Dec 24 2026; 1,243 common levels, 1,242 changes | [Paired](docs/assets/dollar-rates-paired.csv) | [Source dossier](data/fed-h10-20261228/README.md); `python scripts/build_dollar_rates.py --check` |
 | Fed H.4.1 reserves | Jan 5 2022–Dec 30 2026; 261 Wednesdays | [Reserves](docs/assets/fed-reserves-weekly.csv) | [Source dossier](data/fed-h41-20261231/README.md); `python scripts/build_fed_reserves.py --check` |
+| EIA crude supply and refinery activity | Jan 7 2022–Dec 25 2026; 260 Fridays, four series | [Supply](docs/assets/eia-supply-weekly.csv) | [Source dossier](data/eia-supply-20261230/README.md); `python scripts/build_eia_supply.py --check` |
 | EIA crude stocks | Jan 7 2022–Dec 25 2026; 260 Fridays | [Stocks](docs/assets/eia-crude-weekly.csv) | [Source dossier](data/eia-crude-20261230/README.md); `python scripts/build_eia_crude.py --check` |
 
 Source-specific notes below or in the linked dossiers distinguish the measures, units, original retrieval hashes, publication timing, licensing and computation. The evidence catalogue is regenerated with `python scripts/build_evidence_index.py` (then `python scripts/editions.py`); `--check` verifies each public CSV's count and date range and all research anchors in both native editions. A revised dataset or additional CSV requires updating its curated catalogue text and tests, not a silent relabelling.
