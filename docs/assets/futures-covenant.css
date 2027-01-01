@@ -1,0 +1,76 @@
+/* The tension of a promise — original portrait/landscape artwork for the
+   futures daily settlement room alone. No visual element represents market data. */
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room){
+ --bg:#111a36;--surface:#16213c;--surface2:#25304b;--text:#f5f2ef;--muted:#d9dfec;--line:#b6cae54a;--accent:#c8d9ed;--focus:#e8cba8;
+ background:#101a36;position:relative;isolation:isolate;color:var(--text)
+}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room)::before{content:none!important}
+.futures-covenant-world{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;isolation:isolate}
+.futures-covenant-paint{position:absolute;inset:-3%;background:#101a36 url("/assets/futures-covenant-landscape.webp?v=b453da3dc3d2") 100% 50%/cover no-repeat;transform-origin:center;animation:covenant-wind 14s ease-in-out infinite alternate;will-change:transform}
+#futures-covenant-lights{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.futures-covenant-veil{position:absolute;inset:0;background:linear-gradient(90deg,#07132d60,transparent 74%),linear-gradient(0deg,#0a17374b,transparent 65%);pointer-events:none}
+@keyframes covenant-wind{from{transform:translate(-.9%,.65%) scale(1)}to{transform:translate(1.3%,-.9%) scale(1.04)}}
+.futures-covenant-room[data-motion="paused"] .futures-covenant-paint{animation-play-state:paused}
+.futures-covenant-topline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .futures-covenant-topline .breadcrumbs{margin:0}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .futures-covenant-heading{min-height:clamp(285px,55vh,540px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;max-width:605px;padding:24px 0 30px;text-shadow:0 2px 12px #060e27}
+.futures-covenant-kicker{color:#e1c9b3;font:400 clamp(1.25rem,3.1vw,2.3rem)/1.2 var(--research-serif,Georgia,serif);letter-spacing:.045em;margin-bottom:12px}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .title h1{font:400 clamp(2.4rem,5.45vw,4.4rem)/1.1 var(--research-serif,Georgia,serif);color:#f1f1f9;letter-spacing:-.024em;max-width:17ch;margin:8px 0 16px;text-wrap:balance}
+html:lang(zh):has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .title h1{font:500 clamp(2.1rem,4.25vw,3.65rem)/1.38 var(--research-serif,Georgia,serif);letter-spacing:.04em;max-width:18em;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .title p{color:#e2e9f6;max-width:64ch;line-height:1.78;font-size:.98rem;text-shadow:0 1px 5px #060c23,0 2px 10px #060c23}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .title .futures-covenant-note{color:#cad5ec;font-size:.72rem;line-height:1.45;margin:0}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .badge{color:#d4ddef;background:transparent;border:0;border-left:1px solid #d9baa1;padding:2px 0 2px 10px;font-size:.7rem;letter-spacing:.06em;margin:0}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) #futures-covenant-motion{background:#14203caf;border:1px solid #c9b8ae76;color:#eddfc9;min-height:37px;padding:.2rem .65rem;font-size:.72rem;white-space:nowrap}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .panel{background:linear-gradient(128deg,#111c3bdf,#111c38bd 72%,#192641a8);border:0;border-top:1px solid #b9cce65c;border-radius:0;box-shadow:none;padding:clamp(15px,2.2vw,29px);backdrop-filter:blur(3px)}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .panel h2{font-family:var(--research-serif,Georgia,serif);font-weight:500;color:#e4d1bd;font-size:clamp(1.15rem,2.5vw,1.65rem)}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) :is(.panel .muted,.fields label span){color:#d6e0f1}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) :is(main input,main button){background:#15233fe8;border-color:#acc0e16c;color:#f1f0f9;border-radius:2px}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) :is(main input,main button):hover{border-color:#d8bda5}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) footer{color:#dbe5ee;text-shadow:0 1px 5px #071327}
+@media(max-width:760px){
+ .futures-covenant-veil{background:linear-gradient(180deg,#07132c70,#101b3648 55%,#101b3528)}
+ html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .futures-covenant-heading{min-height:clamp(285px,55vh,490px);padding:20px 0 24px}
+ html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .title h1{font-size:clamp(2.15rem,8.5vw,3.4rem);max-width:22ch}
+ html:lang(zh):has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .title h1{font-size:clamp(1.84rem,7.1vw,2.8rem)}
+ .futures-covenant-kicker{margin-bottom:8px}
+ html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .title p{font-size:.91rem}
+ html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .panel{backdrop-filter:none}
+}
+@media(orientation:portrait){.futures-covenant-paint{background-image:url("/assets/futures-covenant-portrait.webp?v=3fb18867546a");background-position:50% 50%;inset:-1.5%}}
+@media(prefers-reduced-motion:reduce){
+ html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .futures-covenant-paint{animation:covenant-wind 14s ease-in-out infinite alternate!important;animation-play-state:paused!important}
+ html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room)[data-motion="playing"] .futures-covenant-paint{animation-play-state:running!important}
+}
+
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .fields label span,html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .select span{color:#dce7f7}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) main select{background:#15233fe8;border-color:#acc0e16c;color:#f1f0f9;border-radius:2px}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .numbers .metric{background:linear-gradient(120deg,#162342b8,#101d3778);border:0;border-top:1px solid #b9cbe695;border-radius:0}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .numbers .metric small{color:#dce5f3}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .numbers output:not(.positive):not(.negative){color:#f1f2fa}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) #futures-status{background:#15203ab0;color:#dce6f6;border:0;border-left:2px solid #a9bddd;border-radius:0}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) #futures-status[data-state="balanced"]{border-color:#80c3ae}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) #futures-status:is([data-state="error"],[data-state="unreconciled"]){border-color:#efb0b3}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .formula{background:#111d38c0;color:#edf0f8;border-color:#b2bfe04f}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .note{background:linear-gradient(105deg,#101b38df,#15223db0);color:#dce5f4;border:0;border-left:1px solid #d9baa1;border-radius:0;box-shadow:none;padding:18px clamp(14px,2.4vw,32px);line-height:1.8}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) #margin-chart{background:linear-gradient(130deg,#0b17303d,#111c3733)}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) #margin-chart text[fill="#a7b2c3"]{fill:#dce5f4}
+
+html:lang(zh):has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .title p{text-wrap:balance;overflow-wrap:anywhere}
+
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .futures-work .metric{min-width:0}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .futures-ledger{margin-top:24px}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .futures-table tr:not(.failed-row) td{color:#e6ebf7}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .futures-table :is(td,th){border-color:#a8bada42}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .article{background:linear-gradient(105deg,#101b38df,#15223db0);border:0;border-top:1px solid #bdcce65c;border-radius:0;box-shadow:none;padding:18px clamp(14px,2.4vw,32px);line-height:1.8}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .article h2{color:#e4d1bd;font-family:var(--research-serif,Georgia,serif);font-weight:500}
+
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .futures-table th{color:#e0dce7}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .futures-table-scroll{scrollbar-color:#c0b8ca #15213d}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .futures-table .failed-row td{color:var(--negative)}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .futures-metrics output{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .futures-metrics .metric{padding:.75rem .65rem}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) .futures-covenant-note{font-size:.76rem;color:#d9dfec;letter-spacing:.02em}
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room:not(.market-home):not(.curve-room) #futures-status{overflow-wrap:anywhere}
+
+/* The pale moon sits behind the language control on wide screens. Keep transparent navigation, with only individual glyph contrast. */
+html:has(head link[rel="canonical"][href$="/futures/"]) body.futures-covenant-room .market-nav #language{text-shadow:0 1px 3px #071326,0 0 5px #071326,0 0 9px #071326}
