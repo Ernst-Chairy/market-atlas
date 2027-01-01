@@ -35,6 +35,9 @@ def edition(s,route,zh=False):
     s=re.sub(r'(<[A-Za-z][^<>]*\bdata-zh="([^"]*)"[^<>]*\bdata-en="([^"]*)"[^<>]*>)([^<>]*)',lambda m:m[1]+html.escape(html.unescape(m[2 if zh else 3]),quote=False),s)
     s=re.sub(r'(href|src)="(?:\./|\.\./)?assets/',r'\1="/assets/',s)
     s=re.sub(r'<link rel="(?:canonical|alternate)"[^>]*>', '',s)
+    # Use the same durable Market Atlas orbital emblem on every native edition.
+    s=re.sub(r'<link rel="(?:shortcut )?icon"[^>]*>', '',s)
+    s=s.replace('</head>', '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"></head>')
     suffix=route+'/' if route else ''
     en='https://finance.light-year.space/'+suffix;cn='https://finance.light-year.space/zh/'+suffix
     s=s.replace('</head>',f'<link rel="canonical" href="{cn if zh else en}"><link rel="alternate" hreflang="en" href="{en}"><link rel="alternate" hreflang="zh-Hans" href="{cn}"></head>')
