@@ -277,6 +277,26 @@ try {
     await page.setViewportSize({width:height,height:width});
     assert.match(await asset(),width<height?/method-measure-landscape\.webp/:/method-measure-portrait\.webp/);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+    assert.equal(await page.locator('.evidence-row').count(),11);
+    assert.equal(await page.locator('[data-evidence-link=download]').count(),13);
+    assert.equal(await page.locator('#synthetic-labs a').count(),6);
+    assert.equal(await page.locator('#future-sources a').count(),2);
+    await page.locator('a.evidence-entry').click();
+    await page.waitForURL(/#evidence-index$/);
+    await page.waitForFunction(()=>document.querySelector('#evidence-index').getBoundingClientRect().top>=document.querySelector('.market-nav').getBoundingClientRect().bottom-2);
+    await page.locator('.evidence-directory a[href="#evidence-commodity"]').click();
+    await page.waitForURL(/#evidence-commodity$/);
+    await page.waitForFunction(()=>document.querySelector('#evidence-commodity').getBoundingClientRect().top>=document.querySelector('.market-nav').getBoundingClientRect().bottom-2);
+    const studyURLs=await page.locator('[data-evidence-link=study]').evaluateAll(nodes=>nodes.map(n=>n.href));
+    for(const href of studyURLs){
+      const target=new URL(href);
+      assert.equal(target.pathname.startsWith('/zh/'),lang==='en');
+      const result=await page.request.get(target.href);assert.equal(result.status(),200);
+      assert.ok((await result.text()).includes('id="'+target.hash.slice(1)+'"'));
+    }
+    const csvURLs=await page.locator('[data-evidence-link=download]').evaluateAll(nodes=>nodes.map(n=>n.href));
+    for(const href of csvURLs){const result=await page.request.get(href);assert.equal(result.status(),200);assert.ok((await result.text()).includes(','));}
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
     assert.deepEqual(errors,[]);await page.close();
   }
 

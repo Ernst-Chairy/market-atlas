@@ -1,14 +1,37 @@
 # Data notes · 数据说明
 
+Market Atlas now contains six independently labelled original synthetic calculation labs and eleven official historical research entries. The [method evidence index](https://finance.light-year.space/methodology/#evidence-index) ([中文](https://finance.light-year.space/zh/methodology/#evidence-index)) links the corresponding studies, dates, coverage, source limits and thirteen static CSV downloads. Published stock levels, transactions, yields, price-index changes, contract counts and survey estimates are different phenomena. None is a live quote or forecast.
+
+市场图谱既有原创合成计算实验，也有分开呈现的固定版本官方历史研究；真实数据必须保留观察期、发布/提取日期、币种/单位、统计口径、缺值、许可与修订记录。合成数据不得冒充实际观测，实际观测不等于真实交易或投资回报。
+
+## Current public evidence catalogue / 当前真实资料索引
+
+| Research / 研究 | Exact coverage / 覆盖 | Published CSV(s) / 下载文件 | Reproduction / 复现 |
+| --- | --- | --- | --- |
+| Nominal Treasury CMT + inversions | 2022-01-03–2026-12-31; 1,248 dates, 60 month-ends, 10 tenors | [Daily](docs/assets/treasury-daily.csv), [Monthly](docs/assets/treasury-monthly.csv) | [Treasury snapshot notes below](#historical-treasury-curve-snapshot--历史收益率曲线) |
+| Same-date nominal/real yields | Same 1,248 dates × 5 tenors; 6,240 pairs | [Joined](docs/assets/treasury-real-comparison.csv) | `python scripts/build_treasury_real.py --check` |
+| Treasury bill quotations | Same 1,248 dates × 7 tenors; 7,757 paired, 979 missing | [Bills](docs/assets/treasury-bill-quotes.csv) | `python scripts/build_treasury_bills.py --check` |
+| TIC aggregate | Jan 2023–Oct 2026; 46 positions, 45 comparable transactions | [Aggregate](docs/assets/tic-monthly.csv) | [TIC notes below](#cross-border-capital--跨境资本流) |
+| TIC five reporting places | 230 location-month observations; 45 comparable transaction months/location | [Location](docs/assets/tic-geography.csv) | Same raw SLT source; `build_tic_geography.py` |
+| CFTC disaggregated futures | Jan 4 2022–Dec 28 2026; 3,930 market-date-category rows | [Positions](docs/assets/cftc-cot-positions.csv) | `python scripts/build_cftc_cot.py --check` |
+| Fed ETF sector | 2012Q1–2026Q3; 59 quarters, 885 quarter-category rows | [ETF](docs/assets/fed-etf-quarterly.csv) | `python scripts/build_fed_etf.py --check` |
+| Fed equity issuance/retirement | 1996Q4–2026Q3 120 quarters; Jan 1994–Sep 2026 393 months | [Quarterly](docs/assets/fed-issuance-quarterly.csv), [Monthly](docs/assets/fed-issuance-monthly.csv) | [Source dossier](data/fed-equity-20261218/README.md); `python scripts/build_fed_issuance.py --check` |
+| Fed dollar/Treasury co-movement | Jan 3 2022–Dec 24 2026; 1,243 common levels, 1,242 changes | [Paired](docs/assets/dollar-rates-paired.csv) | [Source dossier](data/fed-h10-20261228/README.md); `python scripts/build_dollar_rates.py --check` |
+| Fed H.4.1 reserves | Jan 5 2022–Dec 30 2026; 261 Wednesdays | [Reserves](docs/assets/fed-reserves-weekly.csv) | [Source dossier](data/fed-h41-20261231/README.md); `python scripts/build_fed_reserves.py --check` |
+| EIA crude stocks | Jan 7 2022–Dec 25 2026; 260 Fridays | [Stocks](docs/assets/eia-crude-weekly.csv) | [Source dossier](data/eia-crude-20261230/README.md); `python scripts/build_eia_crude.py --check` |
+
+Source-specific notes below or in the linked dossiers distinguish the measures, units, original retrieval hashes, publication timing, licensing and computation. The evidence catalogue is regenerated with `python scripts/build_evidence_index.py` (then `python scripts/editions.py`); `--check` verifies each public CSV's count and date range and all research anchors in both native editions. A revised dataset or additional CSV requires updating its curated catalogue text and tests, not a silent relabelling.
+
+## Synthetic sample / 合成样本
+
 `data/synthetic_flows.csv` contains five fictional teaching records. This file contains no outside market observations. The synthetic sample is offered under CC0. Each row contains a display name, observation period, actual publication date (blank because synthetic), currency, explicit unit, status, coverage/scope, source, license, and five amounts. Blank amount = unknown; zero = observed or assumed zero, never interchangeable. Positive flow means net subscription/issuance; negative flow means net redemption/outflow. Residual is not imputed to net flow or other changes. All columns must use the same currency, unit and population.
 
-## Further primary sources — not ingested
+## Further primary sources — not directly ingested
 
 - [ICI combined flows](https://www.ici.org/research/stats/combined_flows): weekly estimated mutual fund net new cash flow and ETF net issuance; monthly actual figures are a different release product. Check terms and revisions before ingesting.
-- [US Treasury TIC FAQ](https://home.treasury.gov/data/treasury-international-capital-tic-system-home-page/frequently-asked-questions-regarding/ticfaq2): monthly holdings, transactions, valuation and other adjustments; distinguish reporting geography and beneficial ownership, and note February 2023 series changes.
 - [Japan MOF securities transactions FAQ](https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/faq_its_english.html): designated major investor reporting differs from BOP coverage; verify sign convention and January 2014 break before comparison.
 
-Each real source requires observed release dates, data version, coverage, currency, unit, measure definitions, licensing/redistribution review and a documented update policy. Do not combine holdings and flows from incompatible populations or periods.
+These remain prospective, not data currently ingested directly: the Fed Z.1 ETF study uses Board-published aggregate statistics, not private ICI files. Each real source requires observed release dates, data version, coverage, currency, unit, measure definitions, licensing/redistribution review and a documented update policy. Do not combine holdings and flows from incompatible populations or periods.
 
 ## Fixed income model / 固定收益模型
 
@@ -37,11 +60,11 @@ The build pins hashes and counts/ranges, verifies exact yields and unique dates,
 
 All four settlement paths are original fictional prices. They have no underlying exchange-specific instrument, observation date or live quote. Monetary inputs and balances are integral USD cents; multiplier and contracts are positive integers. Sign is +1 for long, −1 for short. At each daily settlement, equity before additional funding equals prior closing equity plus signed price change times multiplier times contracts. Strictly below maintenance triggers a modeled call to restore total initial margin; at equality no call. Extra cash budget is optional, not an assumed broker credit facility. If insufficient, the model records the unpaid call and stops; it does not simulate liquidation, fees, slippage, intraday settlement, dynamic margin levels or roll. Equity equals cumulative contributed cash plus cumulative P&L even when equity is negative. Four scenarios are cross-checked by independent Python and JS implementations.
 
-Concept references: [CME mark-to-market](https://www.cmegroup.com/education/courses/introduction-to-futures/mark-to-market), [CME contract profit and loss](https://www.cmegroup.com/education/courses/introduction-to-futures/calculating-futures-contract-profit-or-loss), [CME changing margins](https://www.cmegroup.com/education/articles-and-reports/understanding-margin-changes), [CFTC glossary](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm). No external prices or proprietary datasets are ingested.
+Concept references: [CME mark-to-market](https://www.cmegroup.com/education/courses/introduction-to-futures/mark-to-market), [CME contract profit and loss](https://www.cmegroup.com/education/courses/introduction-to-futures/calculating-futures-contract-profit-or-loss), [CME changing margins](https://www.cmegroup.com/education/articles-and-reports/understanding-margin-changes), [CFTC glossary](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm). No external prices or proprietary datasets are ingested by this synthetic margin model; the separate CFTC and EIA studies use official aggregate historical statistics.
 
 ## Equity return experiment / 股票总回报实验
 
-Four fictional paths, each with an opening position and 1–20 subsequent sessions, use USD cents for prices and cash dividends. No real market observations are ingested. Splits use new/old integer terms and are applied before dividends per post-split share. The cash path retains dividend payments without interest; the reinvested path uses closing prices and fractional shares. Price-only return excludes dividends but adjusts share quantities for splits. Python fractions and JavaScript BigInt fractions reconcile all modeled values; visible numeric values are rounded only for presentation.
+Four fictional paths, each with an opening position and 1–20 subsequent sessions, use USD cents for prices and cash dividends. No real market observations are ingested by this synthetic exercise; the separate EFA equity issuance study is official aggregate statistics. Splits use new/old integer terms and are applied before dividends per post-split share. The cash path retains dividend payments without interest; the reinvested path uses closing prices and fractional shares. Price-only return excludes dividends but adjusts share quantities for splits. Python fractions and JavaScript BigInt fractions reconcile all modeled values; visible numeric values are rounded only for presentation.
 
 Actual ex-dividend and payment dates may differ; tax, fees, transaction costs, share rounding, cash interest and restrictions are excluded. Sources: [Investor.gov stock splits](https://www.investor.gov/introduction-investing/investing-basics/glossary/stock-split), [ex-dividend dates](https://www.investor.gov/introduction-investing/investing-basics/glossary/ex-dividend-dates-when-are-you-entitled-stock-and), [FINRA return and rate of return](https://syndication.finra.org/content/key-concepts-return-and-rate-return).
 
