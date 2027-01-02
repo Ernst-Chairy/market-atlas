@@ -1,0 +1,12 @@
+#treasury-interest-study{margin:4rem 0 2rem;padding:1.5rem 0;border-top:1px solid #c1d7e04d}
+#treasury-interest-study .interest-controls{display:flex;flex-wrap:wrap;align-items:end;gap:1rem;margin:1.3rem 0}
+#treasury-interest-study .interest-controls label{flex:1 1 12rem;min-width:0}
+#treasury-interest-study select{width:100%}
+#treasury-interest-study .interest-legend{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;font-size:.9rem;margin:.8rem 0}
+#treasury-interest-study .interest-legend span::before{content:'';display:inline-block;width:1rem;height:2px;background:var(--key);margin-right:.4rem;vertical-align:middle}
+#treasury-interest-study svg{width:100%;height:auto;display:block;background:#070f2440}
+#treasury-interest-study .interest-table{overflow-x:auto;max-width:100%;margin:1rem 0}
+#treasury-interest-study table{border-collapse:collapse;width:100%;min-width:585px;font-variant-numeric:tabular-nums;font-size:.88rem}
+#treasury-interest-study td,#treasury-interest-study th{padding:.65rem .4rem;text-align:right;white-space:nowrap;border-bottom:1px solid #b8c9d54d}
+#treasury-interest-study th:first-child{text-align:left}
+#treasury-interest-study .interest-lead{font:clamp(1.6rem,4vw,2.4rem)/1.4 Georgia,serif;color:#ecd3ab}
