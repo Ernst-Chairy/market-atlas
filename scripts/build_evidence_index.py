@@ -52,6 +52,11 @@ period=('2022-01-03 至 2026-12-24 · 1,243 个共同水平 / 1,242 对变动 ·
 measure=('美联储名义广义美元指数变化百分比与2年/10年CMT变动基点；缺失日期不插值，间隔可跨多日。滚动Pearson相关不是双资产投资回报或预测。','Fed broad nominal dollar index percentage changes and 2Y/10Y CMT changes in bp; no missing-date interpolation and gaps may span days. Rolling Pearson association is not two-asset investment returns or forecasts.'),
 sources=[('美联储H.10','Federal Reserve H.10','https://www.federalreserve.gov/releases/h10/summary/jrxwtfb_nb.htm'),('财政部利率','Treasury rates','https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/')],
 files=[('dollar-rates-paired.csv','配对 CSV','Paired CSV',1242,'date','2022-01-04','2026-12-24')]),
+dict(key='dollar-monthly',group='rates',title=('三组名义与实际美元指数','Three nominal and real dollar indexes'),target='../cross-border/#dollar-monthly-study',
+period=('2006-01 至 2026-11 · 251个共同月 / 1,506原值 · H.10 2026-12-08发布','2006-01 to 2026-11 · 251 common months / 1,506 original levels · H.10 Dec 8, 2026 release'),
+measure=('美联储H.10广义、AFE及EME六条月度指数，经商品与服务贸易权重及实际口径的相对消费价格调整。按同一选定月独立归一化，每次从原始水平计算百分比变化，并非单国通胀、投资收益或因果拆分。12月未包含于固定版本，不插补。','Fed H.10 broad, AFE and EME monthly nominal and real indexes, goods/services trade weights and CPI adjustment of real series. Independently rebase each to the same month and calculate percentage changes from the original levels, not national inflation, investment returns or causal attribution. December absent from frozen vintage; no fill.'),
+sources=[('美联储指数定义与月表','Federal Reserve index definitions and monthly series','https://www.federalreserve.gov/releases/H10/summary/default.htm'),('方法修订与权重','Method revision and weights','https://www.federalreserve.gov/releases/h10/h10_technical_qa.htm')],
+files=[('fed-h10-monthly-indices.csv','六序列原值 CSV','Six-series original CSV',251,'month','2006-01','2026-11')]),
 dict(key='tic-global',group='capital',title=('跨境证券持仓、交易与估值','Cross-border holdings, transactions and valuation'),target='../cross-border/#tic-history',
 period=('2023-01 至 2026-10 · 46 个持仓月 / 45 个完整交易月 · 2026-12-30 固定提取','2023-01 to 2026-10 · 46 holdings months / 45 complete transaction months · frozen Dec 30, 2026 extract'),
 measure=('美国财政部TIC SLT，美元百万；国外居民持有美国长期证券，四类证券及总计。1月仅持仓起点，差额不自动算交易，正净销售为外国净买入。','U.S. Treasury TIC SLT, USD millions; foreign holdings of U.S. long-term securities, four classes and total. January is holdings baseline only; residual is not automatically a transaction; positive net U.S. sales denote foreign net purchases.'),
@@ -118,7 +123,7 @@ def pair(tag,words,attrs=''):
 def link(url,words,download=False,kind=''):
     return pair('a',words,f' href="{html.escape(url,quote=True)}"'+(' download' if download else '')+(f' data-evidence-link="{kind}"' if kind else ''))
 def check_sources():
-    assert len(RECORDS)==19
+    assert len(RECORDS)==20
     seen=set()
     for r in RECORDS:
         route,_,anchor=r['target'].partition('#');page=route.removeprefix('../')+'index.html'
@@ -129,7 +134,7 @@ def check_sources():
             assert filename not in seen;seen.add(filename)
             with (DOCS/'assets'/filename).open() as f:rows=list(csv.DictReader(f))
             assert len(rows)==count and min(x[field] for x in rows)==first and max(x[field] for x in rows)==last,filename
-    assert len(seen)==23
+    assert len(seen)==24
     assert seen=={x.name for x in (DOCS/'assets').glob('*.csv')},'Catalogue must cover every public data CSV'
 def block():
     check_sources()

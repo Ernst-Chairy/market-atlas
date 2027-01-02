@@ -36,12 +36,13 @@ PAGES={
  ]),
 'cross-border':(
  ('跨洋潮汐 · 研究目录','Across the tides · Reading guide'),
- ('先沿美国TIC的交易、估值与持仓账本，再比较报告地和日本双向周度证券交易。不同币种、频率和统计范围不可直接相加。','Trace U.S. TIC transactions, valuations and holdings, compare reporting locations, then explore Japan’s two-way weekly securities transactions. Currencies, frequencies and scopes are not directly additive.'),
+ ('先沿美国TIC的交易、估值与持仓账本，再比较报告地、日本双向周度证券交易及三组名义与实际美元指数。不同币种、频率和统计范围不可直接相加。','Trace U.S. TIC transactions, valuations and holdings, compare reporting locations, then explore Japan’s two-way weekly securities transactions and three nominal/real dollar baskets. Currencies, frequencies and scopes are not directly additive.'),
  [
  ('tic-observatory','美国TIC持仓与交易','U.S. TIC holdings and transactions','2023–2026.10 · 美国财政部','2023–Oct 2026 · U.S. Treasury'),
  ('tic-geography','五个独立报告地','Five reporting locations','46期持仓 · 45月交易与估值','46 holdings dates · 45 transaction months'),
  ('tic-reconciliation','逐月调和与解释','Monthly reconciliation and explanation','45完整交易月 · 残差保留','45 complete transaction months · residuals retained'),
  ('japan-mof-study','日本双向证券交易','Japan two-way securities transactions','2022–2026.12 · 259周','2022–Dec 2026 · 259 weeks'),
+ ('dollar-monthly-study','名义与实际美元指数','Nominal and real dollar indexes','2006–2026.11 · 251月 / 6条序列','2006–Nov 2026 · 251 months / six series'),
  ])
 }
 START='<!-- BEGIN RESEARCH CHAPTERS -->';END='<!-- END RESEARCH CHAPTERS -->'

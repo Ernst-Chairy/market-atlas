@@ -1,6 +1,6 @@
 # Data notes · 数据说明
 
-Market Atlas now contains six independently labelled original synthetic calculation labs and seventeen official historical research entries. The [method evidence index](https://finance.light-year.space/methodology/#evidence-index) ([中文](https://finance.light-year.space/zh/methodology/#evidence-index)) links the corresponding studies, dates, coverage, source limits and nineteen static CSV downloads. Published stock levels, transactions, yields, price-index changes, contract counts and survey estimates are different phenomena. None is a live quote or forecast.
+Market Atlas now contains six independently labelled original synthetic calculation labs and twenty official historical research entries. The [method evidence index](https://finance.light-year.space/methodology/#evidence-index) ([中文](https://finance.light-year.space/zh/methodology/#evidence-index)) links the corresponding studies, dates, coverage, source limits and twenty-four static CSV downloads. Published stock levels, transactions, yields, price-index changes, contract counts and survey estimates are different phenomena. None is a live quote or forecast.
 
 市场图谱既有原创合成计算实验，也有分开呈现的固定版本官方历史研究；真实数据必须保留观察期、发布/提取日期、币种/单位、统计口径、缺值、许可与修订记录。合成数据不得冒充实际观测，实际观测不等于真实交易或投资回报。
 
@@ -19,6 +19,7 @@ Market Atlas now contains six independently labelled original synthetic calculat
 | CFTC disaggregated futures | Jan 4 2022–Dec 28 2026; 3,930 market-date-category rows | [Positions](docs/assets/cftc-cot-positions.csv) | `python scripts/build_cftc_cot.py --check` |
 | Fed ETF sector | 2012Q1–2026Q3; 59 quarters, 885 quarter-category rows | [ETF](docs/assets/fed-etf-quarterly.csv) | `python scripts/build_fed_etf.py --check` |
 | Fed equity issuance/retirement | 1996Q4–2026Q3 120 quarters; Jan 1994–Sep 2026 393 months | [Quarterly](docs/assets/fed-issuance-quarterly.csv), [Monthly](docs/assets/fed-issuance-monthly.csv) | [Source dossier](data/fed-equity-20261218/README.md); `python scripts/build_fed_issuance.py --check` |
+| Fed nominal/real monthly dollar baskets | Jan 2006–Nov 2026; 251 common months, 6 original indices, 1,506 values | [Original six-series CSV](docs/assets/fed-h10-monthly-indices.csv) | [Six-source dossier](data/fed-h10-monthly-20261208/README.md); `python scripts/build_dollar_monthly.py --check` |
 | Fed dollar/Treasury co-movement | Jan 3 2022–Dec 24 2026; 1,243 common levels, 1,242 changes | [Paired](docs/assets/dollar-rates-paired.csv) | [Source dossier](data/fed-h10-20261228/README.md); `python scripts/build_dollar_rates.py --check` |
 | Fed H.4.1 reserves | Jan 5 2022–Dec 30 2026; 261 Wednesdays | [Reserves](docs/assets/fed-reserves-weekly.csv) | [Source dossier](data/fed-h41-20261231/README.md); `python scripts/build_fed_reserves.py --check` |
 | Treasury interest expense | Jan 2021–Nov 2026; 71 months × 38 categories, 2,698 source lines, monthly and fiscal-year-to-date | [Leaf values](docs/assets/treasury-interest-leaf.csv), [Monthly totals](docs/assets/treasury-interest-monthly.csv) | [Source dossier](data/treasury-interest-20270102/README.md); `python scripts/build_treasury_interest.py --check` |

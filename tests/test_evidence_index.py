@@ -20,8 +20,8 @@ def parse(path):
 class EvidenceIndexTests(unittest.TestCase):
     def test_catalogue_manifest_matches_actual_data(self):
         m.build(True)
-        self.assertEqual(len(m.RECORDS),19)
-        self.assertEqual(sum(len(r['files']) for r in m.RECORDS),23)
+        self.assertEqual(len(m.RECORDS),20)
+        self.assertEqual(sum(len(r['files']) for r in m.RECORDS),24)
         self.assertEqual({r['group'] for r in m.RECORDS},{'rates','capital','commodity'})
     def test_native_links_and_preserved_questions(self):
         for prefix in ('','zh/'):
@@ -32,7 +32,7 @@ class EvidenceIndexTests(unittest.TestCase):
             self.assertEqual(p.keys,[r['key'] for r in m.RECORDS])
             items=[x for x in p.links if x.get('data-evidence-link')=='study']
             downloads=[x for x in p.links if x.get('data-evidence-link')=='download']
-            self.assertEqual(len(items),19);self.assertEqual(len(downloads),23)
+            self.assertEqual(len(items),20);self.assertEqual(len(downloads),24)
             self.assertTrue({'evidence-search','evidence-query','evidence-category','evidence-reset','evidence-count','evidence-empty'}<=p.ids)
             self.assertIn('id="evidence-search" role="search"',doc.read_text())
             for ext in ('css','mjs'):
