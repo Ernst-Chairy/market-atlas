@@ -277,8 +277,8 @@ try {
     await page.setViewportSize({width:height,height:width});
     assert.match(await asset(),width<height?/method-measure-landscape\.webp/:/method-measure-portrait\.webp/);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
-    assert.equal(await page.locator('.evidence-row').count(),17);
-    assert.equal(await page.locator('[data-evidence-link=download]').count(),19);
+    assert.equal(await page.locator('.evidence-row').count(),18);
+    assert.equal(await page.locator('[data-evidence-link=download]').count(),21);
     assert.equal(await page.locator('#synthetic-labs a').count(),6);
     assert.equal(await page.locator('#future-sources a').count(),1);
     await page.locator('a.evidence-entry').click();
@@ -614,6 +614,29 @@ try {
     await page.click('#debt-reset');assert.equal(await value('debt-d-total'),'−3,912,965,605.98');
     const debtCsv=await page.request.get(new URL('assets/treasury-debt-daily.csv',base).href);
     assert.equal(debtCsv.status(),200);assert.equal((await debtCsv.text()).trim().split('\n').length,1252);
+    assert.equal(await page.locator('#interest-month option').count(),59);
+    assert.equal(await value('interest-current-total'),'129,743,755,154.42');
+    assert.equal(await value('interest-prior-total'),'96,254,652,133.43');
+    assert.equal(await value('interest-delta-total'),'+33,489,103,020.99');
+    assert.equal(await page.locator('#interest-chart path').count(),3);
+    await page.selectOption('#interest-mode','fytd');
+    assert.equal(await value('interest-current-total'),'245,204,998,430.90');
+    assert.equal(await value('interest-prior-total'),'200,658,262,223.06');
+    assert.equal(await page.locator('#interest-chart path').count(),18);
+    await page.selectOption('#interest-month','56'); // September 2026: complete FY
+    assert.equal(await value('interest-current-total'),'1,360,396,866,366.01');
+    await page.click('#language');
+    assert.equal(await page.locator('#interest-month').inputValue(),'56');
+    assert.equal(await page.locator('#interest-mode').inputValue(),'fytd');
+    assert.equal(await value('interest-current-total'),'1,360,396,866,366.01');
+    await page.click('#language');
+    await page.selectOption('#interest-month','57'); // October resets fiscal year
+    assert.equal(await value('interest-current-total'),'115,461,243,276.48');
+    await page.click('#interest-reset');
+    assert.equal(await value('interest-current-total'),'129,743,755,154.42');
+    for(const [file,count] of [['treasury-interest-leaf.csv',2699],['treasury-interest-monthly.csv',72]]){
+      const res=await page.request.get(new URL('assets/'+file,base).href);assert.equal(res.status(),200);assert.equal((await res.text()).trim().split('\n').length,count);
+    }
     const reserveCsv=await page.request.get(new URL('assets/fed-reserves-weekly.csv',base).href);
     assert.equal(reserveCsv.status(),200);assert.equal((await reserveCsv.text()).trim().split('\n').length,262);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
