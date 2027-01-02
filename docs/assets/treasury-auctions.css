@@ -36,3 +36,62 @@
 .auction-entry{margin-top:6px;font-size:.88rem}.auction-download{display:inline-block;max-width:100%;margin-top:12px}
 @media(max-width:760px){.auction-study{margin:24px 0}.auction-controls,.auction-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.auction-details{grid-template-columns:1fr;gap:12px}#auction-chart text{font-size:18px}}
 @media(max-width:350px){.auction-controls{grid-template-columns:1fr}}
+/* The auction register: dated primary-market records, not secondary-market
+   quotes. The existing observatory painting remains behind the accounts. */
+.auction-study .auction-chapter{font:700 clamp(2.4rem,4.5vw,3.75rem)/1.08 var(--market-display-en,Georgia,serif);color:#e8c9a6;margin:0 0 .7rem}
+html:lang(zh) .auction-study .auction-chapter{font:400 clamp(1.8rem,3.3vw,2.6rem)/1.4 var(--research-serif,serif);letter-spacing:.16em}
+.auction-controls select,.auction-register-head select{min-height:44px}
+.auction-metrics{display:block;margin:1.15rem 0;border-block:1px solid #c7b99b65}
+.auction-metrics table{width:100%;table-layout:fixed;font-size:.87rem;font-variant-numeric:tabular-nums;margin:0}
+.auction-metrics :is(th,td){padding:.55rem .35rem;text-align:right;border-bottom:1px solid #c7b99b3b;overflow-wrap:anywhere}
+.auction-metrics th:first-child{text-align:left;width:35%;font-weight:500}
+.auction-metrics output{display:inline;font:inherit;color:#f3e1c5}
+.auction-metrics small{font-size:inherit;color:#d2ddec}
+.auction-history{border-top:1px solid #c7b99b65;padding-top:.8rem;margin-top:1.5rem}
+.auction-history figcaption,.auction-details h3,.auction-register-head h3{font:500 clamp(1.05rem,2.1vw,1.48rem)/1.4 var(--research-serif,Georgia,serif);color:#e8d3b8}
+.auction-legend{margin:.65rem 0;gap:.4rem 1rem}
+.auction-legend>span{display:inline-flex;align-items:center;gap:.3rem}
+.auction-legend>span>svg{display:block;flex:none;width:30px;height:12px}
+#auction-chart{background:linear-gradient(150deg,#0e1b32db,#1b2c44a2);border-block:1px solid #b9c9da54}
+#auction-chart text{font-size:12px}
+.auction-identity{padding:.8rem 0 .85rem;border-bottom:1px solid #b0c3d341;margin:0}
+.auction-identity strong{color:#ead7b9;font:500 1rem/1.45 var(--research-serif,Georgia,serif);font-variant-numeric:tabular-nums}
+.auction-share-caption{color:#d8c5aa!important;border-top:1px solid #b7c0d04a;padding-top:.8rem}
+.auction-category-comparison{padding:.6rem 0;border-bottom:1px solid #b0c3d341}
+.auction-category-title{display:flex;justify-content:space-between;gap:.4rem;align-items:baseline;margin-bottom:.3rem;font-size:.82rem}
+.auction-category-title strong{font-weight:500;color:#e8e3d9}
+.auction-share-delta{font-variant-numeric:tabular-nums;color:#e3cca9;white-space:nowrap}
+.auction-share-track{display:grid;grid-template-columns:auto minmax(0,1fr) 4.2rem;gap:.5rem;align-items:center;font-size:.8rem;font-variant-numeric:tabular-nums;line-height:1.6}
+.auction-share-track>span{display:block;height:7px;background:#b1c0d325}
+.auction-share-track i{display:block;height:100%;background:var(--category)}
+.auction-share-track[data-period=A] i{background:repeating-linear-gradient(135deg,var(--category) 0 3px,#6f8098 3px 5px)}
+.auction-share-track output{text-align:right;color:#e6e9ef}
+.auction-register-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:.6rem 1.25rem;border-top:1px solid #c7b99b65;padding-top:.85rem;margin-top:1.6rem}
+.auction-register-head h3{margin:0}
+.auction-register-head label{display:block;min-width:0;font-size:.81rem;color:#d7e1ec}
+.auction-register-head label span{display:block;margin-bottom:.2rem}
+.auction-register-head select{max-width:100%;width:100%}
+.auction-ledger{border-block:1px solid #c7b99b65}
+.auction-ledger table{min-width:0;width:100%;table-layout:auto}
+.auction-ledger :is(th,td){white-space:normal;overflow-wrap:anywhere}
+.auction-ledger tr[data-kind=component] th{padding-left:1.5rem;font-weight:400;color:#dce6ed}
+.auction-ledger tr[data-kind=subtotal]{background:#b0a98b13}
+.auction-ledger tr[data-kind=source]{color:#d9c5aa;font-style:italic}
+.auction-study :is(a,select,summary,.auction-ledger):focus-visible{outline:2px solid #efd7ac;outline-offset:3px}
+@media(max-width:700px){
+ .auction-metrics table{font-size:.75rem}
+ .auction-metrics :is(th,td){padding:.45rem .16rem}
+ .auction-metrics th:first-child{width:30%}
+ .auction-metrics small{font-size:.72rem}
+ .auction-register-head label{width:100%}
+ .auction-ledger table,.auction-ledger tbody{display:block;width:100%;min-width:0}
+ .auction-ledger thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .auction-ledger tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem .65rem;padding:.65rem .5rem;border-bottom:1px solid #b3c4d34c}
+ .auction-ledger tr>th{grid-column:1/-1;background:none;color:#eadfc9;font-size:.92rem}
+ .auction-ledger :is(th,td){display:block;white-space:normal;overflow-wrap:anywhere;text-align:left;border:0;padding:.12rem 0;font-size:.86rem}
+ .auction-ledger tr[data-kind=component] th{padding-left:.65rem;border-left:1px solid #bfc8d172}
+ .auction-ledger td::before{content:attr(data-label);display:block;font-size:.72rem;color:#c6d4e3}
+ .auction-ledger td:last-child{grid-column:1/-1}
+ .auction-ledger{max-height:570px;overflow:auto}
+}
+.auction-marker-note{color:#e0c7a6!important;border-left:2px solid #c7ad82;padding-left:.65rem}
