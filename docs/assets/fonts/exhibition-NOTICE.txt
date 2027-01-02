@@ -1,0 +1,5 @@
+Market Atlas Exhibition Script is a renamed WOFF subset of Zhi Mang Xing Regular (志莽行书), exclusively for the fixed poetic headings and room labels.
+Original TTF: https://github.com/google/fonts/tree/main/ofl/zhimangxing
+Original SHA256: 644e0cae9b40f0b10ab729a01bd32032e3973bac22be3dccae01bf6ae7fde969
+SIL OFL 1.1: ZhiMangXing-OFL.txt; existing Tangerine Bold: Tangerine-OFL.txt. No chart or research data text changed.
+Fixed phrases: 时间的利息 / 利率改变，债券值多少钱？ / 跨洋资本潮汐 / 钱流入了，为什么持仓反而缩水？ / 利率的形状 / 岁月的果实 / 股价跌了一半，财富也减半了吗？ / 群流汇于一河 / 资产涨了，钱流进来了吗？ / 风中的契约 / 终点相同，旅途不同 / 资本流向何方？ / 资本的轨迹 / 市场数据 / 金融实验 / 研究方法 / 光的尺度 / 先问口径，再问趋势。 / 未抵达的两种未来 / 价内，不一定盈利。 / 一片共同的星空 / 分散之后，风险去了哪里？

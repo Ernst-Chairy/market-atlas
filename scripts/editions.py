@@ -61,6 +61,27 @@ def edition(s,route,zh=False):
         version=hashlib.sha256((root/"assets"/filename).read_bytes()).hexdigest()[:12]
         s=re.sub(r'<link rel="stylesheet" href="/assets/nav\.css(?:\?v=[^"]*)?">|<script type="module" src="/assets/nav\.mjs(?:\?v=[^"]*)?"></script>',lambda m: '' if filename in m[0] else m[0],s)
         s=s.replace(closing,tag.format(version=version)+closing,1)
+    # Fixed art should arrive before the reader encounters it. Use one
+    # orientation-matched request and the same exact URL used by CSS.
+    art = {
+        '': ('capital-currents.webp','capital-currents-portrait.webp?v=6dfd017e1186'),
+        'curves': ('yield-arcs.webp','yield-arcs-portrait.webp?v=a8eeb252546c'),
+        'bonds': ('bond-time-landscape.webp?v=4d8743fc8c7e','bond-time-portrait.webp?v=7fdb51f247a6'),
+        'cross-border': ('tic-tides-landscape.webp?v=c25e13438c43','tic-tides-portrait.webp?v=56abe3708faf'),
+        'equities': ('equity-orchard-landscape.webp?v=afba146bab04','equity-orchard-portrait.webp?v=3a3d758f178c'),
+        'flows': ('flow-river-landscape.webp?v=6a932f8f9fba','flow-river-portrait.webp?v=9677966edf50'),
+        'futures': ('futures-covenant-landscape.webp?v=b453da3dc3d2','futures-covenant-portrait.webp?v=3fb18867546a'),
+        'methodology': ('method-measure-landscape.webp?v=e6fff3145431','method-measure-portrait.webp?v=8a07f87a984c'),
+        'options': ('option-futures-landscape.webp?v=2b57907f6a18','option-futures-portrait.webp?v=2cfc8d23829d'),
+        'portfolio': ('portfolio-sky-landscape.webp?v=136ad54fe07b','portfolio-sky-portrait.webp?v=cd0390c5c603'),
+    }
+    # Remove only this owned presentation layer and its previous homepage preload.
+    s=re.sub(r'<link rel="preload" as="image" href="/assets/capital-currents\.webp">|<link data-market-art="[^"]+"[^>]*>|<link rel="stylesheet" href="/assets/exhibition-polish\.css(?:\?v=[^"]*)?">','',s)
+    version=hashlib.sha256((root/'assets/exhibition-polish.css').read_bytes()).hexdigest()[:12]
+    tags=''.join(f'<link data-market-art="{orientation}" rel="preload" as="image" href="/assets/{asset}" media="(orientation: {orientation})">' for orientation,asset in zip(('landscape','portrait'),art[route]))
+    # Put image hints early, before render-blocking stylesheet requests.
+    s=s.replace('<head>','<head>'+tags,1)
+    s=s.replace('</head>',f'<link rel="stylesheet" href="/assets/exhibition-polish.css?v={version}"></head>',1)
     return s.strip()+'\n'
 for route in routes:
     p=root/route/'index.html'
