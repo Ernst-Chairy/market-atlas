@@ -1,5 +1,5 @@
 """Native method catalogue must agree with every public pinned dataset."""
-import importlib.util,unittest
+import importlib.util,unittest,hashlib
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin,urlparse
@@ -33,6 +33,12 @@ class EvidenceIndexTests(unittest.TestCase):
             items=[x for x in p.links if x.get('data-evidence-link')=='study']
             downloads=[x for x in p.links if x.get('data-evidence-link')=='download']
             self.assertEqual(len(items),19);self.assertEqual(len(downloads),23)
+            self.assertTrue({'evidence-search','evidence-query','evidence-category','evidence-reset','evidence-count','evidence-empty'}<=p.ids)
+            self.assertIn('id="evidence-search" role="search"',doc.read_text())
+            for ext in ('css','mjs'):
+                asset=ROOT/'docs/assets'/('evidence-search.'+ext)
+                self.assertIn('/assets/'+asset.name+'?v='+hashlib.sha256(asset.read_bytes()).hexdigest()[:12],doc.read_text())
+            self.assertIn('aria-live="polite"',doc.read_text())
             self.assertNotIn('All current figures are original synthetic teaching examples.',doc.read_text())
             for item in items:
                 url=urlparse(urljoin('https://finance.light-year.space/'+prefix+'methodology/',item['href']))

@@ -4,7 +4,7 @@ Bilingual explanatory text is reviewed, not inferred. The checks deliberately
 reject mismatched scope/counts so a refreshed source cannot silently leave its
 catalogue stale. Run this before scripts/editions.py when changing the index.
 """
-import argparse,csv,html,re
+import argparse,csv,html,re,hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DOCS=ROOT/'docs'
@@ -144,15 +144,26 @@ def block():
         rows.append(f'<section class="evidence-group" id="evidence-{gid}">'+pair('h3',(zh,en))+pair('p',(zd,ed),' class="evidence-group-intro"')+'<ol class="evidence-rows">'+'\n'.join(body)+'</ol></section>')
     output=BEGIN+'\n<section class="evidence-index" id="evidence-index" aria-labelledby="evidence-title">'+pair('span',('固定历史版本 · 非实时','Frozen historical vintages · not live'),' class="evidence-kicker"')+pair('h2',('三、已接入的真实研究证据','3. Published research evidence'),' id="evidence-title"')+pair('p',('十九项研究，二十三份结构化数据下载。资料来自公开官方统计，图表与推导由本项目制作；观察期与发布/提取日不是同一概念。每次更新须重新核对口径和历史修订。','Nineteen studies, twenty-three structured data downloads. The records come from published official statistics, while this project builds the charts and derivations; observation dates differ from publication/retrieval dates. Recheck definitions and historical revisions at each update.'),' class="evidence-intro"')
     output+='<div class="evidence-directory" role="navigation" aria-label="Evidence chapters" data-aria-zh="证据章节目录" data-aria-en="Evidence chapters">'+' '.join(link('#evidence-'+gid,(zh,en)) for gid,zh,en,_,_ in GROUPS)+' '+link('#synthetic-labs',('合成实验','Synthetic labs'))+' '+link('#future-sources',('后续来源','Future sources'))+'</div>'
-    output+='\n'+'\n'.join(rows)+ '</section>\n'+END
+    filters='<div class="evidence-search" id="evidence-search" role="search" aria-label="Search research evidence" data-aria-zh="检索研究证据" data-aria-en="Search research evidence" hidden><label for="evidence-query">'+pair('span',('关键词（研究名称、来源或文件）','Keyword (study, source or file)'))+'<input id="evidence-query" type="search" autocomplete="off" spellcheck="false"></label><label for="evidence-category">'+pair('span',('研究分类','Research category'))+'<select id="evidence-category">'+pair('option',('全部研究','All studies'),' value="all"')+''.join(pair('option',(zh,en),f' value="{gid}"') for gid,zh,en,_,_ in GROUPS)+'</select></label>'+pair('button',('清除筛选','Clear filters'),' id="evidence-reset" type="button"')+'<p class="evidence-count" id="evidence-count" role="status" aria-live="polite" aria-atomic="true"></p></div>'
+    filters+=pair('p',('没有符合筛选条件的研究。试试其他关键词或清除筛选。','No matching research. Try another keyword or clear the filters.'),' class="evidence-empty" id="evidence-empty" hidden')
+    output+=filters+'\n'+'\n'.join(rows)+ '</section>\n'+END
     return output
 def build(check=False):
     content=PAGE.read_text();result=block()
-    if check:
-        assert BEGIN in content and END in content
-        assert result==content[content.index(BEGIN):content.index(END)+len(END)],'Evidence index needs regeneration'
-    else:
-        assert BEGIN in content and END in content
-        PAGE.write_text(re.sub(re.escape(BEGIN)+r'[\s\S]*?'+re.escape(END),lambda _:result,content,count=1))
+    assert BEGIN in content and END in content
+    updated=re.sub(re.escape(BEGIN)+r'[\s\S]*?'+re.escape(END),lambda _:result,content,count=1)
+    # Version the small local filter separately from the approved evidence CSS.
+    for ext in ('css','mjs'):
+        asset='evidence-search.'+ext
+        digest=hashlib.sha256((DOCS/'assets'/asset).read_bytes()).hexdigest()[:12]
+        ref='/assets/'+asset+'?v='+digest
+        pattern=r'<(?:link rel="stylesheet" href|script type="module" src)="/assets/'+re.escape(asset)+r'[^"]*">(?:</script>)?'
+        tag='<link rel="stylesheet" href="'+ref+'">' if ext=='css' else '<script type="module" src="'+ref+'"></script>'
+        if re.search(pattern,updated):updated=re.sub(pattern,lambda _:tag,updated,count=1)
+        else:
+            closing='</head>' if ext=='css' else '</body>'
+            updated=updated.replace(closing,tag+closing,1)
+    if check:assert updated==content,'Evidence index or asset references need regeneration'
+    else:PAGE.write_text(updated)
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args();build(args.check)
