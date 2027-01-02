@@ -35,3 +35,66 @@
  .futures-covenant-room #cot-study .cot-kpis>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25rem .5rem}
  .futures-covenant-room #cot-study .cot-kpis>div small:last-child{grid-column:1/-1}
 }
+/* The balance of positions: paired same-market net contracts cross a shared
+   zero line. Not flow, not volume, and never a cross-market capital total. */
+.futures-covenant-room #cot-study .cot-chapter{font:700 clamp(2.4rem,4.5vw,3.75rem)/1.1 var(--market-display-en,Georgia,serif);color:#e8c9a6;margin:0 0 .7rem}
+html:lang(zh) .futures-covenant-room #cot-study .cot-chapter{font:400 clamp(1.8rem,3.3vw,2.6rem)/1.4 var(--research-serif,serif);letter-spacing:.16em}
+.futures-covenant-room #cot-study .cot-reading-title{font:500 clamp(1.1rem,2vw,1.48rem)/1.4 var(--research-serif,Georgia,serif);color:#e8d2b5;border-top:1px solid #c7b99d64;margin:1.5rem 0 .6rem;padding-top:.85rem}
+.futures-covenant-room #cot-study .cot-controls select{min-height:44px}
+.futures-covenant-room #cot-study .cot-kpis{gap:0;margin:.5rem 0 1.5rem;border-bottom:1px solid #c7b99d56}
+.futures-covenant-room #cot-study .cot-kpis>div{border-top:0;border-right:1px solid #c7b99d38;padding:.65rem clamp(.65rem,1.6vw,1.2rem)}
+.futures-covenant-room #cot-study .cot-kpis>div:last-child{border-right:0}
+.futures-covenant-room #cot-study .cot-kpis output{font:500 clamp(1.5rem,3vw,2.25rem)/1.3 var(--research-serif,Georgia,serif);font-variant-numeric:tabular-nums;margin:.3rem 0}
+.futures-covenant-room #cot-study .cot-reference-value{margin:.25rem 0;color:#eee0cd}
+.futures-covenant-room #cot-study .cot-balance-note{font-size:.86rem;color:#d9e2ee;line-height:1.65}
+.futures-covenant-room #cot-study #cot-balance-axis{display:flex;justify-content:space-between;gap:.35rem;font-size:.77rem;color:#dce4ed;font-variant-numeric:tabular-nums;border-block:1px solid #b4c6d15f;padding:.4rem .3rem;margin:.5rem 0}
+.futures-covenant-room #cot-study .cot-balance-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.15rem 1.2rem;align-items:baseline;padding:.6rem .35rem;border-bottom:1px solid #b1c6d13f}
+.futures-covenant-room #cot-study .cot-balance-row>button{grid-row:span 2;text-align:left;align-self:center;min-height:44px;min-width:0;padding:.45rem .35rem;border-radius:2px;background:transparent!important;border:1px solid #b1c5d340!important;color:#e3e8ee;font-size:.85rem;white-space:normal}
+.futures-covenant-room #cot-study .cot-balance-row>button[aria-pressed=true]{background:#bba48022!important;border-color:#e2c5a2!important;color:#f1ddc0}
+.futures-covenant-room #cot-study .cot-net-track{display:grid;grid-template-columns:auto minmax(0,1fr) 5.9rem;gap:.45rem;align-items:center;font-size:.83rem;min-width:0;font-variant-numeric:tabular-nums}
+.futures-covenant-room #cot-study .cot-net-track output{text-align:right;color:#eef0f5;white-space:nowrap}
+.futures-covenant-room #cot-study .cot-track{position:relative;display:block;height:12px;background:#becad51a;isolation:isolate}
+.futures-covenant-room #cot-study .cot-track::after{content:"";position:absolute;inset:-2px auto -2px 50%;width:1px;background:#e5ccb0;z-index:1}
+.futures-covenant-room #cot-study .cot-track i{position:absolute;top:0;height:100%;background:#abd0dd}
+.futures-covenant-room #cot-study .cot-track i[data-sign=negative]{background:#d9a383}
+.futures-covenant-room #cot-study .cot-net-track[data-period=B] .cot-track i[data-sign=positive]{background:repeating-linear-gradient(135deg,#abd0dd 0 3px,#54798c 3px 5px)}
+.futures-covenant-room #cot-study .cot-net-track[data-period=B] .cot-track i[data-sign=negative]{background:repeating-linear-gradient(135deg,#d9a383 0 3px,#885e4f 3px 5px)}
+.futures-covenant-room #cot-study #cot-balance-sum{font-size:.84rem;color:#e6cba8;font-variant-numeric:tabular-nums;margin:.5rem 0}
+.futures-covenant-room #cot-study .cot-plots>div{border-top:1px solid #b3c9db5c;min-width:0;background:linear-gradient(130deg,#111c34c9,#152b426a)}
+.futures-covenant-room #cot-study .cot-legend{font:500 clamp(.86rem,1.55vw,1.05rem)/1.45 var(--research-serif,Georgia,serif);margin:.6rem .65rem;color:#e3dece;min-height:2.1rem}
+.futures-covenant-room #cot-study .cot-legend::before{width:1.5rem;height:0;background:none;border-top:2px solid var(--trace)}
+.futures-covenant-room #cot-study .cot-plots>div:nth-child(2) .cot-legend::before{border-top-style:dashed}
+.futures-covenant-room #cot-study :is(#cot-net-chart,#cot-share-chart){background:transparent}
+.futures-covenant-room #cot-study .cot-marker-note{font-size:.82rem;color:#e3d8c0;border-left:2px solid #c5af8b;padding-left:.65rem;margin:1rem 0}
+.futures-covenant-room #cot-study .cot-table{min-width:0;width:100%;table-layout:auto}
+.futures-covenant-room #cot-study .cot-table :is(th,td){white-space:normal;overflow-wrap:anywhere}
+.futures-covenant-room #cot-study .cot-table-wrap{border-block:1px solid #bec7d35e}
+.futures-covenant-room #cot-study :is(button,select,a,.cot-table-wrap):focus-visible{outline:2px solid #efd7ac;outline-offset:3px}
+@media(max-width:1000px){
+ .futures-covenant-room #cot-study .cot-table,.futures-covenant-room #cot-study .cot-table tbody{display:block;width:100%;min-width:0}
+ .futures-covenant-room #cot-study .cot-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .futures-covenant-room #cot-study .cot-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem .6rem;border-bottom:1px solid #a0b5c752;padding:.6rem}
+ .futures-covenant-room #cot-study .cot-table tr>th{grid-column:1/-1;color:#eddfc6;font-size:.96rem}
+ .futures-covenant-room #cot-study .cot-table :is(th,td){display:block;white-space:normal;overflow-wrap:anywhere;text-align:left;border:0;padding:.12rem 0;font-size:.85rem}
+ .futures-covenant-room #cot-study .cot-table td::before{content:attr(data-label);display:block;color:#cdd8e6;font-size:.73rem}
+ .futures-covenant-room #cot-study .cot-table tr>td:last-child{grid-column:1/-1}
+ .futures-covenant-room #cot-study .cot-table-wrap{max-height:560px;overflow:auto}
+}
+@media(max-width:640px){
+ .futures-covenant-room #cot-study .cot-balance-row{grid-template-columns:1fr;gap:.22rem;padding:.5rem .1rem}
+ .futures-covenant-room #cot-study .cot-balance-row>button{grid-row:auto;min-height:44px}
+ .futures-covenant-room #cot-study .cot-net-track{grid-template-columns:auto minmax(0,1fr) 5.4rem;gap:.35rem;font-size:.78rem}
+ .futures-covenant-room #cot-study .cot-kpis{grid-template-columns:1fr}
+ .futures-covenant-room #cot-study .cot-kpis>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .5rem;border-right:0;border-top:1px solid #c7b99d38;padding:.55rem .15rem}
+ .futures-covenant-room #cot-study .cot-kpis>div small:not(:first-child){grid-column:1/-1}
+ .futures-covenant-room #cot-study .cot-kpis output{font-size:1.5rem}
+}
+.futures-covenant-room #cot-study #cot-balance-axis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:end;gap:.2rem 1.2rem;padding:.4rem .35rem}
+.futures-covenant-room #cot-study .cot-axis-grid{display:grid;grid-template-columns:auto minmax(0,1fr) 5.9rem;gap:.45rem;align-items:center;font-size:.83rem}
+.futures-covenant-room #cot-study .cot-axis-grid>span:first-child{visibility:hidden}
+.futures-covenant-room #cot-study .cot-axis-labels{display:flex;justify-content:space-between;gap:.2rem;min-width:0;font-size:.72rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:640px){
+ .futures-covenant-room #cot-study #cot-balance-axis{grid-template-columns:1fr;padding:.4rem .1rem}
+ .futures-covenant-room #cot-study .cot-axis-grid{grid-template-columns:auto minmax(0,1fr) 5.4rem;gap:.35rem;font-size:.78rem}
+ .futures-covenant-room #cot-study .cot-axis-labels{font-size:.66rem}
+}
