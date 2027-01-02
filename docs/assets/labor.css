@@ -1,0 +1,12 @@
+#labor-study .labor-controls{display:flex;align-items:end;gap:.8rem;flex-wrap:wrap}
+#labor-study .labor-controls label{flex:1 1 14rem;min-width:0}
+#labor-study select{width:100%}
+#labor-study .labor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;margin:1.2rem 0}
+#labor-study .labor-grid>div,#labor-study .labor-identity>div{border-top:1px solid #b8cddd55;padding:.8rem 0}
+#labor-study .labor-grid output,#labor-study .labor-identity output{display:block;color:#e7cfac;font:clamp(1.35rem,3vw,2rem)/1.5 Georgia,serif}
+#labor-study .labor-grid small,#labor-study .labor-identity small{display:block}
+#labor-study svg{display:block;width:100%;height:auto;background:#0b152a4d}
+#labor-study figure{margin:1.2rem 0}
+#labor-study figcaption{font-size:.9rem;color:#d5e3f0}
+#labor-study .labor-identity{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media(max-width:520px){#labor-study .labor-grid,#labor-study .labor-identity{grid-template-columns:1fr;gap:.3rem}}

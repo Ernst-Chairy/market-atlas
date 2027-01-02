@@ -1,6 +1,6 @@
 # Data notes · 数据说明
 
-Market Atlas now contains six independently labelled original synthetic calculation labs and sixteen official historical research entries. The [method evidence index](https://finance.light-year.space/methodology/#evidence-index) ([中文](https://finance.light-year.space/zh/methodology/#evidence-index)) links the corresponding studies, dates, coverage, source limits and eighteen static CSV downloads. Published stock levels, transactions, yields, price-index changes, contract counts and survey estimates are different phenomena. None is a live quote or forecast.
+Market Atlas now contains six independently labelled original synthetic calculation labs and seventeen official historical research entries. The [method evidence index](https://finance.light-year.space/methodology/#evidence-index) ([中文](https://finance.light-year.space/zh/methodology/#evidence-index)) links the corresponding studies, dates, coverage, source limits and nineteen static CSV downloads. Published stock levels, transactions, yields, price-index changes, contract counts and survey estimates are different phenomena. None is a live quote or forecast.
 
 市场图谱既有原创合成计算实验，也有分开呈现的固定版本官方历史研究；真实数据必须保留观察期、发布/提取日期、币种/单位、统计口径、缺值、许可与修订记录。合成数据不得冒充实际观测，实际观测不等于真实交易或投资回报。
 
@@ -152,3 +152,7 @@ No recession prediction, forecast, causal identification or trading advice.
 ## U.S. Treasury debt balances (Jan 2, 2027 UTC snapshot)
 
 1,251 observed daily rows through Dec 30, 2026; exact cents and two independent source formats reconcile. See [source-specific notes](data/treasury-debt-20270102/README.md).
+
+## BLS CPS labor market (Jan 2, 2027 UTC snapshot)
+
+60 month slots, 58 observed, three consistently seasonally adjusted household-survey rates and comparable-year percentage-point differences. [Source notes](data/bls-labor-20270102/README.md).

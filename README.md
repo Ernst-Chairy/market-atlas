@@ -9,7 +9,7 @@ Market Atlas is an independent research and teaching project within Light-Year. 
 
 ### Published research / 已接入真实研究
 
-The [bilingual evidence index](https://finance.light-year.space/methodology/#evidence-index) ( [中文](https://finance.light-year.space/zh/methodology/#evidence-index) ) lists observation dates, source vintage, frequency, units, limitations, study links and eighteen CSV downloads. See [data notes](DATA.md) and source-specific directories for reproducibility.
+The [bilingual evidence index](https://finance.light-year.space/methodology/#evidence-index) ( [中文](https://finance.light-year.space/zh/methodology/#evidence-index) ) lists observation dates, source vintage, frequency, units, limitations, study links and nineteen CSV downloads. See [data notes](DATA.md) and source-specific directories for reproducibility.
 
 - **Treasury and co-movement / 利率与共同波动** — nominal CMT and observed inversions (1,248 days, 60 month-ends), same-date TIPS real/nominal breakeven proxy, CPI-U trailing inflation vs monthly 5/10Y compensation (60 Treasury months, 57 computable YoY), 7,757 valid Treasury bill quote pairs, 178 completed 2Y/5Y/10Y-original nominal Treasury note auctions and 1,242 paired dollar-index/yield changes (Fed H.10 and Treasury).
 - **Capital accounts / 资本账户** — TIC worldwide aggregate (46 holdings months, 45 comparable transaction months) and five reporting places; Japan MOF designated-investor securities transactions (259 weeks, two independent directions); Fed ETF sector stocks and transactions (59 quarters); U.S. nonfinancial equity issuance/retirement (120 quarters and 393 monthly IPO/SEO observations); H.4.1 Wednesday reserve accounting bridge (261 weeks).
