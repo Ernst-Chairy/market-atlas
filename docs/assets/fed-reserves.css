@@ -31,3 +31,62 @@
 .fed-reserve-download,.fed-reserve-entry,.fed-reserve-study details a{color:#d6c7ad;text-decoration:underline;text-underline-offset:3px}
 .fed-reserve-download{display:inline-block;max-width:100%;overflow-wrap:anywhere;margin-top:12px}
 @media(max-width:760px){.fed-reserve-study{margin:24px 0}.fed-reserve-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.fed-reserve-controls label:last-child{grid-column:1/-1}.fed-reserve-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#reserve-history text{font-size:18px}.fed-reserve-bridge-row{grid-template-columns:minmax(0,1fr) minmax(65px,auto);gap:3px 12px}.fed-reserve-bridge-row svg{grid-column:1/-1;grid-row:2}.fed-reserve-bridge-row output{grid-column:2;grid-row:1}}
+/* A reading register rather than a horizontally cropped financial grid. */
+#fed-reserve-study [hidden]{display:none!important}
+#fed-reserve-study .reserve-kicker{font-family:var(--research-serif,Georgia,serif);font-size:clamp(1.13rem,2.25vw,1.7rem);letter-spacing:.04em;color:#d9c5a4;margin:0 0 .7rem}
+#fed-reserve-study .reserve-identity{border-block:1px solid #b2c4d158;margin:1.4rem 0 2rem;padding:1rem 0}
+#fed-reserve-study .reserve-identity h3,#fed-reserve-study .reserve-ledger-heading,#fed-reserve-study .fed-reserve-bridge h3{font-family:var(--research-serif,Georgia,serif);font-weight:500;color:#e5cfb0;font-size:clamp(1.18rem,2.2vw,1.55rem);margin:0 0 .6rem}
+#fed-reserve-study .reserve-equation{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;flex-wrap:wrap;color:#d7e2eb;margin:.8rem 0}
+#fed-reserve-study .reserve-equation span:first-child{font:clamp(1.4rem,3.15vw,2rem)/1.3 Georgia,serif;color:#ead4b3;white-space:nowrap}
+#fed-reserve-study .reserve-equation span:last-child{font-size:.85rem}
+#fed-reserve-study .reserve-identity p{font-size:.9rem;line-height:1.6}
+#fed-reserve-study .reserve-identity-table{width:100%;table-layout:fixed;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:1rem 0}
+#fed-reserve-study .reserve-identity-table :is(th,td){text-align:right;border-bottom:1px solid #a8bada42;padding:.62rem .5rem;overflow-wrap:anywhere;vertical-align:middle}
+#fed-reserve-study .reserve-identity-table th:first-child{text-align:left;width:42%}
+#fed-reserve-study .reserve-identity-table thead th{background:#17264078;color:#dfc9a9;font-size:.85rem}
+#fed-reserve-study .reserve-identity-table time{display:block;white-space:nowrap;color:#dce3ed;font-size:.88em;font-weight:400}
+#fed-reserve-study .reserve-identity-table [data-identity=reserve]{color:#efe0c3;border-top:2px solid #d7c09f;font-weight:600}
+#fed-reserve-study .reserve-rounding output{font-variant-numeric:tabular-nums;color:#ead4b3;white-space:nowrap}
+#fed-reserve-study .fed-reserve-history{margin:1.3rem 0 1.8rem}
+#fed-reserve-study #reserve-history{height:auto}
+#fed-reserve-study #reserve-history text{font-size:12px}
+#fed-reserve-study .fed-reserve-legend i{border:0;width:20px;height:3px;background:var(--trace)}
+#fed-reserve-study .fed-reserve-legend :is(.reserve-trace-absorb,.reserve-trace-tga){background:repeating-linear-gradient(90deg,var(--trace) 0 6px,transparent 6px 10px)}
+#fed-reserve-study .fed-reserve-legend :is(.reserve-trace-reserve,.reserve-trace-rrp){background:repeating-linear-gradient(90deg,var(--trace) 0 2px,transparent 2px 5px)}
+#fed-reserve-study .fed-reserve-legend .reserve-trace-other{background:repeating-linear-gradient(90deg,var(--trace) 0 9px,transparent 9px 12px,var(--trace) 12px 14px,transparent 14px 17px)}
+#fed-reserve-study .fed-reserve-bridge-row button{display:block;min-width:0;max-width:100%;padding:.5rem .65rem;text-align:left;white-space:normal;color:#dfe9ef;background:transparent;border:1px solid transparent;border-radius:0;line-height:1.35;cursor:pointer}
+#fed-reserve-study .fed-reserve-bridge-row button[aria-pressed=true]{border-left:3px solid #d7c09f;background:#d9c5a416;color:#f1ddbe}
+#fed-reserve-study .fed-reserve-bridge-row button:focus-visible{outline:2px solid #d7c09f;outline-offset:2px}
+#fed-reserve-study .fed-reserve-bridge-row[data-direction=negative] output{color:#efc49e}
+#fed-reserve-study .fed-reserve-bridge-row[data-direction=positive] output{color:#b3e4e8}
+#fed-reserve-study .reserve-inspector{border:1px solid #d7c09f66;border-inline-start:3px solid #d7c09f;margin:1.5rem 0;padding:clamp(.85rem,2vw,1.35rem);background:linear-gradient(110deg,#192a43b3,#112139b3)}
+#fed-reserve-study .reserve-inspector-kicker{font-size:.8rem;letter-spacing:.08em;color:#c4d3df}
+#fed-reserve-study .reserve-inspector h4{margin:.3rem 0 .7rem;color:#e9d3b1;font:clamp(1.12rem,2.2vw,1.5rem)/1.4 var(--research-serif,Georgia,serif)}
+#fed-reserve-study .reserve-inspector dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;gap:0;border-block:1px solid #a8bada42}
+#fed-reserve-study .reserve-inspector dl div{min-width:0;padding:.8rem .55rem}
+#fed-reserve-study .reserve-inspector dl div+div{border-left:1px solid #a8bada42}
+#fed-reserve-study .reserve-inspector dt{font-size:.79rem;color:#cbd7e3;line-height:1.4}
+#fed-reserve-study .reserve-inspector time{display:block;white-space:nowrap;font-variant-numeric:tabular-nums}
+#fed-reserve-study .reserve-inspector dd{margin:.35rem 0 0;color:#e9d3b1;font:clamp(1.14rem,2.4vw,1.6rem)/1.2 Georgia,serif;overflow-wrap:anywhere}
+#fed-reserve-study #reserve-inspector-raw{font-size:.83rem;color:#e9d3b1;margin:.8rem 0 .35rem}
+#fed-reserve-study #reserve-inspector-note{font-size:.93rem;line-height:1.6;margin:.35rem 0 0;color:#d9e3ee}
+#fed-reserve-study .reserve-ledger-heading{margin:1.7rem 0 .7rem}
+#fed-reserve-study .fed-reserve-ledger{overflow:visible;min-width:0}
+#fed-reserve-study .fed-reserve-ledger table{min-width:0;table-layout:fixed}
+#fed-reserve-study .fed-reserve-ledger table th:first-child{width:40%}
+#fed-reserve-study .fed-reserve-ledger :is(th,td){white-space:normal;overflow-wrap:anywhere}
+#fed-reserve-study .fed-reserve-ledger .reserve-mobile-label{display:none}
+@media(max-width:680px){
+ #fed-reserve-study .reserve-identity-table :is(th,td){padding:.5rem .2rem;font-size:.78rem}
+ #fed-reserve-study .reserve-identity-table th:first-child{width:44%}
+ #fed-reserve-study .reserve-inspector dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #fed-reserve-study .reserve-inspector dl div:nth-child(3){border-left:0}
+ #fed-reserve-study .reserve-inspector dl div:nth-child(n+3){border-top:1px solid #a8bada42}
+ #fed-reserve-study .fed-reserve-ledger table,#fed-reserve-study .fed-reserve-ledger tbody,#fed-reserve-study .fed-reserve-ledger tr{display:block;width:100%}
+ #fed-reserve-study .fed-reserve-ledger thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #fed-reserve-study .fed-reserve-ledger tbody tr{padding:.6rem 0 .9rem;border-bottom:1px solid #a8bada55}
+ #fed-reserve-study .fed-reserve-ledger tbody th:first-child{display:block;width:auto;padding:.5rem 0;border:0;background:transparent;color:#e4d2b5;font-size:.94rem}
+ #fed-reserve-study .fed-reserve-ledger td{display:flex;justify-content:space-between;gap:.8rem;align-items:baseline;border:0;padding:.32rem 0;font-size:.9rem}
+ #fed-reserve-study .fed-reserve-ledger .reserve-mobile-label{display:inline-block;color:#bfcbd9;font-size:.79rem;text-align:left;white-space:nowrap}
+ #fed-reserve-study .fed-reserve-ledger tr[data-level=reserve]{border-top:1px solid #d8bfa0;border-bottom:1px solid #d8bfa0;color:#ead4b3}
+}

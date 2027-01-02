@@ -10,6 +10,7 @@ import {verifyCotBalance} from './cot-balance-browser.mjs';
 import {verifySupplyRoutes} from './eia-supply-routes-browser.mjs';
 import {verifyDebtRegister} from './debt-register-browser.mjs';
 import {verifyCpiHorizons} from './cpi-horizons-browser.mjs';
+import {verifyReserveHinge} from './fed-reserve-hinge-browser.mjs';
 import {mkdir,stat} from 'node:fs/promises';
 import path from 'node:path';
 const base = process.env.SITE_URL || 'http://127.0.0.1:8000/';
@@ -1325,5 +1326,6 @@ try {
   await verifySupplyRoutes(browser,base);
   await verifyDebtRegister(browser,base);
   await verifyCpiHorizons(browser,base);
+  await verifyReserveHinge(browser,base);
 } finally {await browser.close()}
 console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, historical Treasury curves, futures margin, language persistence, 10 pages, including the portfolio risk lab and option expiration, passed.');
