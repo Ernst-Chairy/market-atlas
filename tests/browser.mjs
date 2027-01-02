@@ -628,6 +628,16 @@ try {
         assert.deepEqual(await page.locator('#research-chapters a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),ids.map(x=>'#'+x));
         assert.equal(await page.locator('.chapter-return a').count(),ids.length);
         assert.equal(await page.locator('#research-chapters').evaluate(e=>getComputedStyle(e).position),'static');
+        // Verify a font-independent chevron and the readable translucent index veil.
+        const indexArt=await page.locator('#research-chapters').evaluate(index=>{
+          const marker=index.querySelector('.chapter-arrow'),markerStyle=getComputedStyle(marker),etch=getComputedStyle(marker,'::before');
+          return {veil:getComputedStyle(index).backgroundImage,markerSize:markerStyle.fontSize,
+            etchWidth:parseFloat(etch.borderRightWidth),etchHeight:parseFloat(etch.height),bounds:marker.getBoundingClientRect().width};
+        });
+        assert.match(indexArt.veil,/linear-gradient/);
+        assert.equal(indexArt.markerSize,'0px');
+        assert.ok(indexArt.etchWidth>=1&&indexArt.etchHeight>=5&&indexArt.bounds>10);
+
         await page.waitForFunction(()=>document.documentElement.style.getPropertyValue('--market-reading-edge')!=='');
         if(room==='flows'){
           await page.selectOption('#scenario','falling');
