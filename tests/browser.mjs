@@ -24,6 +24,26 @@ async function verifyReadingEdge(page){
   await page.waitForFunction(()=>!document.querySelector('[data-market-reading-edge]'));
 }
 
+async function verifyExhibitionType(page,lang){
+  const family=lang==='zh'?'Market Exhibition Script':'Market Navigation Tangerine';
+  const result=await page.evaluate(async family=>{
+    const title=document.querySelector('main h1'),style=getComputedStyle(title);
+    const font=style.fontWeight+' '+style.fontSize+' "'+family+'"';
+    const loaded=await document.fonts.load(font,title.textContent);
+    const box=title.getBoundingClientRect(),range=document.createRange();
+    range.selectNodeContents(title);
+    const acceptable=[...range.getClientRects()].every(r=>r.left>=box.left-2&&r.right<=box.right+2&&r.left>=-1&&r.right<=innerWidth+1);
+    const links=[...document.querySelectorAll('link[data-market-art]')];
+    const matching=links.filter(l=>matchMedia(l.media).matches);
+    const paint=document.querySelector('[class$="-paint"]')||document.body;
+    const image=paint===document.body?getComputedStyle(paint,'::before').backgroundImage:getComputedStyle(paint).backgroundImage;
+    const expected=matching.length===1&&image.includes(new URL(matching[0].href).pathname);
+    return {family:style.fontFamily.includes(family),loaded:loaded.length>0&&document.fonts.check(font,title.textContent),acceptable,
+      hints:links.length===2&&matching.length===1,expected};
+  },family);
+  assert.deepEqual(result,{family:true,loaded:true,acceptable:true,hints:true,expected:true},await page.title());
+}
+
 const browser = await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:["--no-sandbox","--disable-dev-shm-usage"]}:{})});
 try {
   await mkdir('test-results',{recursive:true});
@@ -83,7 +103,8 @@ try {
       assert.deepEqual(await view.locator('#labs .lab').evaluateAll(a=>a.map(e=>e.getAttribute('href'))),['flows/','bonds/','equities/','futures/','options/','portfolio/']);
       assert.equal(await view.locator('#method a').getAttribute('href'),'methodology/');
       assert.match(await view.locator('.cross-strip p').innerText(),lang==='zh'?/2026年10月/:/Oct 2026/);
-      assert.equal(await view.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage.includes('/assets/capital-currents.webp')),true);
+      assert.equal(await view.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage.includes(matchMedia('(orientation: portrait)').matches?'/assets/capital-currents-portrait.webp':'/assets/capital-currents.webp')),true);
+      await verifyExhibitionType(view,lang);
       assert.equal(await view.locator('#motion').getAttribute('aria-pressed'),'true');
       assert.equal(await view.locator('#labs .labs').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),width<=760?1:2);
       assert.equal(await view.locator('.market-illustration img').evaluate(async i=>{await i.decode();const r=i.getBoundingClientRect();return i.naturalWidth===1774&&i.naturalHeight===887&&Math.abs(r.width/r.height-2)<.025&&getComputedStyle(i).objectFit==='contain'}),true);
@@ -469,9 +490,10 @@ try {
         assert.equal((await page.goto(new URL(route,base).href)).status(),200);
         assert.equal(await page.locator('html').getAttribute('lang'),lang==='zh'?'zh-Hans':'en');
         await page.evaluate(()=>document.fonts.ready);
+        await verifyExhibitionType(page,lang);
         if(room==='curves'){
           assert.ok(await page.locator('body.curve-room').count());
-          assert.match(await page.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage),/yield-arcs\.webp/);
+          assert.match(await page.evaluate(()=>getComputedStyle(document.body,'::before').backgroundImage),width<900?/yield-arcs-portrait\.webp/:/yield-arcs\.webp/);
           assert.equal(await page.locator('#yield-atmosphere').evaluate(e=>getComputedStyle(e).position),'fixed');
           assert.equal(await page.locator('#curve-motion').getAttribute('aria-pressed'),'true');
         }else if(room==='bonds'){
