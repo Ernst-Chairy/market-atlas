@@ -32,6 +32,11 @@ period=('2022-01 至 2026-12 · 60国债月 / 57可算CPI同比 · BLS 2027-01-0
 measure=('BLS美国城市平均CPI-U非季调、全项目/核心，同月去年指数计算同比百分比；国债取每月最后真实公布日5/10年名义减实际，基点。三个同比缺值不补，CPI发布晚于观察月，期限与含义不一致，不是预测或回测。','BLS U.S. city average NSA CPI-U headline and core, exact same-calendar-month prior-year comparison in percent; last actual Treasury publication per month, 5/10Y nominal minus real in bp. Three YoY gaps preserved, CPI released after observation month, different horizons and measures; not a forecast or backtest.'),
 sources=[('BLS原始系列与发布','BLS series and release','https://www.bls.gov/news.release/archives/cpi_12102026.htm'),('10月同比说明','October YoY notice','https://www.bls.gov/cpi/notices/2026/12m-changes-202610.htm')],
 files=[('bls-cpi-comparison.csv','月度对照CSV','Monthly comparison CSV',60,'month','2022-01','2026-12')]),
+dict(key='bls-labor',group='rates',title=('劳动力市场三项月度指标','Three monthly labor-market measures'),target='../curves/#labor-study',
+period=('2022-01 至 2026-12 · 60历月槽位 / 58实际观测 · BLS 2027-01-02提取','2022-01 to 2026-12 · 60 calendar slots / 58 observed months · BLS Jan 2, 2027 extract'),
+measure=('BLS CPS住户调查季调失业率、参与率及就业人口比，分母不同，原值百分比；同比为百分点差。2025-10缺报、2026-12待公布、2026-10同比缺基期；推算与公布就业人口比差额不解释为未观测人群。','BLS CPS seasonally adjusted unemployment, participation and employment-population rates, different denominators and original percentages; YoY is a percentage-point change. October 2025 missing, December 2026 unpublished, October 2026 YoY unavailable. Implied vs reported employment/population difference is not an unmeasured population.'),
+sources=[('BLS 2026-12-04发布','BLS Dec 4, 2026 release','https://www.bls.gov/news.release/archives/empsit_12042026.htm'),('停摆影响说明','Shutdown collection note','https://www.bls.gov/cps/methods/2025-federal-government-shutdown-impact-cps.htm')],
+files=[('bls-labor-monthly.csv','月度劳动力CSV','Monthly labor CSV',60,'month','2022-01','2026-12')]),
 dict(key='treasury-bills',group='rates',title=('国库券的两种报价','Two Treasury bill quote conventions'),target='../curves/#bill-study',
 period=('2022-01-03 至 2026-12-31 · 7 个期限类别 / 8,736 个位置 · 7,757 个完整配对，979 缺报','2022-01-03 to 2026-12-31 · 7 tenor categories / 8,736 slots · 7,757 pairs, 979 unavailable'),
 measure=('银行贴现率与票息等价收益率，CSV 为基点；两种分母与年化口径不同。新增短期限不回填；报价差不是投资收益或实际成交价。','Bank discount and coupon-equivalent yields, CSV in bp; denominators and annual conventions differ. Newly introduced tenors are not backfilled; quote gaps are not returns or executed prices.'),
@@ -103,7 +108,7 @@ def pair(tag,words,attrs=''):
 def link(url,words,download=False,kind=''):
     return pair('a',words,f' href="{html.escape(url,quote=True)}"'+(' download' if download else '')+(f' data-evidence-link="{kind}"' if kind else ''))
 def check_sources():
-    assert len(RECORDS)==16
+    assert len(RECORDS)==17
     seen=set()
     for r in RECORDS:
         route,_,anchor=r['target'].partition('#');page=route.removeprefix('../')+'index.html'
@@ -114,7 +119,7 @@ def check_sources():
             assert filename not in seen;seen.add(filename)
             with (DOCS/'assets'/filename).open() as f:rows=list(csv.DictReader(f))
             assert len(rows)==count and min(x[field] for x in rows)==first and max(x[field] for x in rows)==last,filename
-    assert len(seen)==18
+    assert len(seen)==19
     assert seen=={x.name for x in (DOCS/'assets').glob('*.csv')},'Catalogue must cover every public data CSV'
 def block():
     check_sources()
@@ -127,7 +132,7 @@ def block():
             actions += [link(s[2],(s[0],s[1]),kind='source') for s in r['sources']]
             body.append('<li class="evidence-row" data-evidence-key="'+r['key']+'"><div class="evidence-row-title">'+pair('h4',r['title'])+pair('p',r['period'],' class="evidence-period"')+'</div><div class="evidence-row-content">'+pair('p',r['measure'])+'<div class="evidence-actions">'+' '.join(actions)+'</div></div></li>')
         rows.append(f'<section class="evidence-group" id="evidence-{gid}">'+pair('h3',(zh,en))+pair('p',(zd,ed),' class="evidence-group-intro"')+'<ol class="evidence-rows">'+'\n'.join(body)+'</ol></section>')
-    output=BEGIN+'\n<section class="evidence-index" id="evidence-index" aria-labelledby="evidence-title">'+pair('span',('固定历史版本 · 非实时','Frozen historical vintages · not live'),' class="evidence-kicker"')+pair('h2',('三、已接入的真实研究证据','3. Published research evidence'),' id="evidence-title"')+pair('p',('十六项研究，十八份结构化数据下载。资料来自公开官方统计，图表与推导由本项目制作；观察期与发布/提取日不是同一概念。每次更新须重新核对口径和历史修订。','Sixteen studies, eighteen structured data downloads. The records come from published official statistics, while this project builds the charts and derivations; observation dates differ from publication/retrieval dates. Recheck definitions and historical revisions at each update.'),' class="evidence-intro"')
+    output=BEGIN+'\n<section class="evidence-index" id="evidence-index" aria-labelledby="evidence-title">'+pair('span',('固定历史版本 · 非实时','Frozen historical vintages · not live'),' class="evidence-kicker"')+pair('h2',('三、已接入的真实研究证据','3. Published research evidence'),' id="evidence-title"')+pair('p',('十七项研究，十九份结构化数据下载。资料来自公开官方统计，图表与推导由本项目制作；观察期与发布/提取日不是同一概念。每次更新须重新核对口径和历史修订。','Seventeen studies, nineteen structured data downloads. The records come from published official statistics, while this project builds the charts and derivations; observation dates differ from publication/retrieval dates. Recheck definitions and historical revisions at each update.'),' class="evidence-intro"')
     output+='<div class="evidence-directory" role="navigation" aria-label="Evidence chapters" data-aria-zh="证据章节目录" data-aria-en="Evidence chapters">'+' '.join(link('#evidence-'+gid,(zh,en)) for gid,zh,en,_,_ in GROUPS)+' '+link('#synthetic-labs',('合成实验','Synthetic labs'))+' '+link('#future-sources',('后续来源','Future sources'))+'</div>'
     output+='\n'+'\n'.join(rows)+ '</section>\n'+END
     return output

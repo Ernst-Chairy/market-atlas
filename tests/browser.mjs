@@ -277,8 +277,8 @@ try {
     await page.setViewportSize({width:height,height:width});
     assert.match(await asset(),width<height?/method-measure-landscape\.webp/:/method-measure-portrait\.webp/);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
-    assert.equal(await page.locator('.evidence-row').count(),16);
-    assert.equal(await page.locator('[data-evidence-link=download]').count(),18);
+    assert.equal(await page.locator('.evidence-row').count(),17);
+    assert.equal(await page.locator('[data-evidence-link=download]').count(),19);
     assert.equal(await page.locator('#synthetic-labs a').count(),6);
     assert.equal(await page.locator('#future-sources a').count(),1);
     await page.locator('a.evidence-entry').click();
@@ -763,6 +763,19 @@ try {
     await page.locator('#language').click();await page.click('#cpi-reset');
     assert.equal(await value('cpi-h'),'3.68%');assert.match(await value('cpi-p'),/^2.15/);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+    assert.equal(await page.locator('#labor-month option').count(),60);
+    assert.deepEqual(await Promise.all(['unemployment','participation','employment'].map(k=>value('labor-'+k))),['4.0%','61.8%','59.3%']);
+    assert.equal(await value('labor-yoy-unemployment'),'−0.5 pp');assert.equal(await value('labor-implied'),'59.3280%');assert.equal(await value('labor-residual'),'−0.0280 pp');
+    assert.equal(await page.locator('#labor-population-chart path[data-series]').count(),2);
+    assert.equal((await page.locator('#labor-unemployment-chart path[data-series]').getAttribute('d')).match(/M/g).length,2);
+    await page.selectOption('#labor-month','2025-10');assert.equal(await value('labor-unemployment'),'—');
+    assert.equal(await page.locator('#labor-population-chart circle[data-marker]').count(),0);
+    await page.selectOption('#labor-month','2026-10');assert.equal(await value('labor-unemployment'),'4.1%');assert.equal(await value('labor-yoy-unemployment'),'—');
+    await page.selectOption('#labor-month','2026-12');assert.equal(await value('labor-participation'),'—');assert.equal(await value('labor-residual'),'—');
+    await page.click('#language');assert.equal(await page.locator('#labor-month').inputValue(),'2026-12');assert.match(await value('labor-status'),/尚未公布/);
+    await page.click('#language');await page.click('#labor-reset');assert.equal(await value('labor-employment'),'59.3%');
+    const laborCsv=await page.request.get(new URL('assets/bls-labor-monthly.csv',base).href);
+    assert.equal(laborCsv.status(),200);assert.equal((await laborCsv.text()).trim().split('\n').length,61);
     const cpiCsv=await page.request.get(new URL('assets/bls-cpi-comparison.csv',base).href);
     assert.equal(cpiCsv.status(),200);assert.equal((await cpiCsv.text()).trim().split('\n').length,61);
     // Distinct official Treasury bill quotations, not CMTs or TIPS.
