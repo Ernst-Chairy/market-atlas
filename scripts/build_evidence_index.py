@@ -77,6 +77,11 @@ period=('2022-01-05 至 2026-12-30 · 261 个完整周三 · H.4.1 12月31日版
 measure=('美联储表1同日非季调余额，美元百万。供应减吸收等于准备金（公布舍入项单列）；其他吸收因素为有符号派生余项，不是实际交易或市场流动性预测。','Fed Table 1 same-day NSA stock levels, USD millions. Supply less absorption equals reserves (publication rounding separated); other absorbing factors are signed derived remainder, not transactions or a liquidity forecast.'),
 sources=[('美联储H.4.1表1','Fed H.4.1 Table 1','https://www.federalreserve.gov/releases/h41/20261231/'),('FRED供应因素','FRED supplying factors','https://fred.stlouisfed.org/series/WTFSRFL')],
 files=[('fed-reserves-weekly.csv','准备金 CSV','Reserves CSV',261,'date','2022-01-05','2026-12-30')]),
+dict(key='treasury-debt',group='capital',title=('美国财政债务余额结构','U.S. federal debt balances'),target='../flows/#treasury-debt-study',
+period=('2022-01-03 至 2026-12-30 · 1,251 公布日 / 60 月 · 2027-01-02 UTC提取','2022-01-03 to 2026-12-30 · 1,251 reporting dates / 60 months · Jan 2, 2027 UTC extract'),
+measure=('美国财政部 Debt to the Penny 原值（美元、美分），公众持有含联储与境外持有人；政府内部持有为联邦政府账户。月度取实际最后公布观测，余额变动并非现金流、赤字或发行。','Treasury Debt to the Penny original dollars and cents; public holdings include Federal Reserve and foreign holders, intragovernmental holdings are federal accounts. Last actual monthly observation; changes in stocks are not cash flows, deficits or issuance.'),
+sources=[('财政部债务原始资料','Treasury Debt to the Penny','https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-outstanding')],
+files=[('treasury-debt-daily.csv','日度原值CSV','Daily source CSV',1251,'record_date','2022-01-03','2026-12-30')]),
 dict(key='cftc-positions',group='commodity',title=('CFTC期货持仓类别','CFTC futures positioning categories'),target='../futures/#cot-study',
 period=('2022-01-04 至 2026-12-28 · 3 市场 × 262 报告日 · 3,930 个市场日类别行','2022-01-04 to 2026-12-28 · 3 markets × 262 report dates · 3,930 market-date-category rows'),
 measure=('CFTC黄金COMEX、WTI NYMEX、玉米CBOT仅期货合约，按合约数和单边未平仓量。报告日非发布日期，改为每周两次的发布节奏及缺报不作回填；净多空不等于美元资金流入或价格。','CFTC COMEX gold, NYMEX WTI, CBOT corn futures-only contracts and single-sided open interest. Report date differs from release; semiweekly transition and absent records are not filled. Net contracts are not dollar flows or prices.'),
@@ -98,7 +103,7 @@ def pair(tag,words,attrs=''):
 def link(url,words,download=False,kind=''):
     return pair('a',words,f' href="{html.escape(url,quote=True)}"'+(' download' if download else '')+(f' data-evidence-link="{kind}"' if kind else ''))
 def check_sources():
-    assert len(RECORDS)==15
+    assert len(RECORDS)==16
     seen=set()
     for r in RECORDS:
         route,_,anchor=r['target'].partition('#');page=route.removeprefix('../')+'index.html'
@@ -109,7 +114,7 @@ def check_sources():
             assert filename not in seen;seen.add(filename)
             with (DOCS/'assets'/filename).open() as f:rows=list(csv.DictReader(f))
             assert len(rows)==count and min(x[field] for x in rows)==first and max(x[field] for x in rows)==last,filename
-    assert len(seen)==17
+    assert len(seen)==18
     assert seen=={x.name for x in (DOCS/'assets').glob('*.csv')},'Catalogue must cover every public data CSV'
 def block():
     check_sources()
@@ -122,7 +127,7 @@ def block():
             actions += [link(s[2],(s[0],s[1]),kind='source') for s in r['sources']]
             body.append('<li class="evidence-row" data-evidence-key="'+r['key']+'"><div class="evidence-row-title">'+pair('h4',r['title'])+pair('p',r['period'],' class="evidence-period"')+'</div><div class="evidence-row-content">'+pair('p',r['measure'])+'<div class="evidence-actions">'+' '.join(actions)+'</div></div></li>')
         rows.append(f'<section class="evidence-group" id="evidence-{gid}">'+pair('h3',(zh,en))+pair('p',(zd,ed),' class="evidence-group-intro"')+'<ol class="evidence-rows">'+'\n'.join(body)+'</ol></section>')
-    output=BEGIN+'\n<section class="evidence-index" id="evidence-index" aria-labelledby="evidence-title">'+pair('span',('固定历史版本 · 非实时','Frozen historical vintages · not live'),' class="evidence-kicker"')+pair('h2',('三、已接入的真实研究证据','3. Published research evidence'),' id="evidence-title"')+pair('p',('十五项研究，十七份结构化数据下载。资料来自公开官方统计，图表与推导由本项目制作；观察期与发布/提取日不是同一概念。每次更新须重新核对口径和历史修订。','Fifteen studies, seventeen structured data downloads. The records come from published official statistics, while this project builds the charts and derivations; observation dates differ from publication/retrieval dates. Recheck definitions and historical revisions at each update.'),' class="evidence-intro"')
+    output=BEGIN+'\n<section class="evidence-index" id="evidence-index" aria-labelledby="evidence-title">'+pair('span',('固定历史版本 · 非实时','Frozen historical vintages · not live'),' class="evidence-kicker"')+pair('h2',('三、已接入的真实研究证据','3. Published research evidence'),' id="evidence-title"')+pair('p',('十六项研究，十八份结构化数据下载。资料来自公开官方统计，图表与推导由本项目制作；观察期与发布/提取日不是同一概念。每次更新须重新核对口径和历史修订。','Sixteen studies, eighteen structured data downloads. The records come from published official statistics, while this project builds the charts and derivations; observation dates differ from publication/retrieval dates. Recheck definitions and historical revisions at each update.'),' class="evidence-intro"')
     output+='<div class="evidence-directory" role="navigation" aria-label="Evidence chapters" data-aria-zh="证据章节目录" data-aria-en="Evidence chapters">'+' '.join(link('#evidence-'+gid,(zh,en)) for gid,zh,en,_,_ in GROUPS)+' '+link('#synthetic-labs',('合成实验','Synthetic labs'))+' '+link('#future-sources',('后续来源','Future sources'))+'</div>'
     output+='\n'+'\n'.join(rows)+ '</section>\n'+END
     return output
