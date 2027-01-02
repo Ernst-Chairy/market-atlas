@@ -400,7 +400,7 @@ try {
     await page.locator('#tide-motion').click();
     await page.evaluate(async()=>{await Promise.all(document.getAnimations().filter(a=>a.animationName==='tide-drift').map(a=>a.ready));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
     const still=await frame(),stillMatrix=await matrix();
-    const header=await page.locator('header').evaluate(e=>getComputedStyle(e).backgroundColor);
+    const header=await page.locator('header.market-nav').evaluate(e=>getComputedStyle(e).backgroundColor);
     assert.equal(header,'rgba(0, 0, 0, 0)');
     await page.waitForTimeout(300);
     assert.equal(await frame(),still);
@@ -463,7 +463,7 @@ try {
     const world=await page.locator('.bond-time-world').boundingBox();
     await page.evaluate(()=>scrollTo(0,document.querySelector('.bond-work').offsetTop));
     assert.deepEqual(await page.locator('.bond-time-world').boundingBox(),world);
-    assert.equal(await page.locator('header').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
+    assert.equal(await page.locator('header.market-nav').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
     assert.equal(await page.locator('#price').innerText(),'1,000.00');
     await page.locator('#zero-bond').click();assert.equal(await page.locator('#macaulay').innerText(),'10.00');
     await page.fill('#yield','0');assert.equal(await page.locator('#price').innerText(),'1,000.00');
@@ -1235,7 +1235,7 @@ try {
     assert.equal(await page.locator('#mof-a').inputValue(),'0');
     assert.equal(await page.locator('#mof-direction-b').inputValue(),'outward');
     assert.equal(await page.locator('#mof-ledger tbody tr').count(),6);
-    assert.equal(await page.locator('header').count(),1);
+    assert.equal(await page.locator('header.market-nav').count(),1);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     const mofCsv=await page.request.get(new URL('assets/japan-mof-weekly.csv',base).href);
     assert.equal(mofCsv.status(),200);assert.equal((await mofCsv.text()).trim().split('\n').length,260);
