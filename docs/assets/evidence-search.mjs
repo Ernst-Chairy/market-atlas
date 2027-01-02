@@ -36,9 +36,22 @@ if(typeof document!=='undefined'){
     category.addEventListener('change',render);reset.addEventListener('click',()=>{clear();query.focus()});
     document.addEventListener('market-language',render);
     // Existing chapter links must never point at a hidden group.
-    const revealGroup=href=>{if(groups.some(g=>'#'+g.id===href))clear()};
-    for(const link of root.querySelectorAll('.evidence-directory a'))link.addEventListener('click',()=>revealGroup(link.getAttribute('href')));
-    addEventListener('hashchange',()=>revealGroup(location.hash));
+    const groupFor=href=>groups.find(g=>'#'+g.id===href);
+    let handledHash=null;
+    for(const link of root.querySelectorAll('.evidence-directory a'))link.addEventListener('click',()=>{
+      const href=link.getAttribute('href');
+      if(!groupFor(href))return;
+      // The later browser hashchange from this native click must not clear
+      // a new query typed immediately after the group became visible.
+      handledHash=href===location.hash?null:href;
+      clear();
+    });
+    addEventListener('hashchange',event=>{
+      const href=new URL(event.newURL).hash;
+      if(href===handledHash){handledHash=null;return}
+      handledHash=null;
+      if(groupFor(href)?.hidden)clear();
+    });
     tools.hidden=false;render();
   }
 }
