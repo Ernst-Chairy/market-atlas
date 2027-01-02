@@ -14,29 +14,40 @@ function plot(key,window,a,b,metric){
  const s=$('etf-'+metric+'-chart'),rows=series(key,window);s.replaceChildren();if(!rows.length)return;
  const nums=rows.map(r=>r[metric]/1000),range=Math.max(1,Math.max(...nums)-Math.min(0,...nums)),base=10**Math.floor(Math.log10(range/4)),step=([1,2,2.5,5,10].find(v=>range/(v*base)<=5)||10)*base;
  const lo=Math.floor(Math.min(0,...nums)/step)*step,hi=Math.max(lo+step,Math.ceil(Math.max(0,...nums)/step)*step);
- const compact=s.clientWidth<600,W=compact?420:635,L=compact?66:72,R=W-19,T=16,B=metric==='stock'?190:150;
- s.setAttribute('viewBox',`0 0 ${W} ${B+38}`);const span=(R-L)/(rows.length-1),x=i=>L+span*i,y=v=>B-(B-T)*(v-lo)/(hi-lo);
- const tick=v=>new Intl.NumberFormat('en-US',{maximumFractionDigits:1,notation:'compact'}).format(v);
- for(let v=lo;v<=hi+step*.1;v+=step){const n=Math.abs(v)<step/100?0:v;el(s,'line',{x1:L,x2:R,y1:y(n),y2:y(n),stroke:n===0?'#d9c09a':'#45617f',opacity:n===0?.7:.4,'stroke-dasharray':n===0?'4 4':'none'});el(s,'text',{x:L-7,y:y(n)+4,'text-anchor':'end','font-size':compact?15:12,fill:'#dae3ef'},tick(n))}
- const color=metric==='stock'?'#badbf1':metric==='nsa'?'#86c9b6':'#e4bd92';
+ const W=Math.max(240,Math.round(s.getBoundingClientRect().width)),compact=W<600,L=compact?57:70,R=W-12,T=36,B=metric==='stock'?(compact?225:270):(compact?195:210);
+ s.setAttribute('viewBox',`0 0 ${W} ${B+36}`);const span=(R-L)/(rows.length-(metric==='stock'?1:0)),x=i=>L+span*(i+(metric==='stock'?0:.5)),y=v=>B-(B-T)*(v-lo)/(hi-lo);
+ const tick=v=>new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(v);
+ for(let v=lo;v<=hi+step*.1;v+=step){const n=Math.abs(v)<step/100?0:v;el(s,'line',{x1:L,x2:R,y1:y(n),y2:y(n),stroke:n===0?'#b8c6d6':'#7994ab',opacity:n===0?.82:.28,'stroke-dasharray':n===0?'none':'2 4'});el(s,'text',{x:L-6,y:y(n)+4,'text-anchor':'end','font-size':12,fill:'#dbe4e9'},tick(n))}
+ const color=metric==='stock'?'#c5e1ef':metric==='nsa'?'#8ccab9':'#e6bd92';
  if(metric==='stock'){
   const d=nums.map((n,i)=>(i?'L':'M')+x(i).toFixed(2)+' '+y(n).toFixed(2)).join(' ');
+  const defs=el(s,'defs'),grad=el(defs,'linearGradient',{id:'etf-water-fill',x1:0,y1:0,x2:0,y2:1,gradientUnits:'objectBoundingBox'});el(grad,'stop',{offset:'0%','stop-color':'#86bbe2','stop-opacity':'.32'});el(grad,'stop',{offset:'100%','stop-color':'#86bbe2','stop-opacity':'.035'});
+  el(s,'path',{d:d+'L'+R+' '+y(0)+'L'+L+' '+y(0)+'Z',fill:'url(#etf-water-fill)'});
   el(s,'path',{d,stroke:color,fill:'none','stroke-width':2.4,'stroke-linejoin':'round','data-series':metric});
  }else{
-  nums.forEach((n,i)=>{const w=Math.min(18,Math.max(2.5,span*.72));const rect=el(s,'rect',{x:x(i)-w/2,y:Math.min(y(0),y(n)),width:w,height:Math.abs(y(n)-y(0)),fill:n<0?'#e0a0ad':color,opacity:.86,'data-quarter':rows[i].quarter});el(rect,'title',{},rows[i].quarter+' · '+bn(rows[i][metric])+' USD bn')});
+  const defs=el(s,'defs'),pattern=el(defs,'pattern',{id:'etf-disposal-'+metric,width:5,height:5,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'});
+  el(pattern,'rect',{width:5,height:5,fill:'#834959'});el(pattern,'line',{x1:0,x2:0,y1:0,y2:5,stroke:'#f2bbc5','stroke-width':2});
+  nums.forEach((n,i)=>{const w=Math.min(18,Math.max(1.5,span*.72));const rect=el(s,'rect',{x:x(i)-w/2,y:Math.min(y(0),y(n)),width:w,height:Math.abs(y(n)-y(0)),fill:n<0?'url(#etf-disposal-'+metric+')':color,opacity:.95,'data-quarter':rows[i].quarter,'data-sign':n<0?'negative':n>0?'positive':'zero'});el(rect,'title',{},rows[i].quarter+' · '+bn(rows[i][metric])+' USD bn'+(metric==='saar'?'/year':''))});
  }
- rows.forEach((r,i)=>{const yr=Number(r.quarter.slice(0,4));if(i===0||(r.quarter.endsWith('Q1')&&(window==='recent'||yr%3===0)))el(s,'text',{x:x(i),y:B+23,'text-anchor':i===0?'start':'middle','font-size':compact?15:12,fill:'#dae3ef'},String(yr))});
+ const ticks=compact?[0,Math.floor((rows.length-1)/2),rows.length-1]:[0,Math.floor((rows.length-1)/4),Math.floor((rows.length-1)/2),Math.floor((rows.length-1)*3/4),rows.length-1];
+ ticks.forEach((i,j)=>el(s,'text',{x:x(i),y:B+22,'text-anchor':j===0?'start':j===ticks.length-1?'end':'middle','font-size':12,fill:'#dbe4e9'},rows[i].quarter.replace(':',' ')));
  [b,a].forEach((q,j)=>{const i=rows.findIndex(r=>r.quarter===q);if(i<0)return;
-  el(s,'line',{x1:x(i),x2:x(i),y1:T,y2:B,stroke:j?'#f7e5c7':'#a5b9d7','stroke-dasharray':'3 4',opacity:.87});
-  const dot=el(s,'circle',{cx:x(i),cy:y(nums[i]),r:j?4.5:3,fill:color,stroke:'#141d32','stroke-width':1,'data-marker':j?'A':'B'});el(dot,'title',{},q+' · '+bn(rows[i][metric])+' USD bn');
+  const xx=x(i),yy=y(nums[i]),marker=j?'A':'B';
+  el(s,'line',{x1:xx,x2:xx,y1:T,y2:B,stroke:j?'#f7e5c7':'#a5b9d7','stroke-dasharray':j?'5 3':'2 3',opacity:.87});
+  const dot=j?el(s,'circle',{cx:xx,cy:yy,r:4.5,fill:color,stroke:'#141d32','stroke-width':1.3,'data-marker':marker}):el(s,'path',{d:`M${xx} ${yy-5}l5 5-5 5-5-5Z`,fill:'#15223c',stroke:color,'stroke-width':1.8,'data-marker':marker});
+  el(dot,'title',{},q+' · '+bn(rows[i][metric])+' USD bn'+(metric==='saar'?'/year':''));
+  el(s,'text',{x:Math.min(R-8,Math.max(L+8,xx)),y:j?14:29,'font-size':12,'font-weight':700,'text-anchor':'middle',fill:'#f2e5cb'},marker);
  });
 }
-function cell(tr,txt){const c=document.createElement('td');c.textContent=txt;tr.append(c)}
+function cell(tr,txt,label){const c=document.createElement('td');c.setAttribute('role','cell');const name=document.createElement('span');name.className='etf-field';name.setAttribute('aria-hidden','true');name.textContent=label;const value=document.createElement('span');value.className='etf-value';value.textContent=txt;c.append(name,value);tr.append(c)}
 function composition(q,group){
  const bar=$('etf-composition'),legend=$('etf-composition-legend'),n=labels();bar.replaceChildren();legend.replaceChildren();
  groups[group].forEach((k,i)=>{
-  const o=observation(q,k),seg=document.createElement('span');seg.className='etf-segment';seg.style.setProperty('--segment',colors[i]);seg.style.flexBasis=Math.max(0,o.share)+'%';seg.title=n[k]+': '+pct(o.share);bar.append(seg);
-  const li=document.createElement('li'),dot=document.createElement('i');dot.style.background=colors[i];li.append(dot,document.createTextNode(n[k]+' · '+pct(o.share)));legend.append(li);
+  const o=observation(q,k),seg=document.createElement('span');seg.className='etf-segment';seg.style.setProperty('--segment',colors[i]);seg.style.flexBasis=Math.max(0,o.share)+'%';seg.title=n[k]+': '+pct(o.share);seg.dataset.series=k;bar.append(seg);
+  const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.setAttribute('aria-controls','etf-stock-chart etf-nsa-chart etf-saar-chart etf-rows');button.dataset.series=k;button.setAttribute('aria-pressed',String($('etf-series').value===k));button.style.setProperty('--component',colors[i]);
+  const name=document.createElement('span');name.className='etf-component-name';name.textContent=n[k];const share=document.createElement('strong');share.textContent=pct(o.share);
+  const track=document.createElement('span');track.className='etf-component-track';track.setAttribute('aria-hidden','true');const fill=document.createElement('i');fill.style.width=Math.max(0,o.share)+'%';track.append(fill);button.append(name,share,track);
+  button.addEventListener('click',()=>{$('etf-series').value=k;render();legend.querySelector('button[data-series="'+k+'"]').focus({preventScroll:true})});li.append(button);legend.append(li);
  });
 }
 function residualNote(a,group){
@@ -56,9 +67,9 @@ function render(){
  const tbody=$('etf-rows');tbody.replaceChildren();const n=labels();
  const keys=group==='assets'?['total','debt',...groups.assets]:['total',...groups.objectives];
  for(const k of keys){
-  const o=compare(a,b,k),tr=document.createElement('tr');if(k===key)tr.dataset.selected='true';if(k==='debt')tr.dataset.subtotal='true';
-  const th=document.createElement('th');th.scope='row';th.textContent=n[k];tr.append(th);
-  for(const v of [bn(o.A.stock),bn(o.B.stock),pct(o.A.share),signed(o.A.nsa),signed(o.B.nsa),signed(o.A.saar),signed(o.B.saar)])cell(tr,v);
+  const o=compare(a,b,k),tr=document.createElement('tr');tr.setAttribute('role','row');tr.dataset.series=k;if(k===key)tr.dataset.selected='true';if(k==='debt')tr.dataset.subtotal='true';
+  const th=document.createElement('th');th.scope='row';th.setAttribute('role','rowheader');th.textContent=n[k];tr.append(th);
+  const headings=[t('A 余额','A balance'),t('B 余额','B balance'),t('A 余额占比','A balance share'),t('A 季度交易 NSA','A quarter NSA'),t('B 季度交易 NSA','B quarter NSA'),t('A 年率 SAAR','A annual rate SAAR'),t('B 年率 SAAR','B annual rate SAAR')];[bn(o.A.stock),bn(o.B.stock),pct(o.A.share),signed(o.A.nsa),signed(o.B.nsa),signed(o.A.saar),signed(o.B.saar)].forEach((v,i)=>cell(tr,v,headings[i]));
   tbody.append(tr);
  }
  composition(a,group);
