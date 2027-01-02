@@ -529,6 +529,63 @@ try {
     }
   }
 
+  // Native folio contents: real clicks and fragments, measured mast clearance,
+  // return links, keyboard focus, language switch and unchanged lab state.
+  const chapterRooms={
+    flows:['flow-ledger','etf-study','fed-reserve-study','treasury-debt-study','treasury-interest-study','census-trade-study'],
+    curves:['yield-observatory','inversion-study','real-yield-study','cpi-study','labor-study','bill-study']
+  };
+  for(const width of [320,390,820,1440]){
+    for(const lang of ['en','zh']){
+      const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
+      const errors=[];page.on('pageerror',e=>errors.push(e.message));
+      for(const [room,ids] of Object.entries(chapterRooms)){
+        await page.goto(new URL((lang==='zh'?'zh/':'')+room+'/',base).href);
+        assert.equal(await page.locator('nav').count(),1);
+        assert.deepEqual(await page.locator('#research-chapters a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),ids.map(x=>'#'+x));
+        assert.equal(await page.locator('.chapter-return a').count(),ids.length);
+        assert.equal(await page.locator('#research-chapters').evaluate(e=>getComputedStyle(e).position),'static');
+        await page.waitForFunction(()=>document.documentElement.style.getPropertyValue('--market-reading-edge')!=='');
+        if(room==='flows'){
+          await page.selectOption('#scenario','falling');
+          assert.equal(await page.locator('#gap').innerText(),'0');
+        }
+        for(const [i,id] of ids.entries()){
+          const link=page.locator('#research-chapters a[href="#'+id+'"]');
+          if(i===0){await link.focus();await link.press('Enter')}else await link.click();
+          await page.waitForURL(new RegExp('#'+id+'$'));
+          await page.waitForFunction(id=>{
+            const target=document.getElementById(id),mast=document.querySelector('.market-nav');
+            return target.getBoundingClientRect().top>=mast.getBoundingClientRect().bottom-2&&target.getBoundingClientRect().top<innerHeight;
+          },id);
+          assert.equal(await page.locator('#'+id).count(),1);
+          assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+          if(i===ids.length-1){
+            const hash=await page.evaluate(()=>location.hash);
+            await page.click('#language');
+            assert.equal(await page.evaluate(()=>location.hash),hash);
+            assert.equal(await page.locator('html').getAttribute('lang'),lang==='zh'?'en':'zh-Hans');
+            await page.click('#language');
+            assert.equal(await page.evaluate(()=>location.hash),hash);
+            assert.equal(await page.locator('html').getAttribute('lang'),lang==='zh'?'zh-Hans':'en');
+          }
+          const back=page.locator('[data-chapter-end="'+id+'"] a');
+          await back.click();
+          await page.waitForURL(/#research-chapters$/);
+          await page.waitForFunction(()=>{
+            const r=document.getElementById('research-chapters').getBoundingClientRect(),mast=document.querySelector('.market-nav');
+            return r.top>=mast.getBoundingClientRect().bottom-2&&r.top<innerHeight;
+          });
+        }
+        if(room==='flows'){
+          assert.equal(await page.locator('#scenario').inputValue(),'falling');
+          assert.equal(await page.locator('#change').innerText(),'-4');
+        }
+        if(width===390||width===1440)await page.locator('#research-chapters').screenshot({path:'test-results/chapter-index-'+room+'-'+lang+'-'+width+'.png',animations:'disabled'});
+      }
+      assert.deepEqual(errors,[]);await page.close();
+    }
+  }
   for(const width of [320,390,820,1440]){
     const page=await browser.newPage({locale:'zh-CN',viewport:{width,height:844}});
     const errors=[];
