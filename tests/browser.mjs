@@ -277,8 +277,8 @@ try {
     await page.setViewportSize({width:height,height:width});
     assert.match(await asset(),width<height?/method-measure-landscape\.webp/:/method-measure-portrait\.webp/);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
-    assert.equal(await page.locator('.evidence-row').count(),15);
-    assert.equal(await page.locator('[data-evidence-link=download]').count(),17);
+    assert.equal(await page.locator('.evidence-row').count(),16);
+    assert.equal(await page.locator('[data-evidence-link=download]').count(),18);
     assert.equal(await page.locator('#synthetic-labs a').count(),6);
     assert.equal(await page.locator('#future-sources a').count(),1);
     await page.locator('a.evidence-entry').click();
@@ -603,6 +603,17 @@ try {
     assert.equal(await page.locator('#reserve-layer').inputValue(),'components');
     assert.equal(await value('etf-stock'),'16,149.621');assert.equal(await value('gap'),'0');
     await page.click('#language');await page.click('#reserve-last-week');
+    assert.equal(await page.locator('#debt-a option').count(),60);
+    assert.equal(await value('debt-b-total'),'40,902,130,961,921.10');
+    assert.equal(await value('debt-d-total'),'−3,912,965,605.98');
+    assert.equal(await page.locator('#debt-chart path').count(),3);
+    await page.click('#debt-all');assert.equal(await value('debt-d-total'),'+10,889,744,902,682.81');
+    await page.selectOption('#debt-a','59');assert.equal(await value('debt-d-total'),'0.00');
+    await page.click('#language');assert.equal(await page.locator('#debt-a').inputValue(),'59');
+    assert.equal(await value('debt-d-total'),'0.00');await page.click('#language');
+    await page.click('#debt-reset');assert.equal(await value('debt-d-total'),'−3,912,965,605.98');
+    const debtCsv=await page.request.get(new URL('assets/treasury-debt-daily.csv',base).href);
+    assert.equal(debtCsv.status(),200);assert.equal((await debtCsv.text()).trim().split('\n').length,1252);
     const reserveCsv=await page.request.get(new URL('assets/fed-reserves-weekly.csv',base).href);
     assert.equal(reserveCsv.status(),200);assert.equal((await reserveCsv.text()).trim().split('\n').length,262);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);

@@ -1,0 +1,12 @@
+#treasury-debt-study{margin:4rem 0 2rem;padding:1.5rem 0;border-top:1px solid #c1d7e04d}
+#treasury-debt-study .debt-controls{display:flex;flex-wrap:wrap;align-items:end;gap:1rem;margin:1.3rem 0}
+#treasury-debt-study .debt-controls label{flex:1 1 13rem;min-width:0}
+#treasury-debt-study select{width:100%}
+#treasury-debt-study .debt-share{font:clamp(1.8rem,4vw,3rem)/1.4 Georgia,serif;color:#ecd3ab}
+#treasury-debt-study .debt-legend{display:flex;flex-wrap:wrap;gap:1.2rem;font-size:.9rem}
+#treasury-debt-study .debt-legend span::before{content:'';display:inline-block;width:1rem;height:2px;background:var(--line);margin-right:.4rem;vertical-align:middle}
+#treasury-debt-study svg{display:block;width:100%;height:auto;background:#070f2440}
+#treasury-debt-study .debt-table{overflow-x:auto}
+#treasury-debt-study table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:580px;font-size:.88rem}
+#treasury-debt-study td,#treasury-debt-study th{padding:.65rem .4rem;border-bottom:1px solid #b8c9d54d;text-align:right;white-space:nowrap}
+#treasury-debt-study th:first-child{text-align:left}
