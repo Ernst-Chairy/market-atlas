@@ -1,4 +1,4 @@
-"""Author a static native chapter index for the two long research folios."""
+"""Author a static native chapter index for the long research folios."""
 import argparse,hashlib,html,re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]/'docs'
@@ -24,6 +24,24 @@ PAGES={
  ('cpi-study','实际通胀与市场补偿','Inflation and compensation','2022–2026 · 57个可比同比','2022–2026 · 57 comparable YoY months'),
  ('labor-study','劳动力市场','Labor-market measures','2022–2026 · 58个月公布','2022–2026 · 58 observed months'),
  ('bill-study','短期国库券报价','Treasury bill quote conventions','2022–2026 · 7个期限类别','2022–2026 · seven tenor groups'),
+ ]),
+'futures':(
+ ('期货与实物 · 研究目录','Futures and physical markets · Reading guide'),
+ ('一个合成保证金练习、官方持仓及两项实物石油研究。合成账本并非真实交易，实物数据也不是期货价格。','One fictional margin exercise, official positions and two physical petroleum studies. The exercise is not an actual trade; physical data are not futures prices.'),
+ [
+ ('margin-study','保证金与流动性','Margin and liquidity','合成教学 · 逐日结算','Fictional exercise · daily settlement'),
+ ('cot-study','期货持仓结构','Futures positioning','2022–2026 · CFTC 262公布日','2022–2026 · CFTC 262 report dates'),
+ ('eia-crude-study','原油商业与战略库存','Commercial and strategic crude stocks','2022–2026 · EIA 260观察周','2022–2026 · EIA 260 observed weeks'),
+ ('eia-supply-study','原油供给与炼厂活动','Crude supply and refinery activity','2022–2026 · EIA 260观察周','2022–2026 · EIA 260 observed weeks'),
+ ]),
+'cross-border':(
+ ('跨洋潮汐 · 研究目录','Across the tides · Reading guide'),
+ ('先沿美国TIC的交易、估值与持仓账本，再比较报告地和日本双向周度证券交易。不同币种、频率和统计范围不可直接相加。','Trace U.S. TIC transactions, valuations and holdings, compare reporting locations, then explore Japan’s two-way weekly securities transactions. Currencies, frequencies and scopes are not directly additive.'),
+ [
+ ('tic-observatory','美国TIC持仓与交易','U.S. TIC holdings and transactions','2023–2026.10 · 美国财政部','2023–Oct 2026 · U.S. Treasury'),
+ ('tic-geography','五个独立报告地','Five reporting locations','46期持仓 · 45月交易与估值','46 holdings dates · 45 transaction months'),
+ ('tic-reconciliation','逐月调和与解释','Monthly reconciliation and explanation','45完整交易月 · 残差保留','45 complete transaction months · residuals retained'),
+ ('japan-mof-study','日本双向证券交易','Japan two-way securities transactions','2022–2026.12 · 259周','2022–Dec 2026 · 259 weeks'),
  ])
 }
 START='<!-- BEGIN RESEARCH CHAPTERS -->';END='<!-- END RESEARCH CHAPTERS -->'
@@ -45,8 +63,19 @@ def prepare(room,source):
             for cls in ('etf-entry','fed-reserve-entry'):
                 source,n=re.subn(r'<a class="'+cls+r'"[^>]*>[^<]*</a>','',source);assert n==1
             source,n=re.subn(r'<section class="work">',START+'\n'+END+'\n<section class="work chapter-target" id="flow-ledger" tabindex="-1">',source,count=1);assert n==1
-        else:
+        elif room=='curves':
             source,n=re.subn(r'<section class="panel curve-controls">',START+'\n'+END+'\n<section class="panel curve-controls chapter-target" id="yield-observatory" tabindex="-1">',source,count=1);assert n==1
+        elif room=='futures':
+            for cls in ('cot-entry','eia-crude-entry'):
+                source,n=re.subn(r'<a class="'+cls+r'"[^>]*>[^<]*</a>','',source);assert n==1
+            source,n=re.subn(r'<section class="work futures-work">',START+'\n'+END+'\n<section class="work futures-work chapter-target" id="margin-study" tabindex="-1">',source,count=1);assert n==1
+        else:
+            source,n=re.subn(r'<a href="#japan-mof-study" class="mof-entry"[^>]*>[^<]*</a>','',source);assert n==1
+            source,n=re.subn(r'<section class="panel curve-controls">',START+'\n'+END+'\n<section class="panel curve-controls chapter-target" id="tic-observatory" tabindex="-1">',source,count=1);assert n==1
+            # Exactly the monthly ledger after the reporting-location comparison.
+            pos=source.index('id="tic-geography"')
+            rest,n=re.subn(r'<section class="panel futures-ledger">','<section class="panel futures-ledger" id="tic-reconciliation">',source[pos:],count=1);assert n==1
+            source=source[:pos]+rest
         # Preserve exact IDs and markup, only add focusable fragment targets.
         for target,*_ in PAGES[room][2][1:]:
             source,n=re.subn(r'(<section\b[^>]*\bid="'+target+r'"[^>]*?)>',lambda m:m[1]+' tabindex="-1">',source,count=1);assert n==1,target
@@ -58,7 +87,7 @@ def prepare(room,source):
             if next_target:
                 marker=r'<section\b[^>]*\bid="'+next_target+r'"[^>]*>'
             else:
-                marker=r'<noscript>' if room=='flows' else r'<section>\s*<h2 data-zh="如何读懂这组数据"'
+                marker=r'<noscript>' if room=='flows' else r'<section>\s*<h2 data-zh="如何读懂这组数据"' if room=='curves' else r'</main>'
             match=re.search(marker,source);assert match,(room,target)
             source=source[:match.start()]+back(target)+'\n'+source[match.start():]
         source=source.replace('</head>','<link rel="stylesheet" href="/assets/research-chapters.css?v=VERSION"></head>',1)

@@ -533,7 +533,9 @@ try {
   // return links, keyboard focus, language switch and unchanged lab state.
   const chapterRooms={
     flows:['flow-ledger','etf-study','fed-reserve-study','treasury-debt-study','treasury-interest-study','census-trade-study'],
-    curves:['yield-observatory','inversion-study','real-yield-study','cpi-study','labor-study','bill-study']
+    curves:['yield-observatory','inversion-study','real-yield-study','cpi-study','labor-study','bill-study'],
+    futures:['margin-study','cot-study','eia-crude-study','eia-supply-study'],
+    'cross-border':['tic-observatory','tic-geography','tic-reconciliation','japan-mof-study']
   };
   for(const width of [320,390,820,1440]){
     for(const lang of ['en','zh']){
@@ -549,6 +551,14 @@ try {
         if(room==='flows'){
           await page.selectOption('#scenario','falling');
           assert.equal(await page.locator('#gap').innerText(),'0');
+        }
+        if(room==='futures'){
+          await page.selectOption('#scenario','unfunded');
+          assert.equal(await page.locator('#owed-cash').innerText(),'700.00');
+        }
+        if(room==='cross-border'){
+          await page.click('#tic-sept');
+          assert.equal(await page.locator('#tic-start').inputValue(),'2026-09');
         }
         for(const [i,id] of ids.entries()){
           const link=page.locator('#research-chapters a[href="#'+id+'"]');
@@ -580,6 +590,13 @@ try {
         if(room==='flows'){
           assert.equal(await page.locator('#scenario').inputValue(),'falling');
           assert.equal(await page.locator('#change').innerText(),'-4');
+        }
+        if(room==='futures'){
+          assert.equal(await page.locator('#scenario').inputValue(),'unfunded');
+          assert.equal(await page.locator('#owed-cash').innerText(),'700.00');
+        }
+        if(room==='cross-border'){
+          assert.equal(await page.locator('#tic-start').inputValue(),'2026-09');
         }
         if(width===390||width===1440)await page.locator('#research-chapters').screenshot({path:'test-results/chapter-index-'+room+'-'+lang+'-'+width+'.png',animations:'disabled'});
       }
