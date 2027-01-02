@@ -1,7 +1,10 @@
 /* A folio index within the reading surface, not a second masthead.
    Layout only: no change to the living background, calculations or global navigation. */
 main .research-chapters{
- margin:0 0 clamp(2rem,5vw,4rem);padding:clamp(1.1rem,2.8vw,1.9rem) 0;
+ margin:0 0 clamp(2rem,5vw,4rem);padding:clamp(1.1rem,2.8vw,1.9rem) clamp(.8rem,2.1vw,1.55rem);
+ /* A single translucent reading veil preserves the painting and keeps the
+    entire index legible when bright ribbons or moving light pass behind it. */
+ background:linear-gradient(104deg,rgba(9,19,39,.88),rgba(9,19,39,.76) 68%,rgba(9,19,39,.62));
  border-top:1px solid #cdbca16b;border-bottom:1px solid #b6cbe249;min-width:0;
  color:#e9edf5;text-shadow:0 1px 5px #09142b;
  scroll-margin-top:115px;
@@ -23,7 +26,16 @@ main .research-chapters a:focus-visible,main .chapter-return a:focus-visible{out
 main .research-chapters .chapter-number{font-size:.75rem;letter-spacing:.08em;color:#e6cba8;font-variant-numeric:tabular-nums}
 main .research-chapters .chapter-title{font:500 clamp(1.05rem,2.1vw,1.36rem)/1.25 var(--research-serif,Georgia,serif);overflow-wrap:anywhere}
 main .research-chapters .chapter-period{display:block;margin-top:.15rem;color:#c2d0e2;font-size:.76rem;line-height:1.4;overflow-wrap:anywhere}
-main .research-chapters .chapter-arrow{color:#e2c69e;font-size:1.2rem;text-align:right}
+/* Pure CSS engraving: an internal-navigation chevron independent of font
+ coverage (the previous ↗ was a missing glyph on some CJK-renderer stacks). */
+main .research-chapters .chapter-arrow{
+ color:#e2c69e;font-size:0;display:grid;place-items:center;inline-size:100%;block-size:22px;
+}
+main .research-chapters .chapter-arrow::before{
+ content:"";display:block;inline-size:7px;block-size:7px;
+ border-block-start:1.5px solid currentColor;border-inline-end:1.5px solid currentColor;
+ transform:rotate(45deg);margin-inline-end:3px;
+}
 main .chapter-return{display:flex;justify-content:flex-end;margin:.5rem 0 2rem;font-size:.82rem}
 main .chapter-return a{display:inline-flex;align-items:center;min-height:44px;color:#d9c8ab;text-decoration:none;border-bottom:1px solid #c6b38a50}
 main .chapter-return a:hover{color:#fff0d2;border-bottom-color:#e7d0a7}
