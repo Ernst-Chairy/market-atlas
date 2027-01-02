@@ -1,0 +1,14 @@
+#census-trade-study{margin-top:3rem;border-top:1px solid #d6c8ad45;padding-top:2rem}
+#census-trade-study .trade-controls{display:flex;flex-wrap:wrap;align-items:end;gap:1rem;margin:1.4rem 0}
+#census-trade-study .trade-controls label{display:grid;gap:.35rem;min-width:0}
+#census-trade-study .trade-controls select{max-width:100%;min-height:44px}
+#census-trade-study .trade-controls button{min-height:44px}
+#census-trade-study .trade-table{overflow-x:auto;max-width:100%;border-top:1px solid #d6c8ad38}
+#census-trade-study .trade-table table{min-width:620px;width:100%;font-variant-numeric:tabular-nums}
+#census-trade-study .trade-table th,#census-trade-study .trade-table td{padding:.55rem .6rem;text-align:right;white-space:nowrap}
+#census-trade-study .trade-table th:first-child,#census-trade-study .trade-table td:first-child{text-align:left}
+#trade-chart{display:block;width:100%;height:auto;max-height:350px}
+.trade-legend{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;color:#e7e0d6;font-size:.9rem}
+.trade-legend span::before{content:'';display:inline-block;width:.85rem;height:2px;background:#e6dfd5;vertical-align:middle;margin-right:.35rem}
+.trade-legend span:nth-child(2)::before{background:#dfb28b}.trade-legend span:nth-child(3)::before{background:#a8cfe7}
+#trade-state{color:#e9d0a8}

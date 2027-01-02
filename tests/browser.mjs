@@ -277,8 +277,8 @@ try {
     await page.setViewportSize({width:height,height:width});
     assert.match(await asset(),width<height?/method-measure-landscape\.webp/:/method-measure-portrait\.webp/);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
-    assert.equal(await page.locator('.evidence-row').count(),18);
-    assert.equal(await page.locator('[data-evidence-link=download]').count(),21);
+    assert.equal(await page.locator('.evidence-row').count(),19);
+    assert.equal(await page.locator('[data-evidence-link=download]').count(),23);
     assert.equal(await page.locator('#synthetic-labs a').count(),6);
     assert.equal(await page.locator('#future-sources a').count(),1);
     await page.locator('a.evidence-entry').click();
@@ -635,6 +635,37 @@ try {
     await page.click('#interest-reset');
     assert.equal(await value('interest-current-total'),'129,743,755,154.42');
     for(const [file,count] of [['treasury-interest-leaf.csv',2699],['treasury-interest-monthly.csv',72]]){
+      const res=await page.request.get(new URL('assets/'+file,base).href);assert.equal(res.status(),200);assert.equal((await res.text()).trim().split('\n').length,count);
+    }
+    assert.equal(await page.locator('#trade-month option').count(),60);
+    assert.equal(await value('trade-current-total'),'−120,267');
+    assert.equal(await value('trade-current-goods'),'−150,253');
+    assert.equal(await value('trade-current-services'),'29,986');
+    assert.equal(await value('trade-mom-total'),'−15,732');
+    assert.equal(await value('trade-delta-total'),'−82,891');
+    assert.equal(await value('trade-delta-rounding'),'+1');
+    assert.equal(await value('trade-rolling-total'),'−921,689');
+    assert.equal(await page.locator('#trade-chart path').count(),3);
+    await page.selectOption('#trade-mode','exports');
+    assert.equal(await value('trade-current-total'),'331,355');
+    assert.equal(await value('trade-mom-total'),'+9,072');
+    await page.click('#language');
+    assert.equal(await page.locator('#trade-mode').inputValue(),'exports');
+    assert.equal(await page.locator('#trade-month').inputValue(),'57');
+    assert.equal(await value('trade-current-total'),'331,355');
+    await page.selectOption('#trade-month','58');
+    assert.equal(await value('trade-current-total'),'—');
+    assert.equal(await value('trade-delta-total'),'—');
+    assert.equal(await value('trade-rolling-total'),'—');
+    assert.equal(await page.locator('#trade-chart circle').count(),0);
+    await page.click('#language');
+    assert.equal(await page.locator('#trade-month').inputValue(),'58');
+    await page.selectOption('#trade-month','59');
+    assert.equal(await value('trade-current-total'),'—');
+    await page.click('#trade-reset');
+    assert.equal(await value('trade-current-total'),'−120,267');
+    assert.equal(await page.locator('#trade-chart circle').count(),3);
+    for(const [file,count] of [['census-trade-monthly.csv',73],['census-trade-annual.csv',7]]){
       const res=await page.request.get(new URL('assets/'+file,base).href);assert.equal(res.status(),200);assert.equal((await res.text()).trim().split('\n').length,count);
     }
     const reserveCsv=await page.request.get(new URL('assets/fed-reserves-weekly.csv',base).href);

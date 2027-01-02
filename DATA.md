@@ -157,3 +157,7 @@ No recession prediction, forecast, causal identification or trading advice.
 ## BLS CPS labor market (Jan 2, 2027 UTC snapshot)
 
 60 month slots, 58 observed, three consistently seasonally adjusted household-survey rates and comparable-year percentage-point differences. [Source notes](data/bls-labor-20270102/README.md).
+
+## Census/BEA international goods and services trade (Jan 2, 2027 UTC snapshot)
+
+72 monthly keys from January 2021 through December 2026, 70 actual published months (630 numeric monthly cells) and six reported annual/partial-year rows, nominal seasonally adjusted USD millions. Goods on balance-of-payments basis; publication-rounding residuals are explicit. See [source, units and reproducibility](data/census-trade-20270102/README.md).

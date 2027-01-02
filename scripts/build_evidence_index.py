@@ -87,6 +87,11 @@ period=('2022-01-03 至 2026-12-30 · 1,251 公布日 / 60 月 · 2027-01-02 UTC
 measure=('美国财政部 Debt to the Penny 原值（美元、美分），公众持有含联储与境外持有人；政府内部持有为联邦政府账户。月度取实际最后公布观测，余额变动并非现金流、赤字或发行。','Treasury Debt to the Penny original dollars and cents; public holdings include Federal Reserve and foreign holders, intragovernmental holdings are federal accounts. Last actual monthly observation; changes in stocks are not cash flows, deficits or issuance.'),
 sources=[('财政部债务原始资料','Treasury Debt to the Penny','https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-outstanding')],
 files=[('treasury-debt-daily.csv','日度原值CSV','Daily source CSV',1251,'record_date','2022-01-03','2026-12-30')]),
+dict(key='census-trade',group='capital',title=('美国商品与服务贸易差额','U.S. goods and services trade balances'),target='../flows/#census-trade-study',
+period=('2021-01–2026-12 · 72历月槽位 / 70实际观测 · 2026-12-08版本','2021-01–2026-12 · 72 calendar slots / 70 published months · Dec 8, 2026 vintage'),
+measure=('Census/BEA国际收支口径商品与服务贸易，名义季调美元百万；月/同比变化、完整连续12月及官方年度分开，舍入项单列。2026年11/12月未发布，2026年度仅1–10月；非资本流或收益。','Census/BEA goods on BOP basis and services, nominal seasonally adjusted USD millions; separate MoM/YoY, complete trailing 12 months and reported years with explicit rounding. Nov/Dec 2026 unpublished; 2026 annual row only Jan–Oct. Not capital flows or returns.'),
+sources=[('官方历史统计','Official historical table','https://www.census.gov/foreign-trade/statistics/historical/seas.html'),('BEA 12月8日发布','BEA Dec 8 release','https://www.bea.gov/news/2026/us-international-trade-goods-and-services-october-2026')],
+files=[('census-trade-monthly.csv','月度CSV','Monthly CSV',72,'month','2021-01','2026-12'),('census-trade-annual.csv','年度CSV','Reported year CSV',6,'year','2021','2026')]),
 dict(key='treasury-interest',group='capital',title=('国债利息费用的月度与财政年度','Treasury interest expense: monthly and fiscal-year-to-date'),target='../flows/#treasury-interest-study',
 period=('2021-01 至 2026-11 · 71月 × 38分类 = 2,698原始行 · 2026-12-04发布','2021-01 to 2026-11 · 71 months × 38 categories = 2,698 source rows · Dec 4, 2026 release'),
 measure=('美国财政部月度及财政年度累计利息费用，美元与美分；公共发行证券修正权责发生制、政府账户系列部分现金制。同比同月，十月累计重置；两类合计不等于预算净利息、余额变化或有效利率。','Treasury monthly and fiscal-YTD expense, dollars and cents; public issues modified accrual, some GAS cash basis. Same-month YoY, October fiscal reset; category sum is not budget net interest, stock change or an effective interest rate.'),
@@ -113,7 +118,7 @@ def pair(tag,words,attrs=''):
 def link(url,words,download=False,kind=''):
     return pair('a',words,f' href="{html.escape(url,quote=True)}"'+(' download' if download else '')+(f' data-evidence-link="{kind}"' if kind else ''))
 def check_sources():
-    assert len(RECORDS)==18
+    assert len(RECORDS)==19
     seen=set()
     for r in RECORDS:
         route,_,anchor=r['target'].partition('#');page=route.removeprefix('../')+'index.html'
@@ -124,7 +129,7 @@ def check_sources():
             assert filename not in seen;seen.add(filename)
             with (DOCS/'assets'/filename).open() as f:rows=list(csv.DictReader(f))
             assert len(rows)==count and min(x[field] for x in rows)==first and max(x[field] for x in rows)==last,filename
-    assert len(seen)==21
+    assert len(seen)==23
     assert seen=={x.name for x in (DOCS/'assets').glob('*.csv')},'Catalogue must cover every public data CSV'
 def block():
     check_sources()
@@ -137,7 +142,7 @@ def block():
             actions += [link(s[2],(s[0],s[1]),kind='source') for s in r['sources']]
             body.append('<li class="evidence-row" data-evidence-key="'+r['key']+'"><div class="evidence-row-title">'+pair('h4',r['title'])+pair('p',r['period'],' class="evidence-period"')+'</div><div class="evidence-row-content">'+pair('p',r['measure'])+'<div class="evidence-actions">'+' '.join(actions)+'</div></div></li>')
         rows.append(f'<section class="evidence-group" id="evidence-{gid}">'+pair('h3',(zh,en))+pair('p',(zd,ed),' class="evidence-group-intro"')+'<ol class="evidence-rows">'+'\n'.join(body)+'</ol></section>')
-    output=BEGIN+'\n<section class="evidence-index" id="evidence-index" aria-labelledby="evidence-title">'+pair('span',('固定历史版本 · 非实时','Frozen historical vintages · not live'),' class="evidence-kicker"')+pair('h2',('三、已接入的真实研究证据','3. Published research evidence'),' id="evidence-title"')+pair('p',('十八项研究，二十一份结构化数据下载。资料来自公开官方统计，图表与推导由本项目制作；观察期与发布/提取日不是同一概念。每次更新须重新核对口径和历史修订。','Eighteen studies, twenty-one structured data downloads. The records come from published official statistics, while this project builds the charts and derivations; observation dates differ from publication/retrieval dates. Recheck definitions and historical revisions at each update.'),' class="evidence-intro"')
+    output=BEGIN+'\n<section class="evidence-index" id="evidence-index" aria-labelledby="evidence-title">'+pair('span',('固定历史版本 · 非实时','Frozen historical vintages · not live'),' class="evidence-kicker"')+pair('h2',('三、已接入的真实研究证据','3. Published research evidence'),' id="evidence-title"')+pair('p',('十九项研究，二十三份结构化数据下载。资料来自公开官方统计，图表与推导由本项目制作；观察期与发布/提取日不是同一概念。每次更新须重新核对口径和历史修订。','Nineteen studies, twenty-three structured data downloads. The records come from published official statistics, while this project builds the charts and derivations; observation dates differ from publication/retrieval dates. Recheck definitions and historical revisions at each update.'),' class="evidence-intro"')
     output+='<div class="evidence-directory" role="navigation" aria-label="Evidence chapters" data-aria-zh="证据章节目录" data-aria-en="Evidence chapters">'+' '.join(link('#evidence-'+gid,(zh,en)) for gid,zh,en,_,_ in GROUPS)+' '+link('#synthetic-labs',('合成实验','Synthetic labs'))+' '+link('#future-sources',('后续来源','Future sources'))+'</div>'
     output+='\n'+'\n'.join(rows)+ '</section>\n'+END
     return output
