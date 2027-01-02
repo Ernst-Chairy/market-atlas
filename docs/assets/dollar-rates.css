@@ -1,28 +1,138 @@
-.dollar-risk-study{margin:42px 0;padding:clamp(14px,3vw,35px);background:linear-gradient(120deg,#101b34ed,#18243ad6);border-top:1px solid #bbd5e25c;color:#e7edf5;line-height:1.65;min-width:0;scroll-margin-top:115px}
-.dollar-risk-study h2{font-family:var(--research-serif,Georgia,serif);font-size:clamp(1.45rem,3vw,2.5rem);font-weight:500;color:#e2d5b9;margin:.4em 0;text-wrap:balance}
-.dollar-risk-eyebrow{color:#b6d4dd;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
-.dollar-risk-study p{max-width:82ch;color:#dce6f4}
-.dollar-risk-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 8px}
-.dollar-risk-controls label{min-width:0;font-size:.85rem}
+/* Shared trajectories / 共同轨迹: a paired-observation folio in the existing
+   Portfolio sky. All observations, equations, controls and original art stay
+   intact. Vellum evidence plates distinguish the data from the night painting. */
+.dollar-risk-study{
+ margin:clamp(30px,5vw,60px) 0;padding:clamp(16px,3.4vw,42px);
+ background:linear-gradient(140deg,#172442ed,#25203de8 63%,#182741e8);
+ border-top:3px double #bcab918c;border-bottom:1px solid #bcab9169;color:#eceaf5;
+ line-height:1.65;min-width:0;scroll-margin-top:115px;
+}
+.dollar-risk-study > header{
+ background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;position:static;
+ padding-bottom:clamp(.7rem,2vw,1.35rem);border-bottom:1px solid #b9b0c051!important
+}
+.dollar-risk-study .dollar-folio-kicker{
+ font:700 clamp(2.2rem,4vw,3.55rem)/1.05 var(--market-display-en,Georgia,serif);
+ font-synthesis:none;letter-spacing:.025em;color:#e3c9a8;margin:0 0 .35rem
+}
+html:lang(zh) .dollar-risk-study .dollar-folio-kicker{
+ font:400 clamp(1.7rem,3.3vw,2.6rem)/1.35 var(--market-display-zh,serif);letter-spacing:.08em
+}
+.dollar-risk-eyebrow{color:#b4cdd5;font-size:.77rem;letter-spacing:.10em;text-transform:uppercase}
+.dollar-risk-study h2{font-family:var(--research-serif,Georgia,serif);font-size:clamp(1.55rem,3.45vw,2.85rem);font-weight:400;color:#f0e1cc;margin:.3em 0 .55em;text-wrap:balance}
+.dollar-risk-study p{max-width:82ch;color:#e2e5ee;overflow-wrap:anywhere}
+.dollar-risk-study > header p:not(.dollar-folio-kicker){margin:0;max-width:76ch;font-size:.95rem}
+.dollar-risk-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin:19px 0 8px}
+.dollar-risk-controls label{min-width:0;font-size:.85rem;color:#dfd9e4}
 .dollar-risk-controls label span{display:block;margin-bottom:4px}
-.dollar-risk-controls select{width:100%;min-width:0;max-width:100%}
-.dollar-risk-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:18px 0}
-.dollar-risk-metrics div{border-top:1px solid #a8bdcf52;padding:9px 0;min-width:0}
+.dollar-risk-controls select{
+ width:100%;min-width:0;max-width:100%;min-height:44px;font-variant-numeric:tabular-nums;
+ color:#f2e9e6;background:#18263d;border:1px solid #bab8ca68;border-radius:2px
+}
+.dollar-risk-study :is(a,select,summary):focus-visible{outline:2px solid #edcf9a;outline-offset:3px}
+.dollar-risk-study #dollar-coverage{
+ margin:.45rem 0 1.25rem;font-size:.84rem;line-height:1.55;color:#d8cfbf;font-variant-numeric:tabular-nums
+}
+/* One editorial ledger of headline values (no separate metric boxes). */
+.dollar-risk-metrics{
+ display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.83fr) minmax(0,1.13fr) minmax(0,1.1fr);
+ gap:0;margin:1.2rem 0 1.5rem;border-block:1px solid #bdb2c16b
+}
+.dollar-risk-metrics>div{
+ min-width:0;padding:.85rem clamp(.6rem,1.5vw,1.2rem);border-inline-end:1px solid #bdb2c141
+}
+.dollar-risk-metrics>div:first-child{padding-inline-start:.25rem}
+.dollar-risk-metrics>div:last-child{border-inline-end:0}
 .dollar-risk-metrics small,.dollar-risk-metrics output{display:block;overflow-wrap:anywhere}
-.dollar-risk-metrics output{font-size:clamp(1.12rem,2.4vw,1.7rem);font-variant-numeric:tabular-nums;color:#e8f2ff}
-.dollar-risk-plots{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:22px 0;min-width:0}
-.dollar-risk-plots figure{min-width:0;margin:0}
-.dollar-risk-plots figcaption{font-weight:600;color:#e2d5b9;margin-bottom:8px}
-.dollar-risk-plots svg{width:100%;display:block;background:#07142963}
-.dollar-risk-small{font-size:.84rem}
-.dollar-risk-ledger{max-height:300px;overflow:auto;scrollbar-color:#b9c5dc #15213d}
-.dollar-risk-ledger table{min-width:695px;width:100%;font-variant-numeric:tabular-nums;margin:0}
-.dollar-risk-ledger thead th{position:sticky;top:0;z-index:1;background:#172640;color:#e2d5b9}
-.dollar-risk-ledger :is(th,td){padding:8px 10px;border-bottom:1px solid #a8bada42;text-align:right;white-space:nowrap}
+.dollar-risk-metrics small{font-size:.8rem;line-height:1.55;color:#d5d3df}
+.dollar-risk-metrics output{
+ font-size:clamp(1.18rem,2.45vw,1.75rem);font-variant-numeric:tabular-nums;color:#f2e8d8;
+ line-height:1.25;margin:.5rem 0 .35rem
+}
+.dollar-risk-metrics #dollar-r{font:500 clamp(1.9rem,4vw,2.7rem)/1.08 var(--research-serif,Georgia,serif);font-variant-numeric:tabular-nums;color:#f4d9b5}
+.dollar-risk-metrics #dollar-full-r{color:#d6dfed}
+.dollar-risk-metrics #dollar-levels{font-size:clamp(1.14rem,2vw,1.5rem)}
+.dollar-direction-ribbon{display:flex;min-width:0;height:8px;width:100%;margin:.35rem 0 .45rem;background:#1e2a43;overflow:hidden}
+.dollar-direction-ribbon span{flex:0 0 0%;height:100%;min-width:0}
+.dollar-direction-ribbon [data-direction="same"]{background:#8fcbd1}
+.dollar-direction-ribbon [data-direction="opposite"]{background:repeating-linear-gradient(135deg,#e9bc85 0 3px,#a67e57 3px 5px)}
+.dollar-direction-ribbon [data-direction="zero"]{background:repeating-linear-gradient(90deg,#cdd4df 0 2px,#7d899d 2px 4px)}
+/* Two warm chart plates, printed into one night-blue folio. Native plot
+   geometry and published observations are unchanged; glyph coding adds
+   contrast without relying solely on color. */
+.dollar-risk-plots{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,32px);margin:1.8rem 0;min-width:0;align-items:start}
+.dollar-risk-plots figure{min-width:0;margin:0;padding:0;border-top:1px solid #b6b1c16b}
+.dollar-risk-plots figcaption{font:500 clamp(1rem,1.9vw,1.25rem)/1.38 var(--research-serif,Georgia,serif);color:#f0dfc9;margin:.7rem 0 .6rem}
+.dollar-risk-plots svg{width:100%;display:block;background:linear-gradient(125deg,#f3ebdd,#e5dfd3);border:1px solid #c5b396;box-shadow:0 6px 24px #070e262b}
+.dollar-risk-plots svg text{font-family:system-ui,-apple-system,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+.dollar-risk-small{font-size:.84rem;line-height:1.65}
+.dollar-risk-axis{font-size:.78rem;color:#d6cab5!important;margin:.5rem 0 0}
+.dollar-marker-key{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.77rem;margin:0 0 .55rem;color:#e0e3eb}
+.dollar-marker-key span{display:inline-flex;gap:.35rem;align-items:center;min-height:23px}
+.dollar-marker-key b{font-weight:400}
+.dollar-marker-key i{display:block;position:relative;flex:none;width:10px;height:10px;border-radius:50%;border:1.5px solid #8fcbd1;background:#8fcbd1}
+.dollar-marker-key i[data-mark="opposite"]{background:transparent;border-color:#e9bc85}
+.dollar-marker-key i[data-mark="zero"]{background:transparent;border-color:#cdd4df}
+.dollar-marker-key i[data-mark="zero"]::after{content:"";position:absolute;top:50%;left:1px;right:1px;border-top:1.5px solid #cdd4df;transform:translateY(-50%)}
+/* The two chart fields align on desktop: the time-series plate reserves the
+   height of the adjacent shape legend, not a dummy decorative card. */
+.dollar-risk-plots figure:first-child figcaption{margin-bottom:calc(.6rem + 23px + .55rem)}
+/* Paired observation ledger: desktop is the same sortable-by-date reading
+   table; phones turn each row into a seven-field, internally scrolling record. */
+.dollar-ledger-heading{border-top:1px solid #bdb2c16b;padding-top:.85rem;margin-top:1.65rem}
+.dollar-ledger-heading h3{font:500 clamp(1.1rem,2.15vw,1.45rem)/1.4 var(--research-serif,Georgia,serif);color:#f1e1ca;margin:0 0 .4rem}
+.dollar-ledger-heading p{margin:.3rem 0 .8rem}
+.dollar-risk-ledger{
+ max-height:345px;overflow:auto;scrollbar-color:#b6adbf #17223b;overscroll-behavior-inline:contain;
+ border-bottom:1px solid #bdb2c16b;background:#172238b0
+}
+.dollar-risk-ledger:focus-visible{outline:2px solid #edcf9a;outline-offset:3px}
+.dollar-risk-ledger table{border-collapse:collapse;min-width:695px;width:100%;font-variant-numeric:tabular-nums;margin:0;font-size:.86rem}
+.dollar-risk-ledger thead th{position:sticky;top:0;z-index:1;background:#26364f;color:#f2e0c5}
+.dollar-risk-ledger :is(th,td){padding:8px 10px;border-bottom:1px solid #b9b3c236;text-align:right;white-space:nowrap;color:#e5e5ef}
 .dollar-risk-ledger :is(th,td):first-child{text-align:left}
-.dollar-risk-study details{border-top:1px solid #a8bada42;margin-top:20px;padding-top:12px}
-.dollar-risk-download,.dollar-risk-entry,.dollar-risk-study details a{color:#d6c7ad;text-decoration:underline;text-underline-offset:3px}
-.dollar-risk-download{display:inline-block;max-width:100%;overflow-wrap:anywhere;margin-top:12px}
-@media(max-width:760px){.dollar-risk-study{margin:24px 0}.dollar-risk-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.dollar-risk-controls label:last-child{grid-column:1/-1}.dollar-risk-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dollar-risk-plots{grid-template-columns:1fr;gap:16px}}
-.dollar-risk-study > header{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;position:static}
-@media(max-width:760px){.dollar-risk-plots svg text{font-size:15px}}
+.dollar-risk-ledger tbody tr:nth-child(even){background:#a9bad80c}
+.dollar-risk-ledger tbody th{color:#e7cba5;font-weight:600}
+.dollar-risk-study details{border-top:1px solid #bdb2c16b;margin-top:1.45rem;padding-top:.65rem}
+.dollar-risk-study summary{cursor:pointer;color:#f0dac0;font:500 1.12rem/1.5 var(--research-serif,Georgia,serif);min-height:44px;padding-top:.35rem}
+.dollar-risk-study details p{font-size:.91rem;line-height:1.72}
+.dollar-risk-download,.dollar-risk-entry,.dollar-risk-study details a{color:#e5cda9;text-decoration:underline;text-underline-offset:3px}
+.dollar-risk-download{display:inline-flex;min-height:44px;align-items:center;max-width:100%;overflow-wrap:anywhere;margin-top:.75rem;font-size:.88rem;border-bottom:1px solid #c6b7a06b;padding:.25rem 0}
+@media(max-width:760px){
+ .dollar-risk-study{margin:25px 0}.dollar-risk-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+ .dollar-risk-controls label:last-child{grid-column:1/-1}
+ .dollar-risk-metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin:1rem 0}
+ .dollar-risk-metrics>div:first-child,.dollar-risk-metrics>div:nth-child(3){padding-inline-start:.25rem}
+ .dollar-risk-metrics>div:nth-child(2){border-inline-end:0}
+ .dollar-risk-metrics>div:nth-child(-n+2){border-bottom:1px solid #bdb2c141}
+ .dollar-risk-plots{grid-template-columns:1fr;gap:1.35rem;margin:1.25rem 0}
+ .dollar-risk-plots figure:first-child figcaption{margin-bottom:.6rem}
+ .dollar-risk-plots svg text{font-size:18px}
+ .dollar-risk-ledger{max-height:415px;overflow-y:auto;overflow-x:auto;padding:0 5px}
+ .dollar-risk-ledger table{min-width:0;max-width:100%;width:100%;display:block;margin:0}
+ .dollar-risk-ledger thead{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap
+ }
+ .dollar-risk-ledger tbody{display:block}
+ .dollar-risk-ledger tbody tr{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 .5rem;
+  border-bottom:1px solid #bcae9577;padding:.65rem .6rem .75rem
+ }
+ .dollar-risk-ledger tbody tr>*{
+  min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+  text-align:left!important;white-space:normal;overflow-wrap:anywhere;
+  padding:.36rem 0;border-bottom:0;font-size:.9rem;line-height:1.35
+ }
+ .dollar-risk-ledger tbody tr>*::before{
+  content:attr(data-label);display:block;color:#bfc5d4;font-size:.7rem;line-height:1.3;font-weight:400;margin-bottom:.16rem
+ }
+ .dollar-risk-ledger tbody tr>*:nth-child(-n+2){border-bottom:1px solid #b9b3c226;padding-bottom:.45rem;margin-bottom:.2rem}
+ .dollar-risk-ledger tbody tr>*:nth-child(2){color:#f0d1a3;font-size:.97rem}
+ .dollar-risk-ledger tbody tr>*:nth-child(5){grid-column:1;grid-row:3}
+ .dollar-risk-ledger tbody tr>*:nth-child(7){grid-column:2;grid-row:3}
+ .dollar-risk-ledger tbody tr>*:nth-child(6){grid-column:1/-1}
+}
+@media(max-width:380px){.dollar-risk-metrics>div{padding:.65rem .55rem}.dollar-risk-metrics output{font-size:1.04rem}.dollar-risk-metrics #dollar-levels{font-size:1.02rem}}
+
+/* Mid-width tablet two-column folios reserve exactly two heading lines. */
+@media(min-width:761px) and (max-width:1100px){.dollar-risk-plots figcaption{min-height:2.76em}}
