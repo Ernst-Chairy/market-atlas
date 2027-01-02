@@ -37,3 +37,57 @@
  .flow-river-room #etf-study .etf-kpis>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25rem .5rem}
  .flow-river-room #etf-study .etf-kpis>div small:not(:first-child){grid-column:1/-1}
 }
+/* Waterlines and tides: the three distinct measures remain separate, and
+   small asset shares have directly readable and keyboard-selectable entries. */
+.flow-river-room #etf-study .etf-chapter-name{font:700 clamp(2.4rem,4.8vw,3.8rem)/1.1 var(--market-display-en,Georgia,serif);color:#e6c7a3;margin:0 0 .7rem}
+html:lang(zh) .flow-river-room #etf-study .etf-chapter-name{font:400 clamp(1.8rem,3.5vw,2.65rem)/1.4 var(--research-serif,serif);letter-spacing:.15em}
+.flow-river-room #etf-study .etf-reading-title{font:500 clamp(1.1rem,2vw,1.55rem)/1.4 var(--research-serif,Georgia,serif);color:#e8d2b5;border-top:1px solid #c7b99d64;margin:1.5rem 0 .65rem;padding-top:.85rem}
+.flow-river-room #etf-study .etf-controls select{min-height:44px}
+.flow-river-room #etf-study .etf-kpis{gap:0;margin:.5rem 0 1.5rem;border-bottom:1px solid #c7b99d56}
+.flow-river-room #etf-study .etf-kpis>div{border-top:0;border-right:1px solid #c7b99d38;padding:.65rem clamp(.65rem,1.6vw,1.2rem)}
+.flow-river-room #etf-study .etf-kpis>div:last-child{border-right:0}
+.flow-river-room #etf-study .etf-kpis output{font:500 clamp(1.5rem,3vw,2.3rem)/1.3 var(--research-serif,Georgia,serif);font-variant-numeric:tabular-nums;margin:.3rem 0}
+.flow-river-room #etf-study .etf-stock-plate,.flow-river-room #etf-study .etf-plots>div{border-top:1px solid #b3c9db5c;min-width:0;background:linear-gradient(120deg,#09192d9c,#152b426c)}
+.flow-river-room #etf-study .etf-plots{gap:16px;margin-top:16px}
+.flow-river-room #etf-study .etf-legend{font:500 clamp(.86rem,1.65vw,1.12rem)/1.45 var(--research-serif,Georgia,serif);margin:.6rem .65rem;color:#e3dece;min-height:2.15rem}
+.flow-river-room #etf-study :is(#etf-stock-chart,#etf-nsa-chart,#etf-saar-chart){background:transparent;max-height:none}
+.flow-river-room #etf-study .etf-selection-hint{font-size:.88rem;color:#d8dfeb;line-height:1.6}
+.flow-river-room #etf-study #etf-composition{height:15px;border-radius:0;box-shadow:0 0 0 1px #a9bed35e}
+.flow-river-room #etf-study #etf-composition-legend{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.2rem;margin:.7rem 0 1.15rem}
+.flow-river-room #etf-study #etf-composition-legend li{min-width:0;border-bottom:1px solid #b9c7d23a}
+.flow-river-room #etf-study #etf-composition-legend button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;width:100%;min-height:58px;text-align:left;gap:.22rem .45rem;padding:.65rem .15rem;background:transparent!important;border:0!important;border-radius:0;box-shadow:none;color:#e3e8ed;font-size:.8rem;line-height:1.45;cursor:pointer}
+.flow-river-room #etf-study #etf-composition-legend button[aria-pressed=true]{color:#f5dcb3;background:#c3b18416!important;box-shadow:inset 0 -2px #e2c49c}
+.flow-river-room #etf-study #etf-composition-legend button:hover{background:#b3c7d918!important}
+.flow-river-room #etf-study #etf-composition-legend button strong{font-weight:500;font-variant-numeric:tabular-nums;color:#f1e2cc}
+.flow-river-room #etf-study .etf-component-track{display:block;grid-column:1/-1;height:5px;background:#9fb6ca20}
+.flow-river-room #etf-study #etf-composition-legend .etf-component-track i{width:auto;height:100%;display:block;margin:0;background:var(--component)}
+.flow-river-room #etf-study .etf-field{display:none}
+.flow-river-room #etf-study .etf-table{min-width:0;table-layout:auto}
+.flow-river-room #etf-study .etf-table :is(th,td){white-space:normal}
+.flow-river-room #etf-study .etf-table-wrap{border-block:1px solid #bec7d35e}
+.flow-river-room #etf-study :is(button,select,a,.etf-table-wrap):focus-visible{outline:2px solid #efd7ac;outline-offset:3px}
+@media(max-width:1000px){
+ .flow-river-room #etf-study .etf-table,.flow-river-room #etf-study .etf-table tbody{display:block;width:100%;min-width:0}
+ .flow-river-room #etf-study .etf-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .flow-river-room #etf-study .etf-table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem .6rem;border-bottom:1px solid #a0b5c752;padding:.6rem}
+ .flow-river-room #etf-study .etf-table tr>th{grid-column:1/-1;color:#eddfc6;font-size:.96rem}
+ .flow-river-room #etf-study .etf-table :is(th,td){display:block;white-space:normal;overflow-wrap:anywhere;text-align:left;border:0;padding:0;font-size:.85rem}
+ .flow-river-room #etf-study .etf-field{display:block;color:#cdd8e6;font-size:.73rem}
+ .flow-river-room #etf-study .etf-value{display:block;color:#eee5d6;font-size:.89rem;font-variant-numeric:tabular-nums}
+ .flow-river-room #etf-study .etf-table-wrap{max-height:540px;overflow:auto}
+}
+@media(max-width:640px){
+ .flow-river-room #etf-study .etf-table tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .flow-river-room #etf-study #etf-composition-legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .8rem}
+ .flow-river-room #etf-study #etf-composition-legend button{grid-template-columns:1fr;gap:0;min-height:70px}
+ .flow-river-room #etf-study .etf-kpis{grid-template-columns:1fr}
+ .flow-river-room #etf-study .etf-kpis>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .5rem;border-right:0;border-top:1px solid #c7b99d38;padding:.55rem .15rem}
+ .flow-river-room #etf-study .etf-kpis>div small:not(:first-child){grid-column:1/-1}
+ .flow-river-room #etf-study .etf-kpis output{font-size:1.5rem}
+}
+.flow-river-room #etf-study #etf-readings{scroll-margin-top:125px}
+.flow-river-room #etf-study .etf-chart-key{font-size:.82rem;color:#e3d8c0;border-left:2px solid #c5af8b;padding-left:.65rem;margin:1rem 0}
+@media(max-width:1000px){
+ .flow-river-room #etf-study .etf-table tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .flow-river-room #etf-study .etf-table tr>td:nth-child(4){grid-column:1/-1}
+}
