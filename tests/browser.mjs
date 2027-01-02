@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import {verifyDollarMonthly} from './dollar-monthly-browser.mjs';
 import {mkdir,stat} from 'node:fs/promises';
 import path from 'node:path';
 const base = process.env.SITE_URL || 'http://127.0.0.1:8000/';
@@ -298,8 +299,8 @@ try {
     await page.setViewportSize({width:height,height:width});
     assert.match(await asset(),width<height?/method-measure-landscape\.webp/:/method-measure-portrait\.webp/);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
-    assert.equal(await page.locator('.evidence-row').count(),19);
-    assert.equal(await page.locator('[data-evidence-link=download]').count(),23);
+    assert.equal(await page.locator('.evidence-row').count(),20);
+    assert.equal(await page.locator('[data-evidence-link=download]').count(),24);
     assert.equal(await page.locator('#synthetic-labs a').count(),6);
     assert.equal(await page.locator('#future-sources a').count(),1);
     await page.locator('a.evidence-entry').click();
@@ -309,11 +310,11 @@ try {
     await page.waitForURL(/#evidence-commodity$/);
     await page.waitForFunction(()=>document.querySelector('#evidence-commodity').getBoundingClientRect().top>=document.querySelector('.market-nav').getBoundingClientRect().bottom-2);
     // Search cross-language, combine category, show empty state, restore
-    // all 19 rows and 23 download links, preserving the current motion choice.
+    // all 20 rows and 24 download links, preserving the current motion choice.
     await page.locator('#evidence-query').fill('ＢＬＳ 劳动力');
     assert.deepEqual(await page.locator('.evidence-row:visible').evaluateAll(rows=>rows.map(r=>r.dataset.evidenceKey)),['bls-labor']);
     assert.equal(await page.locator('[data-evidence-link=download]:visible').count(),1);
-    assert.match(await page.locator('#evidence-count').innerText(),/1 \/ 19/);
+    assert.match(await page.locator('#evidence-count').innerText(),/1 \/ 20/);
     const beforeLanguage=await page.locator('html').getAttribute('lang');
     await page.locator('#language').click();
     assert.notEqual(await page.locator('html').getAttribute('lang'),beforeLanguage);
@@ -325,14 +326,18 @@ try {
     assert.equal(await page.locator('#evidence-empty').isVisible(),true);
     await page.locator('#evidence-reset').press('Enter');
     assert.equal(await page.locator('#evidence-query').inputValue(),'');
-    assert.equal(await page.locator('.evidence-row:visible').count(),19);
-    assert.equal(await page.locator('[data-evidence-link=download]:visible').count(),23);
+    assert.equal(await page.locator('.evidence-row:visible').count(),20);
+    assert.equal(await page.locator('[data-evidence-link=download]:visible').count(),24);
+    // Cross-language search by exact source filename and Chinese topic.
+    await page.locator('#evidence-query').fill('fed-h10-monthly-indices.csv 美元');
+    assert.deepEqual(await page.locator('.evidence-row:visible').evaluateAll(rows=>rows.map(r=>r.dataset.evidenceKey)),['dollar-monthly']);
+    assert.equal(await page.locator('[data-evidence-link=download]:visible').count(),1);
     await page.locator('#evidence-query').fill('japan-mof-weekly.csv');
     assert.deepEqual(await page.locator('.evidence-row:visible').evaluateAll(rows=>rows.map(r=>r.dataset.evidenceKey)),['japan-mof']);
     await page.locator('.evidence-directory a[href="#evidence-commodity"]').click();
     assert.equal(await page.locator('#evidence-query').inputValue(),'');
     assert.equal(await page.locator('#evidence-commodity').isVisible(),true);
-    assert.equal(await page.locator('.evidence-row:visible').count(),19);
+    assert.equal(await page.locator('.evidence-row:visible').count(),20);
     assert.equal(await toggle.getAttribute('aria-pressed'),'true');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
     const studyURLs=await page.locator('[data-evidence-link=study]').evaluateAll(nodes=>nodes.map(n=>n.href));
@@ -395,7 +400,7 @@ try {
     await page.locator('#tide-motion').click();
     await page.evaluate(async()=>{await Promise.all(document.getAnimations().filter(a=>a.animationName==='tide-drift').map(a=>a.ready));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
     const still=await frame(),stillMatrix=await matrix();
-    const header=await page.locator('header').evaluate(e=>getComputedStyle(e).backgroundColor);
+    const header=await page.locator('header.market-nav').evaluate(e=>getComputedStyle(e).backgroundColor);
     assert.equal(header,'rgba(0, 0, 0, 0)');
     await page.waitForTimeout(300);
     assert.equal(await frame(),still);
@@ -458,7 +463,7 @@ try {
     const world=await page.locator('.bond-time-world').boundingBox();
     await page.evaluate(()=>scrollTo(0,document.querySelector('.bond-work').offsetTop));
     assert.deepEqual(await page.locator('.bond-time-world').boundingBox(),world);
-    assert.equal(await page.locator('header').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
+    assert.equal(await page.locator('header.market-nav').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
     assert.equal(await page.locator('#price').innerText(),'1,000.00');
     await page.locator('#zero-bond').click();assert.equal(await page.locator('#macaulay').innerText(),'10.00');
     await page.fill('#yield','0');assert.equal(await page.locator('#price').innerText(),'1,000.00');
@@ -594,8 +599,8 @@ try {
       assert.equal(await page.locator('#evidence-empty').isVisible(),true);
       assert.equal(await page.locator('.evidence-row:visible').count(),0);
       await page.locator('#evidence-reset').press('Enter');
-      assert.equal(await page.locator('.evidence-row:visible').count(),19);
-      assert.equal(await page.locator('[data-evidence-link=download]:visible').count(),23);
+      assert.equal(await page.locator('.evidence-row:visible').count(),20);
+      assert.equal(await page.locator('[data-evidence-link=download]:visible').count(),24);
       assert.deepEqual(await page.evaluate(()=>Object.entries(localStorage)),stored);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
       if(width===390||width===1440)await page.locator('#evidence-search').screenshot({path:'test-results/evidence-search-'+lang+'-'+width+'.png',animations:'disabled'});
@@ -606,8 +611,8 @@ try {
     const page=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
     await page.goto(new URL(prefix+'methodology/#evidence-index',base).href);
     assert.equal(await page.locator('#evidence-search').isVisible(),false);
-    assert.equal(await page.locator('.evidence-row:visible').count(),19);
-    assert.equal(await page.locator('[data-evidence-link=download]:visible').count(),23);
+    assert.equal(await page.locator('.evidence-row:visible').count(),20);
+    assert.equal(await page.locator('[data-evidence-link=download]:visible').count(),24);
     await page.close();
   }
   // Native folio contents: real clicks and fragments, measured mast clearance,
@@ -616,7 +621,7 @@ try {
     flows:['flow-ledger','etf-study','fed-reserve-study','treasury-debt-study','treasury-interest-study','census-trade-study'],
     curves:['yield-observatory','inversion-study','real-yield-study','cpi-study','labor-study','bill-study'],
     futures:['margin-study','cot-study','eia-crude-study','eia-supply-study'],
-    'cross-border':['tic-observatory','tic-geography','tic-reconciliation','japan-mof-study']
+    'cross-border':['tic-observatory','tic-geography','tic-reconciliation','japan-mof-study','dollar-monthly-study']
   };
   for(const width of [320,390,820,1440]){
     for(const lang of ['en','zh']){
@@ -1230,7 +1235,7 @@ try {
     assert.equal(await page.locator('#mof-a').inputValue(),'0');
     assert.equal(await page.locator('#mof-direction-b').inputValue(),'outward');
     assert.equal(await page.locator('#mof-ledger tbody tr').count(),6);
-    assert.equal(await page.locator('header').count(),1);
+    assert.equal(await page.locator('header.market-nav').count(),1);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     const mofCsv=await page.request.get(new URL('assets/japan-mof-weekly.csv',base).href);
     assert.equal(mofCsv.status(),200);assert.equal((await mofCsv.text()).trim().split('\n').length,260);
@@ -1301,5 +1306,6 @@ try {
     assert.deepEqual(errors,[]);
     await page.close();
   }
+  await verifyDollarMonthly(browser,base);
 } finally {await browser.close()}
 console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, historical Treasury curves, futures margin, language persistence, 10 pages, including the portfolio risk lab and option expiration, passed.');

@@ -1,0 +1,3 @@
+# The six-series H.10 frozen extract is pinned byte-for-byte (CRLF source CSV).
+data/fed-h10-monthly-20261208/six-monthly-indices.csv -text whitespace=cr-at-eol
+docs/assets/fed-h10-monthly-indices.csv -text whitespace=cr-at-eol
