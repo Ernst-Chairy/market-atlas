@@ -287,6 +287,33 @@ try {
     await page.locator('.evidence-directory a[href="#evidence-commodity"]').click();
     await page.waitForURL(/#evidence-commodity$/);
     await page.waitForFunction(()=>document.querySelector('#evidence-commodity').getBoundingClientRect().top>=document.querySelector('.market-nav').getBoundingClientRect().bottom-2);
+    // Search cross-language, combine category, show empty state, restore
+    // all 19 rows and 23 download links, preserving the current motion choice.
+    await page.locator('#evidence-query').fill('ＢＬＳ 劳动力');
+    assert.deepEqual(await page.locator('.evidence-row:visible').evaluateAll(rows=>rows.map(r=>r.dataset.evidenceKey)),['bls-labor']);
+    assert.equal(await page.locator('[data-evidence-link=download]:visible').count(),1);
+    assert.match(await page.locator('#evidence-count').innerText(),/1 \/ 19/);
+    const beforeLanguage=await page.locator('html').getAttribute('lang');
+    await page.locator('#language').click();
+    assert.notEqual(await page.locator('html').getAttribute('lang'),beforeLanguage);
+    assert.equal(await page.locator('#evidence-query').inputValue(),'ＢＬＳ 劳动力');
+    assert.equal(await page.locator('.evidence-row:visible').count(),1);
+    await page.locator('#language').click();
+    await page.locator('#evidence-category').selectOption('commodity');
+    assert.equal(await page.locator('.evidence-row:visible').count(),0);
+    assert.equal(await page.locator('#evidence-empty').isVisible(),true);
+    await page.locator('#evidence-reset').press('Enter');
+    assert.equal(await page.locator('#evidence-query').inputValue(),'');
+    assert.equal(await page.locator('.evidence-row:visible').count(),19);
+    assert.equal(await page.locator('[data-evidence-link=download]:visible').count(),23);
+    await page.locator('#evidence-query').fill('japan-mof-weekly.csv');
+    assert.deepEqual(await page.locator('.evidence-row:visible').evaluateAll(rows=>rows.map(r=>r.dataset.evidenceKey)),['japan-mof']);
+    await page.locator('.evidence-directory a[href="#evidence-commodity"]').click();
+    assert.equal(await page.locator('#evidence-query').inputValue(),'');
+    assert.equal(await page.locator('#evidence-commodity').isVisible(),true);
+    assert.equal(await page.locator('.evidence-row:visible').count(),19);
+    assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
     const studyURLs=await page.locator('[data-evidence-link=study]').evaluateAll(nodes=>nodes.map(n=>n.href));
     for(const href of studyURLs){
       const target=new URL(href);
@@ -529,6 +556,38 @@ try {
     }
   }
 
+  // Evidence catalogue independently supports all common widths, with
+  // native links/fallback intact even with scripts disabled.
+  for(const width of [320,390,820,1440]){
+    for(const lang of ['en','zh']){
+      const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
+      const errors=[];page.on('pageerror',e=>errors.push(e.message));
+      await page.goto(new URL((lang==='zh'?'zh/':'')+'methodology/#evidence-index',base).href);
+      await page.locator('#evidence-search').waitFor({state:'visible'});
+      const stored=await page.evaluate(()=>Object.entries(localStorage));
+      await page.locator('#evidence-query').fill('EIA 原油');
+      assert.deepEqual(new Set(await page.locator('.evidence-row:visible').evaluateAll(rows=>rows.map(r=>r.dataset.evidenceKey))),new Set(['eia-supply','eia-crude']));
+      assert.equal(await page.locator('[data-evidence-link=download]:visible').count(),2);
+      await page.locator('#evidence-category').selectOption('rates');
+      assert.equal(await page.locator('#evidence-empty').isVisible(),true);
+      assert.equal(await page.locator('.evidence-row:visible').count(),0);
+      await page.locator('#evidence-reset').press('Enter');
+      assert.equal(await page.locator('.evidence-row:visible').count(),19);
+      assert.equal(await page.locator('[data-evidence-link=download]:visible').count(),23);
+      assert.deepEqual(await page.evaluate(()=>Object.entries(localStorage)),stored);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+      if(width===390||width===1440)await page.locator('#evidence-search').screenshot({path:'test-results/evidence-search-'+lang+'-'+width+'.png',animations:'disabled'});
+      assert.deepEqual(errors,[]);await page.close();
+    }
+  }
+  for(const prefix of ['','zh/']){
+    const page=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
+    await page.goto(new URL(prefix+'methodology/#evidence-index',base).href);
+    assert.equal(await page.locator('#evidence-search').isVisible(),false);
+    assert.equal(await page.locator('.evidence-row:visible').count(),19);
+    assert.equal(await page.locator('[data-evidence-link=download]:visible').count(),23);
+    await page.close();
+  }
   // Native folio contents: real clicks and fragments, measured mast clearance,
   // return links, keyboard focus, language switch and unchanged lab state.
   const chapterRooms={

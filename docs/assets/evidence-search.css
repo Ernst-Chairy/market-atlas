@@ -1,0 +1,11 @@
+/* Fine-rule reading controls, scoped to the existing evidence folio. */
+.evidence-search{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:10px 16px;align-items:end;padding:.85rem 0 1rem;margin:.75rem 0;border-bottom:1px solid #9aabc24d;min-width:0}
+.evidence-search label{display:flex;flex-direction:column;gap:5px;min-width:0;color:#d6dce8;font-size:.8rem}
+.evidence-search input,.evidence-search select,.evidence-search button{box-sizing:border-box;max-width:100%;min-width:0;min-height:44px;font:inherit;color:#e9dfcd;background:#111b2caa;border:1px solid #b3b9c66c;border-radius:0;padding:8px 10px}
+.evidence-search button{color:#ead6b7;cursor:pointer;background:transparent;white-space:normal}
+.evidence-search button:hover{border-color:#e5c8a8;color:#fff4de}
+.evidence-search :is(input,select,button):focus-visible{outline:2px solid #e6c9a8;outline-offset:3px}
+.evidence-search .evidence-count{grid-column:1/-1;color:#c1d4e5;font-size:.82rem}
+.evidence-index .evidence-empty{padding:1rem 0;color:#e8d7bc}
+.evidence-index [hidden]{display:none!important}
+@media(max-width:760px){.evidence-search{grid-template-columns:minmax(0,1fr) auto;gap:10px}.evidence-search label:first-child{grid-column:1/-1}.evidence-search select{width:100%}}
