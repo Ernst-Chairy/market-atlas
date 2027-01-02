@@ -9,3 +9,51 @@
 #eia-supply-study .supply-separate output{display:block;color:#ecd5b2;font:clamp(1.3rem,3vw,2rem)/1.5 Georgia,serif}
 #eia-supply-study .supply-separate small{display:block}
 @media(max-width:520px){#eia-supply-study .supply-controls,#eia-supply-study .supply-separate{grid-template-columns:1fr}#eia-supply-study .supply-ledger table{font-size:.79rem}}
+/* The routes of crude: selected daily rates are compared on a common scale;
+   the independently reported weekly stock difference has NO shared axis. */
+#eia-supply-study .supply-chapter{font:700 clamp(2.4rem,4.5vw,3.75rem)/1.1 var(--market-display-en,Georgia,serif);color:#e8c9a6;margin:0 0 .7rem}
+html:lang(zh) #eia-supply-study .supply-chapter{font:400 clamp(1.8rem,3.3vw,2.6rem)/1.4 var(--research-serif,serif);letter-spacing:.16em}
+#eia-supply-study .supply-reading-title{font:500 clamp(1.1rem,2vw,1.48rem)/1.4 var(--research-serif,Georgia,serif);color:#e8d2b5;border-top:1px solid #c7b99d64;margin:1.5rem 0 .6rem;padding-top:.85rem}
+#eia-supply-study .supply-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+#eia-supply-study .supply-controls select{min-height:44px}
+#eia-supply-study .supply-navigation{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .7rem;margin:.7rem 0}
+#eia-supply-study .supply-navigation button{min-height:42px;font-size:.83rem;padding:.4rem .65rem}
+#eia-supply-study .supply-navigation button:disabled{opacity:.5;cursor:not-allowed}
+#eia-supply-study .supply-observation-status{font-size:.85rem;color:#e7d2b3;font-variant-numeric:tabular-nums;margin:.7rem 0}
+#eia-supply-study .supply-ledger table{table-layout:fixed;margin:0}
+#eia-supply-study .supply-ledger th:first-child{width:43%}
+#eia-supply-study[data-chart-mode=week] .supply-ledger :is(th,td):nth-child(2),#eia-supply-study[data-chart-mode=avg4] .supply-ledger :is(th,td):nth-child(3){background:#b3c5d413;color:#f0dcc1}
+#eia-supply-study .supply-charts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem;align-items:start}
+#eia-supply-study .supply-charts figure{min-width:0;margin:0;border-top:1px solid #aebcd45c;background:linear-gradient(130deg,#101d36cc,#192b4366)}
+#eia-supply-study .supply-charts figcaption{font:500 clamp(.95rem,1.8vw,1.22rem)/1.45 var(--research-serif,Georgia,serif);color:#e6d5bc;padding:.6rem .65rem;min-height:3.2rem}
+#eia-supply-study .supply-charts .eia-crude-legend{padding:0 .65rem .5rem;min-height:1.65rem}
+#eia-supply-study .supply-charts .eia-crude-legend [hidden]{display:none!important}
+#eia-supply-study .supply-charts .eia-crude-legend [data-supply-series=netImports] i{border-top-style:dashed}
+#eia-supply-study .supply-charts .eia-crude-legend [data-supply-series=refinerInput] i{border-top-style:dotted}
+#eia-supply-study .supply-charts svg{background:transparent}
+#eia-supply-study #supply-balance{padding:.75rem .1rem;border-block:1px solid #c5b18c61;margin:.8rem 0}
+#eia-supply-study .supply-balance-axis{display:flex;justify-content:space-between;gap:.5rem;color:#d3d9e7;font-size:.77rem;font-variant-numeric:tabular-nums}
+#eia-supply-study .supply-balance-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .7rem;align-items:baseline;font-size:.86rem;margin:.7rem 0}
+#eia-supply-study .supply-balance-row output{font-variant-numeric:tabular-nums;color:#f0e4cf}
+#eia-supply-study .supply-balance-track{display:block;grid-column:1/-1;height:10px;background:#b9c5d825}
+#eia-supply-study .supply-balance-track i{display:block;height:100%}
+#eia-supply-study .supply-balance-note{font-size:.83rem;color:#ddcab0;margin:.8rem 0 0;line-height:1.65}
+#eia-supply-study .supply-gap-card{border-top:0!important;padding:.25rem 0!important}
+#eia-supply-study .supply-stock-card{border:1px solid #b7c7db65!important;padding:.8rem .95rem!important;background:#101c34a8}
+#eia-supply-study .supply-stock-label{display:block;font-size:.75rem;color:#b9d2e2;letter-spacing:.035em;margin-bottom:.5rem}
+#eia-supply-study .supply-stock-card output{color:#c6ddeb;font-family:var(--research-serif,Georgia,serif)}
+#eia-supply-study :is(button,select,a,.supply-ledger):focus-visible{outline:2px solid #efd7ac;outline-offset:3px}
+@media(max-width:960px){
+ #eia-supply-study .supply-charts{grid-template-columns:1fr}
+ #eia-supply-study .supply-charts figcaption{min-height:0}
+}
+@media(max-width:640px){
+ #eia-supply-study .supply-controls{grid-template-columns:1fr}
+ #eia-supply-study .supply-navigation button{font-size:.76rem;padding:.3rem .45rem}
+ #eia-supply-study .supply-ledger :is(th,td){padding:.55rem .17rem;font-size:.77rem}
+ #eia-supply-study .supply-ledger th:first-child{width:42%}
+ #eia-supply-study .supply-separate{grid-template-columns:1fr}
+}
+@media(min-width:961px){
+ #eia-supply-study .supply-charts figure:nth-child(2) figcaption{margin-bottom:2.15rem}
+}
