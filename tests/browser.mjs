@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import {verifyDollarMonthly} from './dollar-monthly-browser.mjs';
 import {verifyDollarFolio} from './dollar-folio-browser.mjs';
+import {verifyEquityRegister} from './equity-register-browser.mjs';
 import {mkdir,stat} from 'node:fs/promises';
 import path from 'node:path';
 const base = process.env.SITE_URL || 'http://127.0.0.1:8000/';
@@ -1309,5 +1310,6 @@ try {
   }
   await verifyDollarMonthly(browser,base);
   await verifyDollarFolio(browser,base);
+  await verifyEquityRegister(browser,base);
 } finally {await browser.close()}
 console.log('Browser: 4 viewport sizes, 5 flow scenarios and fixed-income lab, custom/invalid inputs, historical Treasury curves, futures margin, language persistence, 10 pages, including the portfolio risk lab and option expiration, passed.');

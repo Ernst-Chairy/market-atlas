@@ -30,3 +30,45 @@
 @media(max-width:365px){.issuance-controls{grid-template-columns:minmax(0,1fr)}}
 
 #issuance-study{scroll-margin-top:100px}
+/* Double-entry equity register: two selected periods share the same scale,
+   with the orchard still visible around the study. Ink distinguishes series
+   by pattern as well as hue. */
+.issuance-study{background:linear-gradient(135deg,#182039ef,#26243be8 65%,#14233ce8);border-block:3px double #d0b99b85}
+.issuance-study>header{position:static!important;background:transparent!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important}
+.issuance-study .issuance-kicker{font:700 clamp(2.25rem,4.5vw,3.65rem)/1 var(--market-display-en,Georgia,serif);color:#e9ccab;margin:0 0 .8rem}
+html:lang(zh) .issuance-study .issuance-kicker{font:400 clamp(1.7rem,3vw,2.5rem)/1.4 var(--research-serif,serif);letter-spacing:.18em}
+.issuance-controls select{min-height:44px}
+.issuance-balance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid #cbb69b8c;margin:1.2rem 0;column-gap:0}
+.issuance-balance-page{min-width:0;padding:1rem clamp(.65rem,2vw,1.5rem);background:linear-gradient(100deg,#c1ac8c0c,transparent 26%);border-inline-end:1px solid #cbb69b68}
+.issuance-balance-page:nth-child(2){border-inline-end:0}
+.issuance-balance-page h3{font:500 clamp(1rem,2vw,1.45rem)/1.3 var(--research-serif,Georgia,serif);color:#e1c2a1;margin:0 0 .55rem}
+.issuance-net{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.15rem .6rem;border-bottom:1px solid #d0bb9e54;padding:0 0 .55rem}
+.issuance-net strong{font:500 clamp(1.3rem,3vw,2.2rem)/1.25 var(--research-serif,Georgia,serif);color:#f5e4ce;font-variant-numeric:tabular-nums}
+.issuance-side{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.2rem .4rem;margin:.6rem 0;font-size:.86rem}
+.issuance-side b{font-weight:500;font-variant-numeric:tabular-nums;color:#f5e4ce}
+.issuance-bar{height:7px;display:block;background:#b6b2ac20;grid-column:1/-1}
+.issuance-bar i{display:block;height:100%}
+.issuance-study .issuance-scale{grid-column:1/-1;font-size:.78rem;color:#dacfbd;margin:0;border-top:1px solid #cbb69b50;padding:.35rem .65rem}
+.issuance-focus{display:block;margin:1rem 0}
+.issuance-focus table{margin:0;width:100%;table-layout:fixed;font-size:.88rem;font-variant-numeric:tabular-nums}
+.issuance-focus :is(th,td){text-align:right;padding:.5rem .3rem;border-bottom:1px solid #cbb69b38;overflow-wrap:anywhere}
+.issuance-focus th:first-child{text-align:left;width:31%;font-weight:500}
+.issuance-focus output{display:inline;font:inherit;color:#f6e7d0}
+.issuance-focus .delta{color:#c9d8ea;font-size:inherit}
+.issuance-study figure{margin-top:2rem}
+.issuance-study figcaption{font:500 clamp(1rem,2vw,1.3rem)/1.45 var(--research-serif,Georgia,serif)}
+.issuance-legend{margin:.65rem 0;line-height:1.5}
+#issuance-chart{background:linear-gradient(120deg,#efe8da,#e5ddcd);border:1px solid #c4af93;min-height:280px;display:block}
+.issuance-register-title{font:500 clamp(1.05rem,2vw,1.45rem)/1.45 var(--research-serif,Georgia,serif);color:#e4d1bd;margin:1.5rem 0 .6rem;border-top:1px solid #cbb69b60;padding-top:.8rem}
+.issuance-field{display:none}
+.issuance-ledger{max-height:450px;border-block:1px solid #cbb69b60}
+.issuance-ledger tr[data-selected]{background:#dbb88b24}
+.issuance-study :is(a,select,summary,.issuance-ledger):focus-visible{outline:2px solid #efd4ae;outline-offset:3px}
+@media(max-width:640px){
+.issuance-balance-page{padding:.7rem .45rem}.issuance-side{grid-template-columns:1fr;font-size:.79rem;gap:.1rem}.issuance-side b{font-size:.92rem}.issuance-net strong{font-size:1.38rem}.issuance-net{display:block}.issuance-net small{display:block}.issuance-focus table{font-size:.74rem}.issuance-focus :is(th,td){padding:.4rem .15rem}.issuance-legend{gap:5px 12px;font-size:.75rem}
+.issuance-ledger table,.issuance-ledger tbody{display:block;min-width:0;width:100%}.issuance-ledger thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.issuance-ledger tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.1rem .65rem;padding:.65rem .55rem;border-bottom:1px solid #bdb2a150}
+.issuance-ledger tr>th{grid-column:1/-1;position:static;background:transparent;color:#f0d7b6;font-size:.95rem}
+.issuance-ledger :is(th,td){display:block;border:0;padding:.15rem 0;text-align:left;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.issuance-field{display:block;color:#ced4e0;font-size:.73rem}.issuance-ledger td>span:last-child{color:#f3e9d7;font-size:.91rem}
+}
+.issuance-legend span{display:inline-flex;align-items:center;gap:5px}.issuance-legend svg{flex:none;display:inline-block;vertical-align:middle;max-width:32px}
