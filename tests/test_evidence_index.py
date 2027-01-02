@@ -20,8 +20,8 @@ def parse(path):
 class EvidenceIndexTests(unittest.TestCase):
     def test_catalogue_manifest_matches_actual_data(self):
         m.build(True)
-        self.assertEqual(len(m.RECORDS),18)
-        self.assertEqual(sum(len(r['files']) for r in m.RECORDS),21)
+        self.assertEqual(len(m.RECORDS),19)
+        self.assertEqual(sum(len(r['files']) for r in m.RECORDS),23)
         self.assertEqual({r['group'] for r in m.RECORDS},{'rates','capital','commodity'})
     def test_native_links_and_preserved_questions(self):
         for prefix in ('','zh/'):
@@ -32,7 +32,7 @@ class EvidenceIndexTests(unittest.TestCase):
             self.assertEqual(p.keys,[r['key'] for r in m.RECORDS])
             items=[x for x in p.links if x.get('data-evidence-link')=='study']
             downloads=[x for x in p.links if x.get('data-evidence-link')=='download']
-            self.assertEqual(len(items),18);self.assertEqual(len(downloads),21)
+            self.assertEqual(len(items),19);self.assertEqual(len(downloads),23)
             self.assertNotIn('All current figures are original synthetic teaching examples.',doc.read_text())
             for item in items:
                 url=urlparse(urljoin('https://finance.light-year.space/'+prefix+'methodology/',item['href']))
